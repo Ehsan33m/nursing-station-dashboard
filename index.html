@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>میز کار هوشمند پرستاری | Nursing Station Dashboard</title>
+  <title>میز کار هوشمند بالینی | Clinical Ward Workstation</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
   <style>
     :root {
       --bg: #f1f5f9;
       --surface: #ffffff;
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
+      --primary: #0f4c81;
+      --primary-dark: #09355c;
       --primary-light: #e0f2fe;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
+      --border: #cbd5e1;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
       --radius: 12px;
-      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
     }
     * { box-sizing: border-box; font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
     header {
-      background: linear-gradient(135deg, #0369a1, #0284c7);
+      background: linear-gradient(135deg, #09355c, #0f4c81);
       color: white;
       padding: 16px 24px;
       display: flex;
@@ -34,23 +34,23 @@
       gap: 12px;
       box-shadow: var(--shadow);
     }
-    header h1 { margin: 0; font-size: 1.35rem; display: flex; align-items: center; gap: 8px; }
-    .header-meta { display: flex; align-items: center; gap: 16px; font-size: 0.9rem; }
+    header h1 { margin: 0; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+    .header-meta { display: flex; align-items: center; gap: 14px; font-size: 0.9rem; }
     .badge {
-      background: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.18);
       padding: 4px 12px;
       border-radius: 999px;
       font-weight: 500;
     }
     .container {
-      max-width: 1400px;
+      max-width: 1440px;
       margin: 20px auto;
       padding: 0 16px 40px;
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       gap: 20px;
     }
-    @media (max-width: 1024px) {
+    @media (max-width: 1080px) {
       .container { grid-template-columns: 1fr; }
     }
     .card {
@@ -63,7 +63,7 @@
     }
     .card h2 {
       margin: 0 0 16px;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--primary-dark);
       border-bottom: 2px solid var(--primary-light);
       padding-bottom: 8px;
@@ -71,58 +71,134 @@
       justify-content: space-between;
       align-items: center;
     }
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 10px 0 6px;
+      display: block;
+    }
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    @media (max-width: 768px) {
+      .vitals-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .vital-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .vital-field label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+    .vital-field input {
+      text-align: center;
+      font-weight: 600;
+      padding: 6px 4px;
+      direction: ltr;
+    }
+    .quick-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .preset-btn {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .preset-btn:hover { background: #bae6fd; }
+
     input, select, textarea {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.88rem;
-      background: #f8fafc;
+      font-size: 0.86rem;
+      background: #ffffff;
+      color: var(--text);
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      background: #fff;
+      box-shadow: 0 0 0 2px rgba(15, 76, 129, 0.12);
     }
     button {
       background: var(--primary);
       color: white;
       border: none;
-      padding: 8px 14px;
+      padding: 9px 16px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       transition: 0.15s;
     }
     button:hover { background: var(--primary-dark); }
     button.secondary { background: #e2e8f0; color: #334155; }
     button.secondary:hover { background: #cbd5e1; }
-    button.danger { background: var(--danger); }
+    button.danger { background: var(--danger); padding: 6px 10px; font-size: 0.8rem; }
     button.success { background: var(--success); }
 
-    .patient-list { display: flex; flex-direction: column; gap: 10px; }
+    .patient-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
     .patient-item {
       border: 1px solid var(--border);
       border-right: 5px solid var(--success);
       border-radius: 10px;
-      padding: 12px;
+      padding: 12px 14px;
       background: #fff;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
     }
-    .patient-item.warning { border-right-color: var(--warning); }
+    .patient-item.warning { border-right-color: var(--warning); background: #fffbeb; }
     .patient-item.critical { border-right-color: var(--danger); background: #fef2f2; }
-    .patient-info h3 { margin: 0 0 4px; font-size: 0.98rem; }
-    .patient-info p { margin: 2px 0; font-size: 0.83rem; color: var(--muted); }
+    .patient-info h3 { margin: 0 0 5px; font-size: 0.98rem; color: #0f172a; }
+    .patient-info p { margin: 3px 0; font-size: 0.83rem; color: #334155; }
+    .vitals-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .v-pill {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      direction: ltr;
+    }
+    .v-pill.abnormal {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
     .allergy-tag {
       display: inline-block;
       background: #fee2e2;
@@ -130,8 +206,8 @@
       font-size: 0.78rem;
       padding: 2px 8px;
       border-radius: 6px;
-      font-weight: 600;
-      margin-top: 4px;
+      font-weight: 700;
+      margin-top: 6px;
     }
 
     .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -143,17 +219,33 @@
     }
     .tab-btn.active { background: var(--primary); color: white; }
 
+    .order-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
     .task-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     .task-item.done span { text-decoration: line-through; color: var(--muted); }
     .task-left { display: flex; align-items: center; gap: 8px; }
-    .task-left input[type="checkbox"] { width: 16px; height: 16px; }
+    .task-left input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+    .type-badge {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+    .type-med { background: #dbeafe; color: #1e40af; }
+    .type-care { background: #dcfce7; color: #166534; }
 
     .calc-box {
       background: #f8fafc;
@@ -162,12 +254,12 @@
       padding: 12px;
       margin-bottom: 12px;
     }
-    .calc-box h4 { margin: 0 0 8px; font-size: 0.92rem; color: #1e293b; }
+    .calc-box h4 { margin: 0 0 8px; font-size: 0.9rem; color: #1e293b; }
     .calc-result {
       margin-top: 8px;
       font-weight: 700;
       color: var(--primary-dark);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .timer-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -181,13 +273,14 @@
       padding: 8px 12px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <header>
-    <h1>🏥 میز کار هوشمند پرستاری بخش</h1>
+    <h1>🩺 میز کار هوشمند بالینی بخش (پزشک و پرستار)</h1>
     <div class="header-meta">
       <span class="badge" id="shiftLabel">شیفت فعال: صبح</span>
       <span id="liveClock">00:00:00</span>
@@ -195,49 +288,174 @@
   </header>
 
   <div class="container">
-    <!-- ستون راست: بیماران و داروها -->
+    <!-- ستون راست: بیماران، دستورات دارویی و اقدامات بالینی -->
     <div>
       <div class="card">
         <h2>
-          <span>🛏️ مدیریت بیماران بخش</span>
+          <span>🛏️ ثبت و پایش بیماران بخش</span>
           <span style="font-size:0.82rem; color:var(--muted)" id="patientCount">0 بیمار</span>
         </h2>
+
         <div class="form-grid">
           <input type="text" id="pBed" placeholder="شماره تخت (مثلاً ۱۰۱)" />
-          <input type="text" id="pName" placeholder="نام بیمار" />
-          <input type="text" id="pDiag" placeholder="تشخیص پزشکی" />
-          <input type="text" id="pVitals" placeholder="علائم حیاتی (BP/HR/SpO2)" />
-          <input type="text" id="pAllergy" placeholder="حساسیت دارویی (اختیاری)" />
+          <input type="text" id="pName" placeholder="نام و نام خانوادگی بیمار" />
+          <input type="text" id="pDiag" placeholder="تشخیص اولیه / بالینی" />
           <select id="pStatus">
-            <option value="stable">وضعیت: پایدار (سبز)</option>
-            <option value="warning">وضعیت: نیازمند پایش (زرد)</option>
-            <option value="critical">وضعیت: بدحال (قرمز)</option>
+            <option value="stable">وضعیت: پایدار (Stable)</option>
+            <option value="warning">وضعیت: نیازمند پایش (Observation)</option>
+            <option value="critical">وضعیت: بدحال / اورژانسی (Critical)</option>
           </select>
         </div>
-        <button onclick="addPatient()">+ افزودن بیمار به لیست بخش</button>
-        <div class="patient-list" id="patientList" style="margin-top:14px;"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <span class="section-label">ثبت سریع علائم حیاتی (Vital Signs):</span>
+          <div class="quick-presets">
+            <button type="button" class="preset-btn" onclick="fillNormalVitals()">⚡ پرکردن مقادیر نرمال</button>
+            <button type="button" class="preset-btn" onclick="clearVitals()">پاک کردن مقادیر</button>
+          </div>
+        </div>
+
+        <div class="vitals-grid">
+          <div class="vital-field">
+            <label>BP (mmHg)</label>
+            <input type="text" id="vBP" placeholder="120/80" />
+          </div>
+          <div class="vital-field">
+            <label>PR (bpm)</label>
+            <input type="number" id="vPR" placeholder="78" />
+          </div>
+          <div class="vital-field">
+            <label>RR (/min)</label>
+            <input type="number" id="vRR" placeholder="16" />
+          </div>
+          <div class="vital-field">
+            <label>Temp (°C)</label>
+            <input type="number" step="0.1" id="vTemp" placeholder="36.8" />
+          </div>
+          <div class="vital-field">
+            <label>SpO2 (%)</label>
+            <input type="number" id="vSpO2" placeholder="98" />
+          </div>
+          <div class="vital-field">
+            <label>BS (mg/dL)</label>
+            <input type="number" id="vBS" placeholder="110" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <input type="text" id="pAllergy" placeholder="حساسیت دارویی / غذایی (در صورت وجود)" />
+          <button onclick="addPatient()">+ ثبت بیمار در لیست بخش</button>
+        </div>
+
+        <div class="patient-list" id="patientList"></div>
       </div>
 
+      <!-- کاردکس دستورات دارویی و اقدامات مورد نیاز بیمار -->
       <div class="card">
-        <h2>💊 چک‌لیست داروها و اقدامات پرستاری</h2>
+        <h2>💊 کاردکس دستورات دارویی و اقدامات بالینی (انتخاب سریع کشویی)</h2>
+
+        <div class="order-box">
+          <span class="section-label" style="margin-top:0;">۱. افزودن دستور دارویی (Medication Order):</span>
+          <div class="form-grid">
+            <select id="medBedSelect">
+              <option value="">انتخاب تخت بیمار...</option>
+            </select>
+            <select id="medSelect" onchange="toggleCustomInput('medSelect', 'medCustom')">
+              <option value="">انتخاب دارو از فهرست...</option>
+              <optgroup label="آنتی‌بیوتیک‌ها">
+                <option value="سفتریاکسون ۱ گرم (Ceftriaxone 1g)">سفتریاکسون ۱ گرم (Ceftriaxone 1g)</option>
+                <option value="ونکومایسین ۱ گرم (Vancomycin 1g)">ونکومایسین ۱ گرم (Vancomycin 1g)</option>
+                <option value="مروپنم ۱ گرم (Meropenem 1g)">مروپنم ۱ گرم (Meropenem 1g)</option>
+                <option value="مترونیدازول ۵۰۰ میلی‌گرم (Metronidazole 500mg)">مترونیدازول ۵۰۰ میلی‌گرم (Metronidazole 500mg)</option>
+                <option value="سفازولین ۱ گرم (Cefazolin 1g)">سفازولین ۱ گرم (Cefazolin 1g)</option>
+                <option value="پپراسیلین-تازوباکتام ۴.۵ گرم (Tazocin 4.5g)">پپراسیلین-تازوباکتام ۴.۵ گرم (Tazocin)</option>
+              </optgroup>
+              <optgroup label="مسکن، تب‌بر و گوارشی">
+                <option value="آپوتل ۱ گرم (Paracetamol 1g IV)">آپوتل ۱ گرم (Paracetamol 1g IV)</option>
+                <option value="کتوراولاک ۳۰ میلی‌گرم (Ketorolac 30mg)">کتوراولاک ۳۰ میلی‌گرم (Ketorolac 30mg)</option>
+                <option value="مورفین ۵ میلی‌گرم (Morphine 5mg)">مورفین ۵ میلی‌گرم (Morphine 5mg)</option>
+                <option value="پنتوپرازول ۴۰ میلی‌گرم (Pantoprazole 40mg)">پنتوپرازول ۴۰ میلی‌گرم (Pantoprazole 40mg)</option>
+                <option value="اندانسترون ۴ میلی‌گرم (Ondansetron 4mg)">اندانسترون ۴ میلی‌گرم (Ondansetron 4mg)</option>
+              </optgroup>
+              <optgroup label="قلبی، ضدانعقاد و تنفسی">
+                <option value="انوکساپارین ۴۰ میلی‌گرم (Enoxaparin 40mg SC)">انوکساپارین ۴۰ میلی‌گرم (Enoxaparin 40mg SC)</option>
+                <option value="هپارین ۵۰۰۰ واحد (Heparin 5000 IU SC)">هپارین ۵۰۰۰ واحد (Heparin 5000 IU SC)</option>
+                <option value="فروزماید ۲۰ میلی‌گرم (Furosemide 20mg IV)">فروزماید ۲۰ میلی‌گرم (Furosemide 20mg IV)</option>
+                <option value="سالبوتامول نبولایزر (Salbutamol Neb)">سالبوتامول نبولایزر (Salbutamol Neb)</option>
+              </optgroup>
+              <optgroup label="سرم‌تراپی و الکترولیت">
+                <option value="سرم نرمال سالین ۱۰۰۰ سی‌سی (N/S 1000ml)">سرم نرمال سالین ۱۰۰۰ سی‌سی (N/S 1000ml)</option>
+                <option value="سرم رینگر لاکتات ۱۰۰۰ سی‌سی (Ringer Lactate 1000ml)">سرم رینگر لاکتات ۱۰۰۰ سی‌سی (Ringer Lactate)</option>
+                <option value="سرم قندی-نمکی ۱۰۰۰ سی‌سی (1/3 - 2/3)">سرم قندی-نمکی ۱۰۰۰ سی‌سی (1/3 - 2/3)</option>
+              </optgroup>
+              <option value="__custom__">✏️ سایر داروها (تایپ دستی)...</option>
+            </select>
+            <input type="text" id="medCustom" class="hidden" placeholder="نام و دوز دارو را بنویسید..." />
+            <select id="medRouteFreq">
+              <option value="IV - BD (هر ۱۲ ساعت)">IV - BD (هر ۱۲ ساعت)</option>
+              <option value="IV - TDS (هر ۸ ساعت)">IV - TDS (هر ۸ ساعت)</option>
+              <option value="IV - QID (هر ۶ ساعت)">IV - QID (هر ۶ ساعت)</option>
+              <option value="IV - STAT (فوری / تک‌دوز)">IV - STAT (فوری / تک‌دوز)</option>
+              <option value="SC - Daily (روزانه زیرجلدی)">SC - Daily (روزانه زیرجلدی)</option>
+              <option value="PO - BD (خوراکی هر ۱۲ ساعت)">PO - BD (خوراکی هر ۱۲ ساعت)</option>
+              <option value="PO - TDS (خوراکی هر ۸ ساعت)">PO - TDS (خوراکی هر ۸ ساعت)</option>
+              <option value="Infusion (انفوزیون مداوم)">Infusion (انفوزیون مداوم)</option>
+            </select>
+            <select id="medShift">
+              <option value="صبح">شیفت صبح</option>
+              <option value="عصر">شیفت عصر</option>
+              <option value="شب">شیفت شب</option>
+            </select>
+          </div>
+          <button onclick="addMedicationOrder()">+ ثبت دستور دارویی</button>
+        </div>
+
+        <div class="order-box">
+          <span class="section-label" style="margin-top:0;">۲. افزودن اقدامات و مراقبت‌های مورد نیاز بیمار (Nursing & Clinical Care):</span>
+          <div class="form-grid">
+            <select id="careBedSelect">
+              <option value="">انتخاب تخت بیمار...</option>
+            </select>
+            <select id="careSelect" onchange="toggleCustomInput('careSelect', 'careCustom')">
+              <option value="">انتخاب اقدام از فهرست...</option>
+              <optgroup label="پایش و نمونه‌گیری">
+                <option value="کنترل علائم حیاتی (VS Q4h)">کنترل علائم حیاتی (VS Q4h)</option>
+                <option value="کنترل علائم حیاتی ساعتی (VS Q1h)">کنترل علائم حیاتی ساعتی (VS Q1h)</option>
+                <option value="چک قند خون گلوکومتری (BS Q6h)">چک قند خون گلوکومتری (BS Q6h)</option>
+                <option value="ارسال آزمایشات روتین (CBC, Diff, Cr, Na, K)">ارسال آزمایشات روتین (CBC, Cr, Na, K)</option>
+                <option value="ارسال نمونه کشت خون (Blood Culture x2)">ارسال نمونه کشت خون (Blood Culture x2)</option>
+                <option value="انجام نوار قلب ۱۲ لیدی (12-Lead ECG)">انجام نوار قلب ۱۲ لیدی (12-Lead ECG)</option>
+                <option value="ثبت دقیق جذب و دفع مایعات (I&O Chart)">ثبت دقیق جذب و دفع مایعات (I&O Chart)</option>
+              </optgroup>
+              <optgroup label="مراقبت‌های پرستاری و پروسیجرها">
+                <option value="تعویض پانسمان زخم / جراحی به روش استریل">تعویض پانسمان زخم / جراحی به روش استریل</option>
+                <option value="تغییر پوزیشن بیمار هر ۲ ساعت (پیشگیری از زخم بستر)">تغییر پوزیشن بیمار هر ۲ ساعت</option>
+                <option value="تعویض آنژیوکت / بررسی محل رگ‌گیری از نظر فلبیت">تعویض آنژیوکت / بررسی محل رگ‌گیری</option>
+                <option value="تخلیه و ثبت حجم درن / هموواگ / چست‌تیوب">تخلیه و ثبت حجم درن / چست‌تیوب</option>
+                <option value="مراقبت از سوند فولی (Foley Catheter Care)">مراقبت از سوند فولی (Foley Care)</option>
+                <option value="آماده‌سازی بیمار برای اتاق عمل (Pre-Op Prep & NPO)">آماده‌سازی بیمار برای اتاق عمل (Pre-Op & NPO)</option>
+                <option value="آموزش هنگام ترخیص و تحویل خلاصه پرونده">آموزش هنگام ترخیص و تحویل خلاصه پرونده</option>
+              </optgroup>
+              <option value="__custom__">✏️ سایر اقدامات (تایپ دستی)...</option>
+            </select>
+            <input type="text" id="careCustom" class="hidden" placeholder="شرح اقدام مورد نیاز را بنویسید..." />
+            <input type="time" id="careTime" value="10:00" />
+            <select id="careShift">
+              <option value="صبح">شیفت صبح</option>
+              <option value="عصر">شیفت عصر</option>
+              <option value="شب">شیفت شب</option>
+            </select>
+          </div>
+          <button onclick="addCareOrder()">+ ثبت اقدام بالینی</button>
+        </div>
+
         <div class="tabs">
-          <button class="tab-btn active" onclick="filterTasks('all', this)">همه</button>
+          <button class="tab-btn active" onclick="filterTasks('all', this)">همه موارد</button>
           <button class="tab-btn" onclick="filterTasks('صبح', this)">شیفت صبح</button>
           <button class="tab-btn" onclick="filterTasks('عصر', this)">شیفت عصر</button>
           <button class="tab-btn" onclick="filterTasks('شب', this)">شیفت شب</button>
         </div>
-        <div class="form-grid">
-          <input type="text" id="tTitle" placeholder="نام دارو یا اقدام (مثلاً سفتریاکسون ۱ گرم)" />
-          <input type="text" id="tBed" placeholder="شماره تخت" />
-          <input type="time" id="tTime" value="10:00" />
-          <select id="tShift">
-            <option value="صبح">شیفت صبح</option>
-            <option value="عصر">شیفت عصر</option>
-            <option value="شب">شیفت شب</option>
-          </select>
-        </div>
-        <button onclick="addTask()">+ ثبت در کاردکس اقدامات</button>
-        <div id="taskList" style="margin-top:12px;"></div>
+        <div id="taskList"></div>
       </div>
     </div>
 
@@ -246,16 +464,16 @@
       <div class="card">
         <h2>⏱️ تایمر و یادآورهای سریع بالینی</h2>
         <div class="timer-grid">
-          <button class="secondary" onclick="startTimer('چک قند خون (BS)', 15)">+ ۱۵ دقیقه (قند خون)</button>
-          <button class="secondary" onclick="startTimer('کنترل علائم حیاتی (VS)', 30)">+ ۳۰ دقیقه (علائم حیاتی)</button>
-          <button class="secondary" onclick="startTimer('اتمام انفوزیون سرم', 60)">+ ۶۰ دقیقه (سرم)</button>
+          <button class="secondary" onclick="startTimer('چک قند خون (BS)', 15)">+ ۱۵ دقیقه (BS)</button>
+          <button class="secondary" onclick="startTimer('کنترل علائم حیاتی (VS)', 30)">+ ۳۰ دقیقه (VS)</button>
+          <button class="secondary" onclick="startTimer('اتمام انفوزیون سرم', 60)">+ ۶۰ دقیقه (IV)</button>
         </div>
         <div class="active-timers" id="timerList"></div>
       </div>
 
       <div class="card">
         <h2>🧮 ماشین‌حساب‌های بالینی</h2>
-        
+
         <div class="calc-box">
           <h4>۱. محاسبه نرخ قطرات سرم (IV Drip Rate)</h4>
           <div class="form-grid">
@@ -263,11 +481,11 @@
             <input type="number" id="ivHours" placeholder="زمان (ساعت)" />
             <select id="ivFactor">
               <option value="15">ست معمولی (۱۵ قطره/ml)</option>
-              <option value="20">ست سرم استاندارد (۲۰ قطره/ml)</option>
+              <option value="20">ست استاندارد (۲۰ قطره/ml)</option>
               <option value="60">میکروست (۶۰ قطره/ml)</option>
             </select>
           </div>
-          <button onclick="calcIV()">محاسبه نرخ سرم</button>
+          <button onclick="calcIV()">محاسبه نرخ انفوزیون</button>
           <div class="calc-result" id="ivResult"></div>
         </div>
 
@@ -298,7 +516,7 @@
           <textarea id="sbarS" rows="2" placeholder="S (Situation) - وضعیت فعلی بیمار و شماره تخت..."></textarea>
           <textarea id="sbarB" rows="2" placeholder="B (Background) - سابقه بیماری و علت بستری..."></textarea>
           <textarea id="sbarA" rows="2" placeholder="A (Assessment) - ارزیابی بالینی، علائم حیاتی و آزمایشات..."></textarea>
-          <textarea id="sbarR" rows="2" placeholder="R (Recommendation) - اقدامات باقی‌مانده و توصیه به شیفت بعد..."></textarea>
+          <textarea id="sbarR" rows="2" placeholder="R (Recommendation) - دستورات باقی‌مانده و توصیه به شیفت بعد..."></textarea>
           <button class="success" onclick="copySBAR()">📋 کپی گزارش کامل SBAR</button>
         </div>
       </div>
@@ -306,14 +524,32 @@
   </div>
 
   <script>
-    let patients = JSON.parse(localStorage.getItem('ns_patients')) || [
-      { id: 1, bed: '۱۰۱', name: 'علی رضایی', diag: 'پنومونی', vitals: 'BP: 120/80 | HR: 84 | SpO2: 95%', allergy: 'پنی‌سیلین', status: 'stable' },
-      { id: 2, bed: '۱۰۴', name: 'زهرا محمدی', diag: 'کتواسیدوز دیابتی (DKA)', vitals: 'BP: 105/65 | HR: 108 | BS: 290', allergy: '', status: 'critical' }
+    let patients = JSON.parse(localStorage.getItem('ns_patients_v2')) || [
+      {
+        id: 1,
+        bed: '۱۰۱',
+        name: 'علی رضایی',
+        diag: 'پنومونی اکتسابی از جامعه (CAP)',
+        vitals: { bp: '120/80', pr: '84', rr: '18', temp: '37.4', spo2: '95', bs: '105' },
+        allergy: 'پنی‌سیلین',
+        status: 'stable'
+      },
+      {
+        id: 2,
+        bed: '۱۰۴',
+        name: 'زهرا محمدی',
+        diag: 'کتواسیدوز دیابتی (DKA)',
+        vitals: { bp: '100/60', pr: '112', rr: '24', temp: '37.1', spo2: '96', bs: '310' },
+        allergy: '',
+        status: 'critical'
+      }
     ];
-    let tasks = JSON.parse(localStorage.getItem('ns_tasks')) || [
-      { id: 101, title: 'سفتریاکسون ۱ گرم وریدی', bed: '۱۰۱', time: '10:00', shift: 'صبح', done: false },
-      { id: 102, title: 'چک قند خون گلوکومتری و تنظیم انسولین', bed: '۱۰۴', time: '11:00', shift: 'صبح', done: false }
+
+    let tasks = JSON.parse(localStorage.getItem('ns_tasks_v2')) || [
+      { id: 101, type: 'med', title: 'سفتریاکسون ۱ گرم (Ceftriaxone 1g) — IV - BD', bed: '۱۰۱', time: '10:00', shift: 'صبح', done: false },
+      { id: 102, type: 'care', title: 'چک قند خون گلوکومتری (BS Q6h)', bed: '۱۰۴', time: '11:00', shift: 'صبح', done: false }
     ];
+
     let currentFilter = 'all';
     let timers = [];
 
@@ -330,40 +566,87 @@
     updateClock();
 
     function saveData() {
-      localStorage.setItem('ns_patients', JSON.stringify(patients));
-      localStorage.setItem('ns_tasks', JSON.stringify(tasks));
+      localStorage.setItem('ns_patients_v2', JSON.stringify(patients));
+      localStorage.setItem('ns_tasks_v2', JSON.stringify(tasks));
+    }
+
+    function fillNormalVitals() {
+      document.getElementById('vBP').value = '120/80';
+      document.getElementById('vPR').value = '76';
+      document.getElementById('vRR').value = '16';
+      document.getElementById('vTemp').value = '36.8';
+      document.getElementById('vSpO2').value = '98';
+      document.getElementById('vBS').value = '105';
+    }
+
+    function clearVitals() {
+      ['vBP','vPR','vRR','vTemp','vSpO2','vBS'].forEach(id => document.getElementById(id).value = '');
+    }
+
+    function updatePatientDropdowns() {
+      const options = '<option value="">انتخاب تخت بیمار...</option>' +
+        patients.map(p => `<option value="${p.bed}">تخت ${p.bed} (${p.name})</option>`).join('');
+      document.getElementById('medBedSelect').innerHTML = options;
+      document.getElementById('careBedSelect').innerHTML = options;
     }
 
     function renderPatients() {
       const list = document.getElementById('patientList');
       document.getElementById('patientCount').textContent = patients.length + ' بیمار';
-      list.innerHTML = patients.map(p => `
-        <div class="patient-item ${p.status}">
-          <div class="patient-info">
-            <h3>تخت ${p.bed} — ${p.name}</h3>
-            <p><strong>تشخیص:</strong> ${p.diag || 'ثبت نشده'}</p>
-            <p><strong>علائم حیاتی:</strong> ${p.vitals || 'ثبت نشده'}</p>
-            ${p.allergy ? `<span class="allergy-tag">⚠️ حساسیت: ${p.allergy}</span>` : ''}
+      list.innerHTML = patients.map(p => {
+        const v = p.vitals || {};
+        const prAbn = v.pr && (Number(v.pr) > 100 || Number(v.pr) < 60);
+        const rrAbn = v.rr && (Number(v.rr) > 22 || Number(v.rr) < 12);
+        const tempAbn = v.temp && (Number(v.temp) >= 38.0 || Number(v.temp) < 35.5);
+        const spo2Abn = v.spo2 && Number(v.spo2) < 92;
+        const bsAbn = v.bs && (Number(v.bs) > 180 || Number(v.bs) < 70);
+
+        return `
+          <div class="patient-item ${p.status}">
+            <div class="patient-info">
+              <h3>تخت ${p.bed} — ${p.name}</h3>
+              <p><strong>تشخیص:</strong> ${p.diag || 'ثبت نشده'}</p>
+              <div class="vitals-badges">
+                ${v.bp ? `<span class="v-pill">BP: ${v.bp}</span>` : ''}
+                ${v.pr ? `<span class="v-pill ${prAbn ? 'abnormal' : ''}">PR: ${v.pr}</span>` : ''}
+                ${v.rr ? `<span class="v-pill ${rrAbn ? 'abnormal' : ''}">RR: ${v.rr}</span>` : ''}
+                ${v.temp ? `<span class="v-pill ${tempAbn ? 'abnormal' : ''}">T: ${v.temp}°C</span>` : ''}
+                ${v.spo2 ? `<span class="v-pill ${spo2Abn ? 'abnormal' : ''}">SpO2: ${v.spo2}%</span>` : ''}
+                ${v.bs ? `<span class="v-pill ${bsAbn ? 'abnormal' : ''}">BS: ${v.bs}</span>` : ''}
+              </div>
+              ${p.allergy ? `<span class="allergy-tag">⚠️ حساسیت دارویی: ${p.allergy}</span>` : ''}
+            </div>
+            <button class="danger" onclick="removePatient(${p.id})">حذف</button>
           </div>
-          <button class="danger" onclick="removePatient(${p.id})">حذف</button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+      updatePatientDropdowns();
     }
 
     function addPatient() {
       const bed = document.getElementById('pBed').value.trim();
       const name = document.getElementById('pName').value.trim();
-      if (!bed || !name) return alert('لطفاً شماره تخت و نام بیمار را وارد کنید.');
+      if (!bed || !name) return alert('لطفاً شماره تخت و نام بیمار را وارد نمایید.');
+
       patients.push({
         id: Date.now(),
         bed,
         name,
         diag: document.getElementById('pDiag').value.trim(),
-        vitals: document.getElementById('pVitals').value.trim(),
+        vitals: {
+          bp: document.getElementById('vBP').value.trim(),
+          pr: document.getElementById('vPR').value.trim(),
+          rr: document.getElementById('vRR').value.trim(),
+          temp: document.getElementById('vTemp').value.trim(),
+          spo2: document.getElementById('vSpO2').value.trim(),
+          bs: document.getElementById('vBS').value.trim()
+        },
         allergy: document.getElementById('pAllergy').value.trim(),
         status: document.getElementById('pStatus').value
       });
-      ['pBed','pName','pDiag','pVitals','pAllergy'].forEach(id => document.getElementById(id).value = '');
+
+      ['pBed','pName','pDiag','pAllergy'].forEach(id => document.getElementById(id).value = '');
+      clearVitals();
       saveData();
       renderPatients();
     }
@@ -374,6 +657,74 @@
       renderPatients();
     }
 
+    function toggleCustomInput(selectId, inputId) {
+      const sel = document.getElementById(selectId);
+      const inp = document.getElementById(inputId);
+      if (sel.value === '__custom__') {
+        inp.classList.remove('hidden');
+        inp.focus();
+      } else {
+        inp.classList.add('hidden');
+        inp.value = '';
+      }
+    }
+
+    function addMedicationOrder() {
+      const bed = document.getElementById('medBedSelect').value;
+      const sel = document.getElementById('medSelect').value;
+      const custom = document.getElementById('medCustom').value.trim();
+      const medName = sel === '__custom__' ? custom : sel;
+      const routeFreq = document.getElementById('medRouteFreq').value;
+      const shift = document.getElementById('medShift').value;
+
+      if (!bed) return alert('لطفاً تخت بیمار را از فهرست انتخاب نمایید.');
+      if (!medName) return alert('لطفاً دارو را از فهرست انتخاب یا نام آن را وارد نمایید.');
+
+      tasks.push({
+        id: Date.now(),
+        type: 'med',
+        title: `${medName} (${routeFreq})`,
+        bed,
+        time: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }),
+        shift,
+        done: false
+      });
+
+      document.getElementById('medSelect').value = '';
+      document.getElementById('medCustom').classList.add('hidden');
+      document.getElementById('medCustom').value = '';
+      saveData();
+      renderTasks();
+    }
+
+    function addCareOrder() {
+      const bed = document.getElementById('careBedSelect').value;
+      const sel = document.getElementById('careSelect').value;
+      const custom = document.getElementById('careCustom').value.trim();
+      const careName = sel === '__custom__' ? custom : sel;
+      const time = document.getElementById('careTime').value;
+      const shift = document.getElementById('careShift').value;
+
+      if (!bed) return alert('لطفاً تخت بیمار را از فهرست انتخاب نمایید.');
+      if (!careName) return alert('لطفاً اقدام مورد نیاز را از فهرست انتخاب یا وارد نمایید.');
+
+      tasks.push({
+        id: Date.now(),
+        type: 'care',
+        title: careName,
+        bed,
+        time,
+        shift,
+        done: false
+      });
+
+      document.getElementById('careSelect').value = '';
+      document.getElementById('careCustom').classList.add('hidden');
+      document.getElementById('careCustom').value = '';
+      saveData();
+      renderTasks();
+    }
+
     function renderTasks() {
       const list = document.getElementById('taskList');
       const filtered = currentFilter === 'all' ? tasks : tasks.filter(t => t.shift === currentFilter);
@@ -381,28 +732,14 @@
         <div class="task-item ${t.done ? 'done' : ''}">
           <div class="task-left">
             <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" />
+            <span class="type-badge ${t.type === 'med' ? 'type-med' : 'type-care'}">
+              ${t.type === 'med' ? 'دارو' : 'اقدام'}
+            </span>
             <span><strong>[تخت ${t.bed}]</strong> ${t.title} — <small>${t.time} (${t.shift})</small></span>
           </div>
           <button class="secondary" style="padding:3px 8px;" onclick="removeTask(${t.id})">×</button>
         </div>
       `).join('');
-    }
-
-    function addTask() {
-      const title = document.getElementById('tTitle').value.trim();
-      const bed = document.getElementById('tBed').value.trim();
-      if (!title || !bed) return alert('عنوان اقدام و شماره تخت را وارد کنید.');
-      tasks.push({
-        id: Date.now(),
-        title,
-        bed,
-        time: document.getElementById('tTime').value,
-        shift: document.getElementById('tShift').value,
-        done: false
-      });
-      document.getElementById('tTitle').value = '';
-      saveData();
-      renderTasks();
     }
 
     function toggleTask(id) {
@@ -439,7 +776,7 @@
       const w = parseFloat(document.getElementById('doseWeight').value);
       const d = parseFloat(document.getElementById('doseMgKg').value);
       if (!w || !d) return;
-      document.getElementById('doseResult').textContent = `دوز کل قابل تزریق: ${(w * d).toFixed(2)} میلی‌گرم`;
+      document.getElementById('doseResult').textContent = `دوز کل قابل تجویز: ${(w * d).toFixed(2)} میلی‌گرم`;
     }
 
     function calcBMI() {
@@ -494,7 +831,7 @@
       timers.forEach(t => {
         if (t.remaining > 0) t.remaining--;
         if (t.remaining === 0) {
-          alert('⏰ یادآور پرستاری: زمان ' + t.label + ' فرا رسید!');
+          alert('⏰ یادآور بالینی: زمان ' + t.label + ' فرا رسید!');
           t.remaining = -1;
         }
       });
