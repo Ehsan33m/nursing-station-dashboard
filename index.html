@@ -484,7 +484,6 @@
     .mobile-bottom-nav { display: none; }
     .hidden { display: none !important; }
 
-    /* نمای جذاب و کاربردی برای گوشی و تبلت */
     @media (max-width: 900px) {
       body { padding-bottom: 84px; }
       header { padding: 10px 14px; }
@@ -575,9 +574,7 @@
   </header>
 
   <div class="container">
-    <!-- ستون راست در دسکتاپ -->
     <div class="col-stack">
-      <!-- بخش ۱: بیماران و علائم حیاتی -->
       <section class="card mobile-section active-mobile" id="sec-patients">
         <h2>
           <span>🛏️ بیماران بخش</span>
@@ -632,13 +629,12 @@
 
         <div class="form-grid">
           <input type="text" id="pAllergy" placeholder="حساسیت دارویی / غذایی (در صورت وجود)" />
-          <button class="btn-full" onclick="addPatient()">+ ثبت بیمار در لیست بخش</button>
+          <button type="button" class="btn-full" onclick="addPatient()">+ ثبت بیمار در لیست بخش</button>
         </div>
 
         <div class="patient-list" id="patientList"></div>
       </section>
 
-      <!-- بخش ۲: کاردکس داروها و اقدامات -->
       <section class="card mobile-section" id="sec-orders">
         <h2>💊 کاردکس داروها و اقدامات بالینی</h2>
 
@@ -695,7 +691,7 @@
               <option value="شب">شیفت شب</option>
             </select>
           </div>
-          <button class="btn-full" onclick="addMedicationOrder()">+ ثبت دستور دارویی</button>
+          <button type="button" class="btn-full" onclick="addMedicationOrder()">+ ثبت دستور دارویی</button>
         </div>
 
         <div class="order-box">
@@ -734,22 +730,20 @@
               <option value="شب">شیفت شب</option>
             </select>
           </div>
-          <button class="btn-full" onclick="addCareOrder()">+ ثبت اقدام بالینی</button>
+          <button type="button" class="btn-full" onclick="addCareOrder()">+ ثبت اقدام بالینی</button>
         </div>
 
         <div class="tabs">
-          <button class="tab-btn active" onclick="filterTasks('all', this)">همه موارد</button>
-          <button class="tab-btn" onclick="filterTasks('صبح', this)">شیفت صبح</button>
-          <button class="tab-btn" onclick="filterTasks('عصر', this)">شیفت عصر</button>
-          <button class="tab-btn" onclick="filterTasks('شب', this)">شیفت شب</button>
+          <button type="button" class="tab-btn active" onclick="filterTasks('all', this)">همه موارد</button>
+          <button type="button" class="tab-btn" onclick="filterTasks('صبح', this)">شیفت صبح</button>
+          <button type="button" class="tab-btn" onclick="filterTasks('عصر', this)">شیفت عصر</button>
+          <button type="button" class="tab-btn" onclick="filterTasks('شب', this)">شیفت شب</button>
         </div>
         <div id="taskList"></div>
       </section>
     </div>
 
-    <!-- ستون چپ در دسکتاپ -->
     <div class="col-stack">
-      <!-- بخش ۳: تایمر و یادآور صوتی اختصاصی بیمار -->
       <section class="card mobile-section" id="sec-timers">
         <h2>
           <span>⏱️ یادآور صوتی بالینی بیمار</span>
@@ -779,12 +773,11 @@
             <option value="240">۴ ساعت دیگر</option>
           </select>
         </div>
-        <button class="btn-full" onclick="addCustomPatientTimer()">+ فعال‌سازی یادآور صوتی برای بیمار</button>
+        <button type="button" class="btn-full" onclick="addCustomPatientTimer()">+ فعال‌سازی یادآور صوتی برای بیمار</button>
         <div id="alarmBannerContainer"></div>
         <div class="active-timers" id="timerList"></div>
       </section>
 
-      <!-- بخش ۴: گزارش تحویل شیفت هوشمند SBAR -->
       <section class="card mobile-section" id="sec-sbar">
         <h2>📋 گزارش تحویل شیفت هوشمند (SBAR)</h2>
         <div class="form-grid">
@@ -809,17 +802,15 @@
           <textarea id="sbarA" rows="2" placeholder="A (Assessment) - آخرین علائم حیاتی و یافته‌های بالینی..."></textarea>
           <textarea id="sbarR" rows="2" placeholder="R (Recommendation) - دستورات باقی‌مانده، داروهای فعال و توصیه به شیفت بعد..."></textarea>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="success" style="flex:1;" onclick="copySBAR()">📋 کپی گزارش بیمار</button>
-            <button class="secondary" style="flex:1;" onclick="copyAllWardHandover()">📑 کپی گزارش کل بخش</button>
+            <button type="button" class="success" style="flex:1;" onclick="copySBAR()">📋 کپی گزارش بیمار</button>
+            <button type="button" class="secondary" style="flex:1;" onclick="copyAllWardHandover()">📑 کپی گزارش کل بخش</button>
           </div>
         </div>
       </section>
 
-      <!-- بخش ۵: ماشین‌حساب‌های بالینی و دارویی پیشرفته -->
       <section class="card mobile-section" id="sec-calc">
         <h2>💊 ماشین‌حساب‌های بالینی و دارویی</h2>
 
-        <!-- ماشین حساب ۱: محاسبه نرخ انفوزیون / قطرات سرم -->
         <div class="calc-box">
           <h4>۱. محاسبه نرخ قطرات و انفوزیون سرم (IV Drip / ml/hr)</h4>
           <div class="form-grid">
@@ -831,11 +822,10 @@
               <option value="60">میکروست (۶۰ قطره/ml)</option>
             </select>
           </div>
-          <button class="btn-full" onclick="calcIV()">محاسبه نرخ سرم</button>
+          <button type="button" class="btn-full" onclick="calcIV()">محاسبه نرخ سرم</button>
           <div class="calc-result" id="ivResult"></div>
         </div>
 
-        <!-- ماشین حساب ۲: محاسبه دوز بر اساس وزن (mg/kg) و تبدیل به حجم ویال/آمپول -->
         <div class="calc-box">
           <h4>۲. محاسبه دوز وزنی (mg/kg) و حجم قابل تزریق (ml)</h4>
           <div class="form-grid">
@@ -844,11 +834,10 @@
             <input type="number" inputmode="decimal" id="vialMg" placeholder="مقدار دارو در ویال/آمپول (mg)" />
             <input type="number" inputmode="decimal" id="vialMl" placeholder="حجم رقیق‌شده ویال/آمپول (ml)" />
           </div>
-          <button class="btn-full" onclick="calcDoseAndVolume()">محاسبه دوز و حجم تزریقی</button>
+          <button type="button" class="btn-full" onclick="calcDoseAndVolume()">محاسبه دوز و حجم تزریقی</button>
           <div class="calc-result" id="doseResult"></div>
         </div>
 
-        <!-- ماشین حساب ۳: محاسبه نرخ انفوزیون دارویی (mcg/kg/min -> ml/hr) -->
         <div class="calc-box">
           <h4>۳. محاسبه نرخ انفوزیون دارویی (mcg/kg/min به ml/hr)</h4>
           <div class="form-grid">
@@ -857,14 +846,13 @@
             <input type="number" inputmode="decimal" id="infBagMg" placeholder="کل داروی داخل سرم (mg)" />
             <input type="number" inputmode="decimal" id="infBagMl" placeholder="حجم کل سرم / محلول (ml)" />
           </div>
-          <button class="btn-full" onclick="calcDrugInfusion()">محاسبه نرخ انفوزیون دارویی</button>
+          <button type="button" class="btn-full" onclick="calcDrugInfusion()">محاسبه نرخ انفوزیون دارویی</button>
           <div class="calc-result" id="infusionResult"></div>
         </div>
       </section>
     </div>
   </div>
 
-  <!-- مودال ویرایش علائم حیاتی و وضعیت بیمار -->
   <div class="modal-backdrop hidden" id="editVitalsModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -914,13 +902,12 @@
       </div>
 
       <div style="display:flex; gap:8px; margin-top:12px;">
-        <button class="success" style="flex:1;" onclick="saveEditedPatient()">💾 ذخیره تغییرات علائم</button>
-        <button class="secondary" onclick="closeEditModal()">انصراف</button>
+        <button type="button" class="success" style="flex:1;" onclick="saveEditedPatient()">💾 ذخیره تغییرات علائم</button>
+        <button type="button" class="secondary" onclick="closeEditModal()">انصراف</button>
       </div>
     </div>
   </div>
 
-  <!-- نوار ناوبری پایین اختصاصی موبایل -->
   <nav class="mobile-bottom-nav" aria-label="منوی ناوبری موبایل">
     <button type="button" class="nav-item active" onclick="switchMobileTab('sec-patients', this)">
       <span class="nav-icon">🛏️</span>
@@ -948,7 +935,6 @@
   </nav>
 
   <script>
-    // تولید صدای هشدار بالینی با Web Audio API (بدون نیاز به فایل صوتی خارجی)
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
@@ -1010,7 +996,7 @@
     }
     setTheme(localStorage.getItem('ns_theme') || 'light');
 
-    let patients = JSON.parse(localStorage.getItem('ns_patients_v4')) || [
+    let patients = JSON.parse(localStorage.getItem('ns_patients_v5')) || [
       {
         id: 1,
         bed: '۱۰۱',
@@ -1031,7 +1017,7 @@
       }
     ];
 
-    let tasks = JSON.parse(localStorage.getItem('ns_tasks_v4')) || [
+    let tasks = JSON.parse(localStorage.getItem('ns_tasks_v5')) || [
       { id: 101, type: 'med', title: 'سفتریاکسون ۱ گرم (Ceftriaxone 1g) — IV - BD', bed: '۱۰۱', time: '10:00', shift: 'صبح', done: false },
       { id: 102, type: 'care', title: 'چک قند خون گلوکومتری (BS Q6h)', bed: '۱۰۴', time: '11:00', shift: 'صبح', done: false }
     ];
@@ -1053,8 +1039,8 @@
     updateClock();
 
     function saveData() {
-      localStorage.setItem('ns_patients_v4', JSON.stringify(patients));
-      localStorage.setItem('ns_tasks_v4', JSON.stringify(tasks));
+      localStorage.setItem('ns_patients_v5', JSON.stringify(patients));
+      localStorage.setItem('ns_tasks_v5', JSON.stringify(tasks));
     }
 
     function fillNormalVitals(mode) {
@@ -1314,9 +1300,8 @@
       renderTasks();
     }
 
-    // تایمر و یادآور صوتی اختصاصی بیمار
     function addCustomPatientTimer() {
-      getAudioCtx(); // فعال‌سازی کانتکست صدا با تعامل کاربر
+      getAudioCtx();
       const bed = document.getElementById('timerBedSelect').value;
       const sel = document.getElementById('timerActionSelect').value;
       const custom = document.getElementById('timerCustomAction').value.trim();
@@ -1406,7 +1391,6 @@
       renderTimers();
     }, 1000);
 
-    // گزارش تحویل هوشمند SBAR
     function autoFillSBARFromPatient() {
       const pid = Number(document.getElementById('sbarPatientSelect').value);
       const p = patients.find(x => x.id === pid);
@@ -1443,6 +1427,30 @@
       box.value = box.value ? `${box.value} | ${text}` : text;
     }
 
+    function copyToClipboardSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        alert(successMsg);
+      } catch (e) {
+        alert('کپی خودکار در این مرورگر پشتیبانی نشد.');
+      }
+      document.body.removeChild(ta);
+    }
+
     function copySBAR() {
       const text = [
         '📋 گزارش تحویل شیفت (SBAR):',
@@ -1450,9 +1458,8 @@
         '• B (سابقه/حساسیت): ' + document.getElementById('sbarB').value,
         '• A (ارزیابی/علائم): ' + document.getElementById('sbarA').value,
         '• R (توصیه/اقدامات): ' + document.getElementById('sbarR').value
-      ].join('
-');
-      navigator.clipboard.writeText(text).then(() => alert('گزارش SBAR بیمار در حافظه کپی شد.'));
+      ].join('\n');
+      copyToClipboardSafe(text, 'گزارش SBAR بیمار در حافظه کپی شد.');
     }
 
     function copyAllWardHandover() {
@@ -1468,17 +1475,11 @@
         ].filter(Boolean).join(' ');
         const pending = tasks.filter(t => t.bed === p.bed && !t.done).map(t => t.title).join('، ');
         return `🏥 تخت ${p.bed} (${p.name}) — تشخیص: ${p.diag || '-'} | علائم: ${vitalsStr || '-'} ${p.allergy ? `| ⚠️ حساسیت: ${p.allergy}` : ''} | باقی‌مانده: ${pending || 'انجام شده'}`;
-      }).join('
------------------------------------
-');
+      }).join('\n-----------------------------------\n');
 
-      navigator.clipboard.writeText('📑 گزارش جامع تحویل شیفت بخش:
-
-' + report)
-        .then(() => alert('گزارش جامع تمامی بیماران بخش در حافظه کپی شد.'));
+      copyToClipboardSafe('📑 گزارش جامع تحویل شیفت بخش:\n\n' + report, 'گزارش جامع تمامی بیماران بخش در حافظه کپی شد.');
     }
 
-    // ماشین‌حساب‌های بالینی و دارویی
     function calcIV() {
       const vol = parseFloat(document.getElementById('ivVol').value);
       const hrs = parseFloat(document.getElementById('ivHours').value);
@@ -1511,11 +1512,8 @@
       const bagMl = parseFloat(document.getElementById('infBagMl').value);
       if (!w || !mcgKgMin || !bagMg || !bagMl) return alert('تمامی مقادیر انفوزیون دارویی را وارد نمایید.');
 
-      // غلظت بر حسب میکروگرم در میلی‌لیتر (mcg/ml)
       const concMcgPerMl = (bagMg * 1000) / bagMl;
-      // دوز کل در دقیقه (mcg/min)
       const totalMcgPerMin = w * mcgKgMin;
-      // نرخ پمپ انفوزیون (ml/hr)
       const mlPerHr = (totalMcgPerMin * 60) / concMcgPerMl;
 
       document.getElementById('infusionResult').textContent =
