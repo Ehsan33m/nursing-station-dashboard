@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>میز کار هوشمند پرستاری | Nursing Station Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+    }
+    * { box-sizing: border-box; font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      color: white;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    header h1 { margin: 0; font-size: 1.35rem; display: flex; align-items: center; gap: 8px; }
+    .header-meta { display: flex; align-items: center; gap: 16px; font-size: 0.9rem; }
+    .badge {
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 1024px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    button:hover { background: var(--primary-dark); }
+    button.secondary { background: #e2e8f0; color: #334155; }
+    button.secondary:hover { background: #cbd5e1; }
+    button.danger { background: var(--danger); }
+    button.success { background: var(--success); }
+
+    .patient-list { display: flex; flex-direction: column; gap: 10px; }
+    .patient-item {
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--success);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .patient-item.warning { border-right-color: var(--warning); }
+    .patient-item.critical { border-right-color: var(--danger); background: #fef2f2; }
+    .patient-info h3 { margin: 0 0 4px; font-size: 0.98rem; }
+    .patient-info p { margin: 2px 0; font-size: 0.83rem; color: var(--muted); }
+    .allergy-tag {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+    .tab-btn.active { background: var(--primary); color: white; }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .task-item.done span { text-decoration: line-through; color: var(--muted); }
+    .task-left { display: flex; align-items: center; gap: 8px; }
+    .task-left input[type="checkbox"] { width: 16px; height: 16px; }
+
+    .calc-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .calc-box h4 { margin: 0 0 8px; font-size: 0.92rem; color: #1e293b; }
+    .calc-result {
+      margin-top: 8px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+    }
+
+    .timer-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .active-timers { display: flex; flex-direction: column; gap: 8px; }
+    .timer-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏥 میز کار هوشمند پرستاری بخش</h1>
+    <div class="header-meta">
+      <span class="badge" id="shiftLabel">شیفت فعال: صبح</span>
+      <span id="liveClock">00:00:00</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- ستون راست: بیماران و داروها -->
+    <div>
+      <div class="card">
+        <h2>
+          <span>🛏️ مدیریت بیماران بخش</span>
+          <span style="font-size:0.82rem; color:var(--muted)" id="patientCount">0 بیمار</span>
+        </h2>
+        <div class="form-grid">
+          <input type="text" id="pBed" placeholder="شماره تخت (مثلاً ۱۰۱)" />
+          <input type="text" id="pName" placeholder="نام بیمار" />
+          <input type="text" id="pDiag" placeholder="تشخیص پزشکی" />
+          <input type="text" id="pVitals" placeholder="علائم حیاتی (BP/HR/SpO2)" />
+          <input type="text" id="pAllergy" placeholder="حساسیت دارویی (اختیاری)" />
+          <select id="pStatus">
+            <option value="stable">وضعیت: پایدار (سبز)</option>
+            <option value="warning">وضعیت: نیازمند پایش (زرد)</option>
+            <option value="critical">وضعیت: بدحال (قرمز)</option>
+          </select>
+        </div>
+        <button onclick="addPatient()">+ افزودن بیمار به لیست بخش</button>
+        <div class="patient-list" id="patientList" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>💊 چک‌لیست داروها و اقدامات پرستاری</h2>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="filterTasks('all', this)">همه</button>
+          <button class="tab-btn" onclick="filterTasks('صبح', this)">شیفت صبح</button>
+          <button class="tab-btn" onclick="filterTasks('عصر', this)">شیفت عصر</button>
+          <button class="tab-btn" onclick="filterTasks('شب', this)">شیفت شب</button>
+        </div>
+        <div class="form-grid">
+          <input type="text" id="tTitle" placeholder="نام دارو یا اقدام (مثلاً سفتریاکسون ۱ گرم)" />
+          <input type="text" id="tBed" placeholder="شماره تخت" />
+          <input type="time" id="tTime" value="10:00" />
+          <select id="tShift">
+            <option value="صبح">شیفت صبح</option>
+            <option value="عصر">شیفت عصر</option>
+            <option value="شب">شیفت شب</option>
+          </select>
+        </div>
+        <button onclick="addTask()">+ ثبت در کاردکس اقدامات</button>
+        <div id="taskList" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <!-- ستون چپ: ماشین حساب بالینی، تایمر، SBAR -->
+    <div>
+      <div class="card">
+        <h2>⏱️ تایمر و یادآورهای سریع بالینی</h2>
+        <div class="timer-grid">
+          <button class="secondary" onclick="startTimer('چک قند خون (BS)', 15)">+ ۱۵ دقیقه (قند خون)</button>
+          <button class="secondary" onclick="startTimer('کنترل علائم حیاتی (VS)', 30)">+ ۳۰ دقیقه (علائم حیاتی)</button>
+          <button class="secondary" onclick="startTimer('اتمام انفوزیون سرم', 60)">+ ۶۰ دقیقه (سرم)</button>
+        </div>
+        <div class="active-timers" id="timerList"></div>
+      </div>
+
+      <div class="card">
+        <h2>🧮 ماشین‌حساب‌های بالینی</h2>
+        
+        <div class="calc-box">
+          <h4>۱. محاسبه نرخ قطرات سرم (IV Drip Rate)</h4>
+          <div class="form-grid">
+            <input type="number" id="ivVol" placeholder="حجم سرم (ml)" />
+            <input type="number" id="ivHours" placeholder="زمان (ساعت)" />
+            <select id="ivFactor">
+              <option value="15">ست معمولی (۱۵ قطره/ml)</option>
+              <option value="20">ست سرم استاندارد (۲۰ قطره/ml)</option>
+              <option value="60">میکروست (۶۰ قطره/ml)</option>
+            </select>
+          </div>
+          <button onclick="calcIV()">محاسبه نرخ سرم</button>
+          <div class="calc-result" id="ivResult"></div>
+        </div>
+
+        <div class="calc-box">
+          <h4>۲. محاسبه دوز دارو بر اساس وزن (mg/kg)</h4>
+          <div class="form-grid">
+            <input type="number" id="doseWeight" placeholder="وزن بیمار (kg)" />
+            <input type="number" id="doseMgKg" placeholder="دوز تجویزی (mg/kg)" />
+          </div>
+          <button onclick="calcDose()">محاسبه دوز کل</button>
+          <div class="calc-result" id="doseResult"></div>
+        </div>
+
+        <div class="calc-box">
+          <h4>۳. محاسبه شاخص توده بدنی (BMI)</h4>
+          <div class="form-grid">
+            <input type="number" id="bmiWeight" placeholder="وزن (kg)" />
+            <input type="number" id="bmiHeight" placeholder="قد (cm)" />
+          </div>
+          <button onclick="calcBMI()">محاسبه BMI</button>
+          <div class="calc-result" id="bmiResult"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📋 گزارش تحویل شیفت (SBAR)</h2>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <textarea id="sbarS" rows="2" placeholder="S (Situation) - وضعیت فعلی بیمار و شماره تخت..."></textarea>
+          <textarea id="sbarB" rows="2" placeholder="B (Background) - سابقه بیماری و علت بستری..."></textarea>
+          <textarea id="sbarA" rows="2" placeholder="A (Assessment) - ارزیابی بالینی، علائم حیاتی و آزمایشات..."></textarea>
+          <textarea id="sbarR" rows="2" placeholder="R (Recommendation) - اقدامات باقی‌مانده و توصیه به شیفت بعد..."></textarea>
+          <button class="success" onclick="copySBAR()">📋 کپی گزارش کامل SBAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let patients = JSON.parse(localStorage.getItem('ns_patients')) || [
+      { id: 1, bed: '۱۰۱', name: 'علی رضایی', diag: 'پنومونی', vitals: 'BP: 120/80 | HR: 84 | SpO2: 95%', allergy: 'پنی‌سیلین', status: 'stable' },
+      { id: 2, bed: '۱۰۴', name: 'زهرا محمدی', diag: 'کتواسیدوز دیابتی (DKA)', vitals: 'BP: 105/65 | HR: 108 | BS: 290', allergy: '', status: 'critical' }
+    ];
+    let tasks = JSON.parse(localStorage.getItem('ns_tasks')) || [
+      { id: 101, title: 'سفتریاکسون ۱ گرم وریدی', bed: '۱۰۱', time: '10:00', shift: 'صبح', done: false },
+      { id: 102, title: 'چک قند خون گلوکومتری و تنظیم انسولین', bed: '۱۰۴', time: '11:00', shift: 'صبح', done: false }
+    ];
+    let currentFilter = 'all';
+    let timers = [];
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent = now.toLocaleTimeString('fa-IR');
+      const h = now.getHours();
+      let shift = 'شب';
+      if (h >= 7 && h < 14) shift = 'صبح';
+      else if (h >= 14 && h < 20) shift = 'عصر';
+      document.getElementById('shiftLabel').textContent = 'شیفت فعال: ' + shift;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function saveData() {
+      localStorage.setItem('ns_patients', JSON.stringify(patients));
+      localStorage.setItem('ns_tasks', JSON.stringify(tasks));
+    }
+
+    function renderPatients() {
+      const list = document.getElementById('patientList');
+      document.getElementById('patientCount').textContent = patients.length + ' بیمار';
+      list.innerHTML = patients.map(p => `
+        <div class="patient-item ${p.status}">
+          <div class="patient-info">
+            <h3>تخت ${p.bed} — ${p.name}</h3>
+            <p><strong>تشخیص:</strong> ${p.diag || 'ثبت نشده'}</p>
+            <p><strong>علائم حیاتی:</strong> ${p.vitals || 'ثبت نشده'}</p>
+            ${p.allergy ? `<span class="allergy-tag">⚠️ حساسیت: ${p.allergy}</span>` : ''}
+          </div>
+          <button class="danger" onclick="removePatient(${p.id})">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function addPatient() {
+      const bed = document.getElementById('pBed').value.trim();
+      const name = document.getElementById('pName').value.trim();
+      if (!bed || !name) return alert('لطفاً شماره تخت و نام بیمار را وارد کنید.');
+      patients.push({
+        id: Date.now(),
+        bed,
+        name,
+        diag: document.getElementById('pDiag').value.trim(),
+        vitals: document.getElementById('pVitals').value.trim(),
+        allergy: document.getElementById('pAllergy').value.trim(),
+        status: document.getElementById('pStatus').value
+      });
+      ['pBed','pName','pDiag','pVitals','pAllergy'].forEach(id => document.getElementById(id).value = '');
+      saveData();
+      renderPatients();
+    }
+
+    function removePatient(id) {
+      patients = patients.filter(p => p.id !== id);
+      saveData();
+      renderPatients();
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      const filtered = currentFilter === 'all' ? tasks : tasks.filter(t => t.shift === currentFilter);
+      list.innerHTML = filtered.map(t => `
+        <div class="task-item ${t.done ? 'done' : ''}">
+          <div class="task-left">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" />
+            <span><strong>[تخت ${t.bed}]</strong> ${t.title} — <small>${t.time} (${t.shift})</small></span>
+          </div>
+          <button class="secondary" style="padding:3px 8px;" onclick="removeTask(${t.id})">×</button>
+        </div>
+      `).join('');
+    }
+
+    function addTask() {
+      const title = document.getElementById('tTitle').value.trim();
+      const bed = document.getElementById('tBed').value.trim();
+      if (!title || !bed) return alert('عنوان اقدام و شماره تخت را وارد کنید.');
+      tasks.push({
+        id: Date.now(),
+        title,
+        bed,
+        time: document.getElementById('tTime').value,
+        shift: document.getElementById('tShift').value,
+        done: false
+      });
+      document.getElementById('tTitle').value = '';
+      saveData();
+      renderTasks();
+    }
+
+    function toggleTask(id) {
+      const t = tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      saveData();
+      renderTasks();
+    }
+
+    function removeTask(id) {
+      tasks = tasks.filter(x => x.id !== id);
+      saveData();
+      renderTasks();
+    }
+
+    function filterTasks(shift, btn) {
+      currentFilter = shift;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTasks();
+    }
+
+    function calcIV() {
+      const vol = parseFloat(document.getElementById('ivVol').value);
+      const hrs = parseFloat(document.getElementById('ivHours').value);
+      const factor = parseFloat(document.getElementById('ivFactor').value);
+      if (!vol || !hrs || hrs <= 0) return;
+      const mlHr = (vol / hrs).toFixed(1);
+      const gttMin = Math.round((vol * factor) / (hrs * 60));
+      document.getElementById('ivResult').textContent = `نرخ انفوزیون: ${gttMin} قطره در دقیقه (${mlHr} سی‌سی در ساعت)`;
+    }
+
+    function calcDose() {
+      const w = parseFloat(document.getElementById('doseWeight').value);
+      const d = parseFloat(document.getElementById('doseMgKg').value);
+      if (!w || !d) return;
+      document.getElementById('doseResult').textContent = `دوز کل قابل تزریق: ${(w * d).toFixed(2)} میلی‌گرم`;
+    }
+
+    function calcBMI() {
+      const w = parseFloat(document.getElementById('bmiWeight').value);
+      const h = parseFloat(document.getElementById('bmiHeight').value) / 100;
+      if (!w || !h || h <= 0) return;
+      const bmi = (w / (h * h)).toFixed(1);
+      let cat = 'نرمال';
+      if (bmi < 18.5) cat = 'کمبود وزن';
+      else if (bmi >= 25 && bmi < 30) cat = 'اضافه وزن';
+      else if (bmi >= 30) cat = 'چاقی';
+      document.getElementById('bmiResult').textContent = `BMI: ${bmi} (${cat})`;
+    }
+
+    function copySBAR() {
+      const text = [
+        'گزارش تحویل شیفت (SBAR):',
+        'S (وضعیت): ' + document.getElementById('sbarS').value,
+        'B (سابقه): ' + document.getElementById('sbarB').value,
+        'A (ارزیابی): ' + document.getElementById('sbarA').value,
+        'R (توصیه): ' + document.getElementById('sbarR').value
+      ].join('\n');
+      navigator.clipboard.writeText(text).then(() => alert('گزارش SBAR در حافظه کپی شد.'));
+    }
+
+    function startTimer(label, mins) {
+      timers.push({ id: Date.now(), label, remaining: mins * 60 });
+      renderTimers();
+    }
+
+    function removeTimer(id) {
+      timers = timers.filter(t => t.id !== id);
+      renderTimers();
+    }
+
+    function renderTimers() {
+      const list = document.getElementById('timerList');
+      list.innerHTML = timers.map(t => {
+        const m = String(Math.floor(t.remaining / 60)).padStart(2, '0');
+        const s = String(t.remaining % 60).padStart(2, '0');
+        return `
+          <div class="timer-pill">
+            <span>🔔 ${t.label} — ${m}:${s}</span>
+            <button class="danger" style="padding:2px 8px;" onclick="removeTimer(${t.id})">لغو</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    setInterval(() => {
+      if (timers.length === 0) return;
+      timers.forEach(t => {
+        if (t.remaining > 0) t.remaining--;
+        if (t.remaining === 0) {
+          alert('⏰ یادآور پرستاری: زمان ' + t.label + ' فرا رسید!');
+          t.remaining = -1;
+        }
+      });
+      timers = timers.filter(t => t.remaining >= 0);
+      renderTimers();
+    }, 1000);
+
+    renderPatients();
+    renderTasks();
+  </script>
+</body>
+</html>
