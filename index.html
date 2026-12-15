@@ -1092,6 +1092,7 @@
       </div>
     </div>
   </header>
+  <div style="background:#fff3cd;color:#664d03;border-bottom:1px solid #ffecb5;padding:6px 12px;font-size:.78rem;text-align:center">⚠️ ابزار کمکی است؛ جایگزین دستور پزشک، پروتکل مرکز و تأیید نفر دوم نیست. محاسبات و هشدارها را با منبع معتبر تطبیق دهید.</div>
 
   <div class="container">
     <div class="col-stack">
@@ -1376,6 +1377,7 @@
               <div>
                 <span class="section-label" style="margin-top:0;">۱. عصبی (Neuro / CNS)</span>
                 <select id="sysNeuro" onchange="refreshSystemNoteFromControls()">
+                  <option value="" selected>— ارزیابی نشده —</option>
                   <option value="هوشیار و جهت‌یافته به زمان، مکان و شخص (A&O x3)، مردمک‌ها ایزوکور و واکنش‌دهنده به نور؛ بدون نقص عصبی حاد جدید.">A&O x3، مردمک‌ها نرمال، بدون نقص جدید</option>
                   <option value="خواب‌آلود اما پاسخ‌گو به تحریک کلامی؛ پایش سطح هوشیاری (GCS) ادامه دارد.">خواب‌آلود ولی پاسخ‌گو به کلام</option>
                   <option value="کاهش سطح هوشیاری / بی‌قراری؛ راه هوایی و ایمنی تخت تحت پایش مداوم است.">کاهش هوشیاری / بی‌قراری (پایش مداوم)</option>
@@ -1384,6 +1386,7 @@
               <div>
                 <span class="section-label" style="margin-top:0;">۲. قلب و عروق (Cardiovascular)</span>
                 <select id="sysCV" onchange="refreshSystemNoteFromControls()">
+                  <option value="" selected>— ارزیابی نشده —</option>
                   <option value="همودینامیک پایدار، نبض‌های محیطی قابل لمس و پر شدن مویرگی (Capillary Refill) زیر ۲ ثانیه.">همودینامیک پایدار و پرفیوژن مناسب</option>
                   <option value="نیازمند پایش همودینامیک؛ کنترل مکرر BP و PR و مانیتورینگ ریتم قلبی در حال انجام است.">نیاز به پایش BP/PR و ریتم قلبی</option>
                   <option value="ناپایداری همودینامیک / تغییر فشار خون یا ضربان قلب؛ پزشک مطلع و پایش دقیق برقرار است.">تغییر همودینامیک (مطلع‌سازی پزشک)</option>
@@ -1392,6 +1395,7 @@
               <div>
                 <span class="section-label" style="margin-top:0;">۳. تنفس (Respiratory)</span>
                 <select id="sysResp" onchange="refreshSystemNoteFromControls()">
+                  <option value="" selected>— ارزیابی نشده —</option>
                   <option value="تنفس خودبه‌خودی، منظم و بدون دیسترس تنفسی؛ اشباع اکسیژن در محدوده مطلوب.">تنفس خودبه‌خودی بدون دیسترس</option>
                   <option value="دریافت اکسیژن کمکی با نازال کانولا / ماسک؛ الگوی تنفسی و SpO2 تحت پایش است.">اکسیژن کمکی با نازال/ماسک</option>
                   <option value="تاکی‌پنه یا نیاز به حمایت تنفسی بیشتر؛ راه هوایی، صداهای ریوی و SpO2 مکرر چک می‌شود.">تاکی‌پنه / نیاز به حمایت تنفسی</option>
@@ -1400,6 +1404,7 @@
               <div>
                 <span class="section-label" style="margin-top:0;">۴. گوارش، کلیه و مایعات (GI / GU)</span>
                 <select id="sysGIGU" onchange="refreshSystemNoteFromControls()">
+                  <option value="" selected>— ارزیابی نشده —</option>
                   <option value="شکم نرم، بدون دیستانسیون یا درد حاد؛ برون‌ده ادراری و جذب و دفع مایعات (I&O) در حال ثبت است.">شکم نرم + ثبت I&O و ادرار</option>
                   <option value="محدودیت یا پایش دقیق جذب و دفع مایعات (Strict I&O)؛ بررسی برون‌ده ادراری و وضعیت گوارشی انجام می‌شود.">پایش دقیق I&O و برون‌ده ادراری</option>
                   <option value="دارای سوند فولی / درن؛ مسیر تخلیه باز، بدون انسداد و حجم ترشحات ثبت شده است.">دارای سوند فولی / درن باز و فعال</option>
@@ -1408,6 +1413,7 @@
               <div>
                 <span class="section-label" style="margin-top:0;">۵. متابولیک، اندوکرین و عفونی</span>
                 <select id="sysMetab" onchange="refreshSystemNoteFromControls()">
+                  <option value="" selected>— ارزیابی نشده —</option>
                   <option value="دمای بدن و قند خون تحت پایش روتین؛ پاسخ به درمان دارویی و عفونی ارزیابی می‌شود.">پایش دمای بدن، قند خون و پاسخ به درمان</option>
                   <option value="نیاز به کنترل مکرر قند خون (BS) و پایش علائم هیپو/هیپرگلیسمی طبق دستور.">کنترل مکرر قند خون (BS)</option>
                   <option value="تب یا علائم عفونی تحت پایش؛ کنترل دمای بدن و اقدامات تب‌بر/آنتی‌بیوتیکی انجام می‌شود.">پایش تب / علائم عفونی</option>
@@ -1416,6 +1422,7 @@
               <div>
                 <span class="section-label" style="margin-top:0;">۶. پوست، خط وریدی و ایمنی</span>
                 <select id="sysSkin" onchange="refreshSystemNoteFromControls()">
+                  <option value="" selected>— ارزیابی نشده —</option>
                   <option value="پوست سالم و یکپارچه؛ کاتتر/آنژیوکت باز و بدون قرمزی، تورم یا ترشح؛ نرده تخت بالا و ایمنی برقرار است.">کاتتر باز بدون فلبیت + ایمنی برقرار</option>
                   <option value="پانسمان زخم یا محل دسترسی بررسی شد؛ بدون خونریزی فعال یا نشانه عفونت موضعی؛ تغییر پوزیشن انجام شد.">بررسی پانسمان/دسترسی + تغییر پوزیشن</option>
                   <option value="نیاز به تعویض آنژیوکت یا پانسمان / پایش نزدیک پوست و نقاط تحت فشار.">نیاز به تعویض پانسمان/آنژیوکت یا پایش پوست</option>
@@ -1512,7 +1519,8 @@
           </div>
 
           <div class="form-grid">
-            <input type="number" inputmode="decimal" step="0.01" id="infDoseMcg" placeholder="دوز درخواستی (mcg/kg/min)" />
+            <select id="infDoseUnit" aria-label="واحد دوز"><option>mcg/kg/min</option><option>mcg/min</option><option>mg/min</option><option>mg/hr</option></select>
+            <input type="number" inputmode="decimal" step="0.01" id="infDoseMcg" placeholder="دوز (طبق واحد انتخاب‌شده)" />
             <input type="number" inputmode="decimal" step="0.1" id="infCurrentRate" placeholder="یا نرخ فعلی پمپ (ml/hr) برای تبدیل به دوز" />
           </div>
 
@@ -1825,6 +1833,18 @@
   </nav>
 
   <script>
+    function safeLoad(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+    function cleanObj(o){if(typeof o==='string')return o.replace(/[<>"]/g,'');if(Array.isArray(o))return o.map(cleanObj);if(o&&typeof o==='object'){const r={};for(const k in o)r[k]=cleanObj(o[k]);return r}return o}
+    function nzText(s){return String(s||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').replace(/\s+/g,' ').trim()}
+    function weightSane(w){return w>=0.5&&w<=300}
+    const ALLERGY_CLASSES=[
+      {terms:['پنی سیلین','پنیسیلین','penicillin','آموکسی','amoxicillin','آمپی','ampicillin','بتالاکتام'],drugs:['tazocin','ceftriaxone','cefazolin','meropenem']},
+      {terms:['سفالوسپورین','cephalosporin','سفتریاکسون','سفازولین'],drugs:['ceftriaxone','cefazolin']},
+      {terms:['سولفا','sulfa'],drugs:['furosemide']},
+      {terms:['nsaid','ایبوپروفن','ibuprofen','آسپرین','aspirin','دیکلوفناک','کتورولاک'],drugs:['ketorolac']},
+      {terms:['مورفین','morphine','کدئین','codeine','اپیوئید','opioid'],drugs:['morphine']},
+      {terms:['هپارین','heparin'],drugs:['heparin','enoxaparin']}
+    ];
     const DRUG_DATABASE = [
       {
         key: 'ceftriaxone',
@@ -2027,6 +2047,9 @@
     ];
 
     const DDI_RULES = [
+      { drugs: ['heparin', 'warfarin'], severity: 'خطر خونریزی', message: 'تداخل: هپارین و وارفارین هم‌زمان خطر خونریزی را بالا می‌برد؛ PT/INR و PTT پایش شود.' },
+      { drugs: ['enoxaparin', 'warfarin'], severity: 'خطر خونریزی', message: 'تداخل: انوکساپارین و وارفارین هم‌زمان خطر خونریزی را بالا می‌برد؛ پایش INR و علائم خونریزی.' },
+      { drugs: ['ketorolac', 'furosemide'], severity: 'خطر آسیب کلیه', message: 'تداخل: کتورولاک همراه فوروزماید خطر آسیب کلیوی را افزایش می‌دهد؛ برون‌ده ادراری و کراتینین پایش شود.' },
       {
         drugs: ['vancomycin', 'tazocin'],
         severity: 'خطر نفروتوکسیسیتی حاد',
@@ -2084,14 +2107,14 @@
       },
       {
         drugs: ['morphine', 'ondansetron'],
-        severity: 'پایش هوشیاری و QT',
+        severity: 'پایش هوشیاری و تنفس',
         message: 'نکته بالینی: هم‌زمان با تجویز مورفین، وضعیت تنفسی و آرام‌بخشی بیمار به دقت کنترل شود.'
       }
     ];
 
     function detectDrugKeyFromText(text) {
       if (!text) return null;
-      const lower = text.toLowerCase();
+      const lower = nzText(text);
       if (lower.includes('سفتریاکسون') || lower.includes('ceftriaxone')) return 'ceftriaxone';
       if (lower.includes('ونکومایسین') || lower.includes('vancomycin')) return 'vancomycin';
       if (lower.includes('مروپنم') || lower.includes('meropenem')) return 'meropenem';
@@ -2240,18 +2263,16 @@
       if (bed) {
         const patient = patients.find(p => p.bed === bed);
         if (patient && patient.allergy && selectedText) {
-          const allergyLower = patient.allergy.toLowerCase();
-          const medLower = selectedText.toLowerCase();
-          if (
-            (allergyLower.includes('پنی') && (medLower.includes('پپراسیلین') || medLower.includes('سفتریاکسون') || medLower.includes('سفازولین'))) ||
-            medLower.includes(allergyLower)
-          ) {
-            warnings.push(`⚠️ هشدار حساسیت دارویی بیمار: در پرونده تخت ${bed} حساسیت به «${patient.allergy}» ثبت شده است!`);
-          }
+          const aN = nzText(patient.allergy), mN = nzText(selectedText);
+          const mSafe = selectedText.replace(/[<>"]/g, '');
+          let hit = ALLERGY_CLASSES.some(c => c.terms.some(t => aN.includes(t)) && (c.drugs.includes(drugKey) || c.terms.some(t => mN.includes(t))));
+          if (!hit) hit = aN.split(/[,،;\/\n]+/).map(x => x.trim()).some(x => x.length > 2 && mN.includes(x));
+          if (hit) warnings.push(`⚠️ هشدار حساسیت: حساسیت «${patient.allergy}» ثبت شده و «${mSafe}» ممکن است مرتبط باشد (احتمال واکنش متقاطع) — پیش از تجویز تأیید شود!`);
+          else if (!drugKey) warnings.push(`ℹ️ داروی خارج از فهرست: حساسیت «${patient.allergy}» را دستی با گروه دارویی تطبیق دهید.`);
         }
 
         if (drugKey) {
-          const patientMedTasks = tasks.filter(t => t.bed === bed && t.type === 'med');
+          const patientMedTasks = tasks.filter(t => t.bed === bed && t.type === 'med' && !t.done);
           const existingKeys = new Set(patientMedTasks.map(t => detectDrugKeyFromText(t.title)).filter(Boolean));
 
           DDI_RULES.forEach(rule => {
@@ -2357,7 +2378,7 @@
     }
     setTheme(localStorage.getItem('ns_theme') || 'light');
 
-    let patients = JSON.parse(localStorage.getItem('ns_patients_v10')) || JSON.parse(localStorage.getItem('ns_patients_v8')) || [
+    let patients = safeLoad('ns_patients_v10') || safeLoad('ns_patients_v8') || [
       {
         id: 1,
         bed: '۱۰۱',
@@ -2384,11 +2405,12 @@
       }
     ];
 
-    let tasks = JSON.parse(localStorage.getItem('ns_tasks_v10')) || JSON.parse(localStorage.getItem('ns_tasks_v8')) || [
+    let tasks = safeLoad('ns_tasks_v10') || safeLoad('ns_tasks_v8') || [
       { id: 101, type: 'med', title: 'سفتریاکسون ۱ گرم (Ceftriaxone 1g) (IV - BD (هر ۱۲ ساعت))', bed: '۱۰۱', time: '10:00', shift: 'صبح', done: false, doneAt: '' },
       { id: 102, type: 'care', title: 'چک قند خون گلوکومتری (BS Q6h)', bed: '۱۰۴', time: '11:00', shift: 'صبح', done: false, doneAt: '' }
     ];
 
+    patients = cleanObj(Array.isArray(patients)?patients:[]); tasks = cleanObj(Array.isArray(tasks)?tasks:[]);
     let currentFilter = 'all';
     let timers = [];
     let triggeredAlarms = [];
@@ -2407,6 +2429,7 @@
     updateClock();
 
     function saveData() {
+      patients = cleanObj(patients); tasks = cleanObj(tasks);
       localStorage.setItem('ns_patients_v10', JSON.stringify(patients));
       localStorage.setItem('ns_tasks_v10', JSON.stringify(tasks));
     }
@@ -2669,6 +2692,8 @@
 
       if (!bed) return alert('لطفاً تخت بیمار را انتخاب نمایید.');
       if (!medName) return alert('لطفاً دارو را انتخاب یا نام آن را وارد نمایید.');
+      evaluateDrugSafety();
+      if (!document.getElementById('medDDIContainer').classList.contains('hidden') && !confirm('⚠️ برای این دارو هشدار حساسیت/تداخل نمایش داده شده است. با اطمینان از بررسی، ثبت شود؟')) return;
 
       tasks.push({
         id: Date.now(),
@@ -2875,6 +2900,7 @@
 
       if (!bed) return alert('لطفاً ابتدا شماره تخت بیمار را انتخاب نمایید.');
       if (!action) return alert('لطفاً عنوان اقدام یا یادآور را مشخص نمایید.');
+      if (!(mins > 0)) return alert('مدت یادآور نامعتبر است.');
 
       const patient = patients.find(p => p.bed === bed);
       const patientName = patient ? patient.name : '';
@@ -2883,12 +2909,14 @@
         id: Date.now(),
         bed,
         patientName,
-        label: action,
+        label: String(action).replace(/[<>"]/g, ''),
         remaining: mins * 60,
+        endAt: Date.now() + mins * 60000,
         urgent: isUrgent
       });
 
       timers.sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0));
+      saveTimers();
 
       document.getElementById('timerCustomAction').value = '';
       renderTimers();
@@ -2896,11 +2924,13 @@
 
     function removeTimer(id) {
       timers = timers.filter(t => t.id !== id);
+      saveTimers();
       renderTimers();
     }
 
     function dismissAlarm(id) {
       triggeredAlarms = triggeredAlarms.filter(a => a.id !== id);
+      saveTimers();
       if (triggeredAlarms.length === 0) {
         document.title = basePageTitle;
       }
@@ -2941,45 +2971,31 @@
       }).join('');
     }
 
-    setInterval(() => {
-      if (triggeredAlarms.length > 0) {
-        document.title = document.title.startsWith('🚨')
-          ? basePageTitle
-          : `🚨 هشدار بالینی (${triggeredAlarms.length}) — تخت ${triggeredAlarms[0].bed}`;
-      }
-
-      if (timers.length === 0) return;
-      let finishedUrgent = false;
-      let finishedNormal = false;
-
+    function saveTimers(){try{localStorage.setItem('ns_timers_v10',JSON.stringify({timers,triggeredAlarms}))}catch(e){}}
+    function loadTimers(){const d=safeLoad('ns_timers_v10');if(d){timers=cleanObj(Array.isArray(d.timers)?d.timers:[]);triggeredAlarms=cleanObj(Array.isArray(d.triggeredAlarms)?d.triggeredAlarms:[]);}}
+    let lastRing = 0;
+    function tick() {
+      const now = Date.now();
+      let fired = false, urgentFired = false;
       timers.forEach(t => {
-        if (t.remaining > 0) t.remaining--;
-        if (t.remaining === 0) {
-          if (t.urgent) finishedUrgent = true;
-          else finishedNormal = true;
-
-          triggeredAlarms.unshift({
-            id: Date.now() + Math.random(),
-            bed: t.bed,
-            patientName: t.patientName,
-            label: t.label,
-            urgent: t.urgent
-          });
-          sendBackgroundNotification(
-            `${t.urgent ? '🚨 هشدار اورژانسی' : '⏰ یادآور بالینی'} — تخت ${t.bed} (${t.patientName})`,
-            t.label
-          );
-          t.remaining = -1;
+        if (!t.endAt) t.endAt = now + (t.remaining || 0) * 1000;
+        t.remaining = Math.max(0, Math.ceil((t.endAt - now) / 1000));
+        if (t.remaining === 0 && !t.fired) {
+          t.fired = true; fired = true; if (t.urgent) urgentFired = true;
+          triggeredAlarms.unshift({ id: Date.now() + Math.random(), bed: t.bed, patientName: t.patientName, label: t.label, urgent: t.urgent });
+          sendBackgroundNotification(`${t.urgent ? '🚨 هشدار اورژانسی' : '⏰ یادآور بالینی'} — تخت ${t.bed} (${t.patientName})`, t.label);
         }
       });
-
-      if (finishedUrgent || finishedNormal) {
-        playClinicalAlarm(finishedUrgent ? 6 : 4, finishedUrgent);
-        renderAlarmBanners();
+      timers = timers.filter(t => !t.fired);
+      if (fired) { saveTimers(); renderAlarmBanners(); playClinicalAlarm(urgentFired ? 6 : 4, urgentFired); lastRing = now; }
+      if (triggeredAlarms.length > 0) {
+        document.title = `🚨 هشدار بالینی (${triggeredAlarms.length}) — تخت ${triggeredAlarms[0].bed}`;
+        if (now - lastRing > 5000) { playClinicalAlarm(3, triggeredAlarms.some(a => a.urgent)); lastRing = now; }
       }
-      timers = timers.filter(t => t.remaining >= 0);
       renderTimers();
-    }, 1000);
+    }
+    setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', tick);
 
     // پشتیبان‌گیری و مدیریت شیفت
     function openBackupShiftModal() {
@@ -3019,6 +3035,7 @@
           if (!Array.isArray(data.patients) || !Array.isArray(data.tasks)) {
             return alert('فرمت فایل پشتیبان معتبر نیست.');
           }
+          if (!confirm('اطلاعات فعلی با فایل پشتیبان جایگزین می‌شود. ادامه می‌دهید؟')) return;
           patients = data.patients;
           tasks = data.tasks;
           saveData();
@@ -3057,20 +3074,14 @@
       if (btnEl) btnEl.classList.add('active');
     }
 
-    function getSystemSelections() {
-      return {
-        neuro: document.getElementById('sysNeuro')?.value || 'هوشیار و جهت‌یافته به زمان، مکان و شخص (A&O x3)، مردمک‌ها ایزوکور و واکنش‌دهنده به نور؛ بدون نقص عصبی حاد جدید.',
-        cv: document.getElementById('sysCV')?.value || 'همودینامیک پایدار، نبض‌های محیطی قابل لمس و پر شدن مویرگی زیر ۲ ثانیه.',
-        resp: document.getElementById('sysResp')?.value || 'تنفس خودبه‌خودی، منظم و بدون دیسترس تنفسی؛ اشباع اکسیژن در محدوده مطلوب.',
-        gigu: document.getElementById('sysGIGU')?.value || 'شکم نرم، بدون دیستانسیون یا درد حاد؛ برون‌ده ادراری و جذب و دفع مایعات (I&O) در حال ثبت است.',
-        metab: document.getElementById('sysMetab')?.value || 'دمای بدن و قند خون تحت پایش روتین؛ پاسخ به درمان دارویی و عفونی ارزیابی می‌شود.',
-        skin: document.getElementById('sysSkin')?.value || 'پوست سالم و یکپارچه؛ کاتتر/آنژیوکت باز و بدون قرمزی، تورم یا ترشح؛ ایمنی بیمار برقرار است.'
-      };
-    }
+    const SYS_IDS={neuro:'sysNeuro',cv:'sysCV',resp:'sysResp',gigu:'sysGIGU',metab:'sysMetab',skin:'sysSkin'};
+    function getSystemSelections() {const o={};for(const k in SYS_IDS)o[k]=document.getElementById(SYS_IDS[k])?.value||'';return o;}
+    function loadSysControls(p){const s=p.sysNote||{};for(const k in SYS_IDS){const el=document.getElementById(SYS_IDS[k]);if(el)el.value=Array.from(el.options).some(o=>o.value===s[k])?s[k]:'';}}
 
     function generateSystemBySystemText(p) {
       const v = p.vitals || {};
-      const sys = getSystemSelections();
+      const sys = Object.assign({neuro:'',cv:'',resp:'',gigu:'',metab:'',skin:''}, p.sysNote||{});
+      const NA='ارزیابی/ثبت نشده (توسط پرستار تکمیل شود)';
       const statusMap = {
         stable: 'پایدار (Stable)',
         warning: 'نیازمند پایش نزدیک (Observation)',
@@ -3106,20 +3117,20 @@
       return [
         `📋 نوت بالینی سیستم به سیستم (System-by-System Note) — ${dateStr} | ساعت ${nowStr}`,
         `مشخصات بیمار: تخت ${p.bed} | نام: ${p.name}${demoParts ? ` (${demoParts})` : ''} | تشخیص: ${p.diag || 'تحت بررسی بالینی'} | وضعیت کلی: ${statusMap[p.status]}`,
-        `⚠️ حساسیت دارویی / ایمنی: ${p.allergy ? `حساسیت ثبت‌شده به «${p.allergy}» — رعایت کامل احتیاط دارویی` : 'مورد حساسیت دارویی ثبت نشده است (NKDA)'}`,
+        `⚠️ حساسیت دارویی / ایمنی: ${p.allergy ? `حساسیت ثبت‌شده به «${p.allergy}» — رعایت کامل احتیاط دارویی` : 'حساسیت دارویی ثبت نشده (NKDA تأیید نشده — با بیمار/پرونده تطبیق دهید)'}`,
         `--------------------------------------------------`,
         `1. عصبی (Neuro / CNS):`,
-        `   - ${sys.neuro}`,
+        `   - ${sys.neuro || NA}`,
         `2. قلب و عروق (Cardiovascular):`,
-        `   - ${sys.cv} | علائم: ${bpText}، ${prText}.`,
+        `   - ${sys.cv || NA} | علائم: ${bpText}، ${prText}.`,
         `3. تنفس (Respiratory):`,
-        `   - ${sys.resp} | علائم: ${rrText}، ${spo2Text}.`,
+        `   - ${sys.resp || NA} | علائم: ${rrText}، ${spo2Text}.`,
         `4. گوارش، کلیه و مایعات (GI / GU & Fluids):`,
-        `   - ${sys.gigu}`,
+        `   - ${sys.gigu || NA}`,
         `5. اندوکرین، متابولیک و عفونی (Endo / Metabolic / ID):`,
-        `   - ${sys.metab} | ${tempText}، ${bsText}.`,
+        `   - ${sys.metab || NA} | ${tempText}، ${bsText}.`,
         `6. پوست، دسترسی وریدی و ایمنی (Skin / Lines / Safety):`,
-        `   - ${sys.skin}${p.access ? ` | دسترسی فعال: ${p.access}.` : ''}`,
+        `   - ${sys.skin || NA}${p.access ? ` | دسترسی فعال: ${p.access}.` : ''}`,
         `7. اقدامات و داروهای انجام‌شده در شیفت:`,
         `   - ${doneTasks.length > 0 ? doneTasks.join(' ؛ ') : 'تا این لحظه مورد انجام‌شده‌ای در کاردکس تیک نخورده است.'}`,
         `8. برنامه و دستورات باقی‌مانده (Plan / Continuation):`,
@@ -3131,6 +3142,7 @@
       const pid = Number(document.getElementById('sbarPatientSelect').value);
       const p = patients.find(x => x.id === pid);
       if (!p) return;
+      p.sysNote = getSystemSelections(); saveData();
       document.getElementById('systemNoteBox').value = generateSystemBySystemText(p);
     }
 
@@ -3138,7 +3150,7 @@
       const pid = Number(document.getElementById('sbarPatientSelect').value);
       const p = patients.find(x => x.id === pid);
       if (!p) return;
-
+      loadSysControls(p);
       document.getElementById('systemNoteBox').value = generateSystemBySystemText(p);
 
       const statusMap = {
@@ -3161,7 +3173,7 @@
       const doneTasks = tasks.filter(t => t.bed === p.bed && t.done).map(t => t.title);
 
       document.getElementById('sbarS').value = `تخت ${p.bed} — بیمار ${p.name}${p.age ? ` (${p.age} ساله` : ''}${p.weight ? `، ${p.weight}kg)` : (p.age ? ')' : '')} | تشخیص: ${p.diag || 'نامشخص'} | وضعیت: ${statusMap[p.status]}`;
-      document.getElementById('sbarB').value = `${p.allergy ? `حساسیت دارویی: ${p.allergy}` : 'بدون حساسیت دارویی (NKDA)'}${p.access ? ` | دسترسی/درن: ${p.access}` : ''}`;
+      document.getElementById('sbarB').value = `${p.allergy ? `حساسیت دارویی: ${p.allergy}` : 'حساسیت ثبت نشده (تأیید نشده)'}${p.access ? ` | دسترسی/درن: ${p.access}` : ''}`;
       document.getElementById('sbarA').value = `${vitalsText ? `علائم حیاتی: ${vitalsText}` : 'علائم حیاتی ثبت نشده'} | انجام‌شده: ${doneTasks.join('، ') || 'ندارد'}`;
       document.getElementById('sbarR').value = pendingTasks.length > 0
         ? `اقدامات و داروهای باقی‌مانده: ${pendingTasks.join(' ، ')}`
@@ -3244,7 +3256,7 @@
     function normalizeDigits(str) {
       const persian = '۰۱۲۳۴۵۶۷۸۹';
       const arabic = '٠١٢٣٤٥٦٧٨٩';
-      return str.replace(/[۰-۹]/g, d => persian.indexOf(d)).replace(/[٠-٩]/g, d => arabic.indexOf(d));
+      return str.replace(/[۰-۹]/g, d => persian.indexOf(d)).replace(/[٠-٩]/g, d => arabic.indexOf(d)).replace(/٫/g,'.').replace(/٬/g,'');
     }
 
     function fillSampleOrder(num) {
@@ -3263,7 +3275,7 @@
       const raw = document.getElementById('doctorOrderText').value.trim();
       if (!raw) return alert('لطفاً متن اوردر پزشک را تایپ نمایید.');
       const text = normalizeDigits(raw);
-      const lower = text.toLowerCase();
+      const lower = nzText(text);
 
       const calcPid = Number(document.getElementById('calcPatientSelect')?.value);
       const linkedPatient = patients.find(x => x.id === calcPid);
@@ -3273,7 +3285,7 @@
         ? parseFloat(weightMatch[1])
         : (linkedPatient && linkedPatient.weight ? parseFloat(linkedPatient.weight) : null);
 
-      const mcgKgMinMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:mcg\/kg\/min|میکروگرم بر کیلوگرم|mcg)/);
+      const mcgKgMinMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:mcg|µg|ug|میکروگرم)\s*\/\s*kg\s*\/\s*min/);
       const mcgKgMin = mcgKgMinMatch ? parseFloat(mcgKgMinMatch[1]) : null;
 
       const mgKgMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:mg\/kg|میلی\s*گرم\s*بر\s*کیلو|ميلي\s*گرم\s*بر\s*کيلو)/);
@@ -3286,12 +3298,20 @@
       const gMatches = [...lower.matchAll(/(\d+(?:\.\d+)?)\s*(?:gram|gr|گرم|g)(?!\/)/g)].map(m => parseFloat(m[1]) * 1000);
       const allMgValues = [...mgMatches, ...gMatches];
 
-      const mlMatches = [...lower.matchAll(/(\d+(?:\.\d+)?)\s*(?:ml|cc|سی\s*سی|سي\s*سي|میلی\s*لیتر)(?!\/hr)/g)].map(m => parseFloat(m[1]));
+      const mlMatches = [...lower.matchAll(/(\d+(?:\.\d+)?)\s*(?:ml|cc|سی\s*سی|سي\s*سي|میلی\s*لیتر)(?!\s*\/\s*h|\s*در\s*ساعت)/g)].map(m => parseFloat(m[1]));
 
       const freqMatch = lower.match(/هر\s*(\d+)\s*ساعت/);
       const freqHours = freqMatch ? parseInt(freqMatch[1], 10) : null;
 
       const out = [];
+      if (/\/\s*kg\s*\/\s*(?:h|hr|hour|ساعت)/.test(lower)) {
+        document.getElementById('orderParserResult').innerHTML = '<div>⛔ دوز بر حسب «در ساعت» (/kg/hr) شناسایی شد؛ این تب فقط mcg/kg/min را تفسیر می‌کند. محاسبه انجام نشد — از تب «پمپ انفوزیون» استفاده کنید.</div>';
+        return;
+      }
+      if (weight && !weightSane(weight)) {
+        document.getElementById('orderParserResult').innerHTML = '<div>⛔ وزن نامعتبر (' + weight + ' kg) — محاسبه انجام نشد.</div>';
+        return;
+      }
       const drugKey = detectDrugKeyFromText(text);
       const drugObj = DRUG_DATABASE.find(d => d.key === drugKey);
 
@@ -3351,6 +3371,7 @@
         out.push(`<div style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--border); font-weight:600;">💡 نکته اجرایی: ${drugObj.pearls[0]}</div>`);
       }
 
+      out.push('<div style="margin-top:6px;font-size:.78rem;opacity:.9">⚠️ فرض‌ها: اولین mg و اولین ml متن، مقدار و حجم ویال/سرم در نظر گرفته شده‌اند. نتیجه فقط پیشنهاد محاسباتی است؛ با اوردر اصلی تطبیق و توسط نفر دوم تأیید شود.</div>');
       document.getElementById('orderParserResult').innerHTML = out.join('');
     }
 
@@ -3359,7 +3380,7 @@
       const d = parseFloat(document.getElementById('doseMgKg').value);
       const vialMg = parseFloat(document.getElementById('vialMg').value);
       const vialMl = parseFloat(document.getElementById('vialMl').value);
-      if (!w || !d) return alert('وزن بیمار (kg) و دوز تجویزی (mg/kg) را وارد نمایید.');
+      if (!(w > 0) || !(d > 0) || !weightSane(w)) return alert('وزن (بین 0.5 تا 300 kg) و دوز تجویزی (مثبت) را وارد نمایید.');
 
       const totalMg = w * d;
       let html = `<div>• دوز کل محاسبه‌شده: <strong>${totalMg.toFixed(2)} mg</strong></div>`;
@@ -3383,49 +3404,42 @@
       document.getElementById('infBagMg').value = opt.dataset.mg || '';
       document.getElementById('infBagMl').value = opt.dataset.ml || '';
       noteEl.textContent = '💡 ' + opt.dataset.note;
+      document.getElementById('infDoseUnit').value = (opt.value==='amiodarone'||opt.value==='lidocaine') ? 'mg/min' : 'mcg/kg/min';
       noteEl.classList.remove('hidden');
     }
 
+    const INF_UNITS={'mcg/kg/min':{perKg:true,to:d=>d,from:m=>m},'mcg/min':{perKg:false,to:d=>d,from:m=>m},'mg/min':{perKg:false,to:d=>d*1000,from:m=>m/1000},'mg/hr':{perKg:false,to:d=>d*1000/60,from:m=>m*60/1000}};
+    function infInputs(needRate){
+      const u=INF_UNITS[document.getElementById('infDoseUnit').value];
+      const w=parseFloat(document.getElementById('infWeight').value);
+      const dose=parseFloat(document.getElementById('infDoseMcg').value);
+      const rate=parseFloat(document.getElementById('infCurrentRate').value);
+      const bagMg=parseFloat(document.getElementById('infBagMg').value);
+      const bagMl=parseFloat(document.getElementById('infBagMl').value);
+      if (!(bagMg>0)||!(bagMl>0)||(needRate?!(rate>0):!(dose>0))) { alert('مقدار دارو، حجم سرم و '+(needRate?'نرخ پمپ':'دوز')+' را (مثبت) وارد نمایید.'); return null; }
+      if (u.perKg && !weightSane(w)) { alert('برای واحدهای mcg/kg/min وزن معتبر (0.5 تا 300 kg) لازم است.'); return null; }
+      return {u,w,dose,rate,bagMg,bagMl,conc:(bagMg*1000)/bagMl};
+    }
     function calcDrugInfusionFromDose() {
-      const w = parseFloat(document.getElementById('infWeight').value);
-      const mcgKgMin = parseFloat(document.getElementById('infDoseMcg').value);
-      const bagMg = parseFloat(document.getElementById('infBagMg').value);
-      const bagMl = parseFloat(document.getElementById('infBagMl').value);
-
-      if (!w || !mcgKgMin || !bagMg || !bagMl) {
-        return alert('وزن بیمار، دوز (mcg/kg/min) و غلظت سرم (mg و ml) را وارد نمایید.');
-      }
-
-      const concMcgPerMl = (bagMg * 1000) / bagMl;
-      const totalMcgPerMin = w * mcgKgMin;
-      const mlPerHr = (totalMcgPerMin * 60) / concMcgPerMl;
-
+      const c=infInputs(false); if(!c) return;
+      const mcgMin=c.u.to(c.dose)*(c.u.perKg?c.w:1);
+      const mlPerHr=(mcgMin*60)/c.conc;
       document.getElementById('infCurrentRate').value = mlPerHr.toFixed(2);
+      const warn=(mlPerHr>500||mlPerHr<0.1)?'<div>⚠️ نرخ غیرعادی؛ ورودی‌ها را دوباره بررسی کنید.</div>':'';
       document.getElementById('infusionResult').innerHTML = `
         <div>• نرخ پمپ انفوزیون: <strong>${mlPerHr.toFixed(2)} ml/hr</strong></div>
-        <div>• دوز کل در دقیقه: <strong>${totalMcgPerMin.toFixed(1)} mcg/min</strong> | غلظت محلول: <strong>${concMcgPerMl.toFixed(1)} mcg/ml</strong></div>
-      `;
+        <div>• دوز کل در دقیقه: <strong>${mcgMin.toFixed(1)} mcg/min</strong> | غلظت محلول: <strong>${c.conc.toFixed(1)} mcg/ml</strong></div>${warn}
+        <div style="font-size:.78rem">پیشنهاد محاسباتی؛ با اوردر تطبیق و توسط نفر دوم تأیید شود. واحدهای units/kg/hr (انسولین، هپارین) در این نسخه پشتیبانی نمی‌شود.</div>`;
     }
-
     function calcDoseFromCurrentRate() {
-      const w = parseFloat(document.getElementById('infWeight').value);
-      const rateMlHr = parseFloat(document.getElementById('infCurrentRate').value);
-      const bagMg = parseFloat(document.getElementById('infBagMg').value);
-      const bagMl = parseFloat(document.getElementById('infBagMl').value);
-
-      if (!w || !rateMlHr || !bagMg || !bagMl) {
-        return alert('وزن بیمار، نرخ فعلی پمپ (ml/hr) و غلظت سرم (mg و ml) را وارد نمایید.');
-      }
-
-      const concMcgPerMl = (bagMg * 1000) / bagMl;
-      const totalMcgPerMin = (rateMlHr * concMcgPerMl) / 60;
-      const mcgKgMin = totalMcgPerMin / w;
-
-      document.getElementById('infDoseMcg').value = mcgKgMin.toFixed(3);
+      const c=infInputs(true); if(!c) return;
+      const mcgMin=(c.rate*c.conc)/60;
+      const d=c.u.from(c.u.perKg?mcgMin/c.w:mcgMin);
+      document.getElementById('infDoseMcg').value = +d.toFixed(4);
       document.getElementById('infusionResult').innerHTML = `
-        <div>• دوز دریافتی فعلی بیمار: <strong>${mcgKgMin.toFixed(3)} mcg/kg/min</strong></div>
-        <div>• نرخ فعلی پمپ: <strong>${rateMlHr.toFixed(2)} ml/hr</strong> | غلظت محلول: <strong>${concMcgPerMl.toFixed(1)} mcg/ml</strong></div>
-      `;
+        <div>• دوز دریافتی فعلی بیمار: <strong>${+d.toFixed(3)} ${document.getElementById('infDoseUnit').value}</strong></div>
+        <div>• نرخ فعلی پمپ: <strong>${c.rate.toFixed(2)} ml/hr</strong> | غلظت محلول: <strong>${c.conc.toFixed(1)} mcg/ml</strong></div>
+        <div style="font-size:.78rem">پیشنهاد محاسباتی؛ با اوردر تطبیق و توسط نفر دوم تأیید شود.</div>`;
     }
 
     // دستیار سریع نوت پرستاری و پیش‌نمایش چاپ
@@ -3515,7 +3529,7 @@
       if (!inp) return;
       const current = inp.value.trim();
       if (!current) {
-        inp.value = orderText + ' انجام شد';
+        inp.value = orderText;
       } else if (!current.includes(orderText)) {
         inp.value = current + '، ' + orderText;
       }
@@ -3553,10 +3567,10 @@
 
       const lines = [
         `• ورود و ارزیابی اولیه (${timeStr}): ${[arrival, 'بیمار در ' + ward + ' ارزیابی شد'].filter(Boolean).join(' — ')}.`,
-        `• سیستم عصبی و تنفسی (Neuro / Resp): ${neuroResp || 'هوشیار و جهت‌یافته با تنفس خودبه‌خودی تحت پایش'}${complaint ? ` | یافته/شکایت: ${complaint}` : ''}.`,
-        `• قلب، عروق و علائم حیاتی (CV / Vitals): ${vitalsSummary ? vitalsSummary : 'علائم حیاتی تحت پایش'} — پرفیوژن و وضعیت همودینامیک ارزیابی شد.`,
-        `• اقدامات و داروهای انجام‌شده (Interventions): ${actions || 'مراقبت‌های روتین پرستاری و پایش طبق دستور انجام شد'}${docNotified ? ` | اطلاع‌رسانی به پزشک انجام شد${docDetail ? ` (${docDetail})` : ''}` : ''}.`,
-        `• پاسخ بیمار و برنامه ادامه شیفت (Outcome & Plan): ${response || 'پاسخ بیمار به مداخلات تحت پایش است'} | وضعیت فعلی: ${currentStatus || 'پایدار'}${followUp ? ` | پیگیری: ${followUp}` : ''}.`
+        `• سیستم عصبی و تنفسی (Neuro / Resp): ${neuroResp || 'ثبت نشده'}${complaint ? ` | یافته/شکایت: ${complaint}` : ''}.`,
+        `• قلب، عروق و علائم حیاتی (CV / Vitals): ${vitalsSummary ? vitalsSummary : 'ثبت نشده'}.`,
+        `• اقدامات و داروهای انجام‌شده (Interventions): ${actions || 'ثبت نشده'}${docNotified ? ` | اطلاع‌رسانی به پزشک انجام شد${docDetail ? ` (${docDetail})` : ''}` : ''}.`,
+        `• پاسخ بیمار و برنامه ادامه شیفت (Outcome & Plan): ${response || 'ثبت نشده'} | وضعیت فعلی: ${currentStatus || 'ثبت نشده'}${followUp ? ` | پیگیری: ${followUp}` : ''}.`
       ];
 
       const ageWeightText = [
@@ -3571,7 +3585,7 @@
       document.getElementById('psDateTime').textContent = `${dateStr} — ساعت ${timeStr}`;
       document.getElementById('psDiag').textContent = (p && p.diag) ? p.diag : 'ثبت‌نشده';
       document.getElementById('psAccess').textContent = (p && p.access) ? p.access : 'ثبت‌نشده';
-      document.getElementById('psAllergy').textContent = (p && p.allergy) ? `⚠️ ${p.allergy}` : 'بدون حساسیت ثبت‌شده (NKDA)';
+      document.getElementById('psAllergy').textContent = (p && p.allergy) ? `⚠️ ${p.allergy}` : 'حساسیت ثبت نشده (تأیید نشده)';
       document.getElementById('psFinalNote').textContent = lines.join('\n');
 
       document.getElementById('nurseFormArea').classList.add('hidden');
@@ -3594,7 +3608,10 @@
     populateMedDropdown('');
     renderPatients();
     renderTasks();
+    loadTimers();
+    renderAlarmBanners();
     renderTimers();
+    tick();
   </script>
 </body>
 </html>
