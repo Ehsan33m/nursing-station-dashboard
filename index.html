@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f4c81" />
-  <title>میز کار هوشمند بالینی | Clinical Ward Workstation v5</title>
+  <title>میز کار هوشمند بالینی | Clinical Ward Workstation v10</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
   <style>
     :root, [data-theme="light"] {
@@ -114,7 +114,7 @@
     header {
       background: var(--header-bg);
       color: #ffffff;
-      padding: 12px 22px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -128,7 +128,7 @@
     }
     header h1 {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -140,16 +140,30 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
     .badge {
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-weight: 700;
       white-space: nowrap;
       backdrop-filter: blur(6px);
+    }
+    .header-action-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-height: 30px;
+      box-shadow: none;
+    }
+    .header-action-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
     }
     .theme-switcher {
       display: flex;
@@ -163,12 +177,12 @@
       background: transparent;
       color: #ffffff !important;
       border: none;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       cursor: pointer;
       font-weight: 700;
-      min-height: 30px;
+      min-height: 28px;
       box-shadow: none;
     }
     .theme-btn.active {
@@ -178,17 +192,17 @@
     }
 
     .container {
-      max-width: 1480px;
-      margin: 20px auto;
+      max-width: 1500px;
+      margin: 18px auto;
       padding: 0 18px 44px;
       display: grid;
       grid-template-columns: 1.24fr 1.02fr;
-      gap: 22px;
+      gap: 20px;
     }
     .col-stack {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
     .card {
@@ -203,12 +217,12 @@
       box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
     }
     .card h2 {
-      margin: 0 0 16px;
-      font-size: 1.05rem;
+      margin: 0 0 14px;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--primary-dark);
       border-bottom: 2px solid var(--border-soft);
-      padding-bottom: 12px;
+      padding-bottom: 11px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -218,7 +232,7 @@
     [data-theme="dark"] .card h2 { color: var(--primary); }
 
     .section-label {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
       color: var(--text-secondary);
       margin: 10px 0 6px;
@@ -227,9 +241,9 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 9px;
+      margin-bottom: 11px;
     }
 
     .vitals-grid {
@@ -237,14 +251,14 @@
       grid-template-columns: repeat(6, 1fr);
       gap: 8px;
       background: var(--surface-alt);
-      padding: 12px;
+      padding: 11px;
       border-radius: 14px;
       border: 1px solid var(--border-soft);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
     .vital-field { display: flex; flex-direction: column; gap: 4px; }
     .vital-field label {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       color: var(--muted);
       text-align: center;
@@ -252,9 +266,10 @@
     .vital-field input {
       text-align: center;
       font-weight: 700;
-      padding: 8px 4px;
+      padding: 7px 4px;
       direction: ltr;
       border-radius: 9px;
+      min-height: 40px;
     }
 
     .quick-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -262,12 +277,12 @@
       background: var(--primary-light);
       color: var(--primary-dark);
       border: 1px solid var(--border);
-      padding: 6px 12px;
-      font-size: 0.78rem;
+      padding: 5px 11px;
+      font-size: 0.77rem;
       border-radius: 9px;
       cursor: pointer;
       font-weight: 700;
-      min-height: 34px;
+      min-height: 33px;
       box-shadow: var(--shadow-sm);
     }
     .preset-btn.urgent-preset {
@@ -279,13 +294,13 @@
 
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1px solid var(--border);
       border-radius: 11px;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       background: var(--input-bg);
       color: var(--text);
-      min-height: 44px;
+      min-height: 42px;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     textarea { min-height: 68px; line-height: 1.6; resize: vertical; }
@@ -299,13 +314,13 @@
       background: var(--primary);
       color: #ffffff;
       border: none;
-      padding: 11px 16px;
+      padding: 10px 15px;
       border-radius: 11px;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
-      min-height: 44px;
+      min-height: 42px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -313,7 +328,7 @@
       box-shadow: var(--shadow-sm);
     }
     button:hover { filter: brightness(1.06); }
-    [data-theme="dark"] button:not(.secondary):not(.danger):not(.success):not(.tab-btn):not(.theme-btn):not(.preset-btn):not(.nav-item) {
+    [data-theme="dark"] button:not(.secondary):not(.danger):not(.success):not(.tab-btn):not(.theme-btn):not(.preset-btn):not(.nav-item):not(.header-action-btn):not(.chip-option):not(.nurse-step-pill) {
       color: #04101f;
     }
     button:active { transform: scale(0.985); }
@@ -331,8 +346,8 @@
       background: var(--danger);
       color: #ffffff !important;
       padding: 6px 12px;
-      font-size: 0.8rem;
-      min-height: 34px;
+      font-size: 0.79rem;
+      min-height: 33px;
       border-radius: 9px;
     }
     [data-theme="dark"] button.danger {
@@ -349,6 +364,45 @@
     }
     .btn-full { width: 100%; }
 
+    /* کادر خلاصه هوشمند بیمار فعال (Smart Context Strip) */
+    .patient-context-strip {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-right: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 0.81rem;
+      line-height: 1.6;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .patient-context-strip.has-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      border-right-width: 5px;
+    }
+    .ctx-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .ctx-badge.danger-badge {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
     /* کادرهای نکته بالینی و تداخل دارویی */
     .clinical-pearl-box {
       background: var(--info-bg);
@@ -357,7 +411,7 @@
       border-radius: 11px;
       padding: 10px 12px;
       margin-bottom: 10px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       line-height: 1.65;
       color: var(--text);
     }
@@ -371,7 +425,7 @@
       border-radius: 11px;
       padding: 10px 12px;
       margin-bottom: 10px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       line-height: 1.65;
       color: var(--danger);
       font-weight: 700;
@@ -400,7 +454,7 @@
       border: 1px solid var(--border);
       border-right: 5px solid var(--success);
       border-radius: 14px;
-      padding: 15px;
+      padding: 14px;
       background: var(--surface-alt);
       box-shadow: var(--shadow-sm);
       display: flex;
@@ -413,16 +467,35 @@
     .patient-item.warning { border-right-color: var(--warning); background: var(--warning-bg); }
     .patient-item.critical { border-right-color: var(--danger); background: var(--danger-bg); }
     .patient-info { flex: 1; min-width: 0; }
-    .patient-info h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; color: var(--text); }
-    .patient-info p { margin: 3px 0; font-size: 0.84rem; color: var(--text-secondary); }
-    .patient-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .vitals-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .patient-info h3 {
+      margin: 0 0 6px;
+      font-size: 0.99rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .patient-meta-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .patient-meta-pill { color: #e0f2fe; }
+    .patient-info p { margin: 3px 0; font-size: 0.83rem; color: var(--text-secondary); }
+    .patient-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+    .vitals-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .v-pill {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       direction: ltr;
       color: var(--text);
@@ -441,16 +514,28 @@
       display: inline-block;
       background: #fee2e2;
       color: #b91c1c;
-      font-size: 0.78rem;
-      padding: 4px 10px;
+      font-size: 0.77rem;
+      padding: 3px 9px;
       border-radius: 8px;
       font-weight: 700;
-      margin-top: 8px;
+      margin-top: 7px;
     }
     [data-theme="dark"] .allergy-tag {
       background: rgba(239, 68, 68, 0.22);
       border: 1px solid #f87171;
       color: #fecaca;
+    }
+    .access-tag {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-top: 7px;
+      margin-right: 4px;
     }
     [data-theme="dark"] .preset-btn.urgent-preset {
       background: rgba(239, 68, 68, 0.2);
@@ -475,7 +560,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       padding: 20px;
       box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.35);
       max-height: 88vh;
@@ -496,17 +581,17 @@
     .tabs {
       display: flex;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       overflow-x: auto;
       padding-bottom: 4px;
     }
     .tab-btn {
       background: var(--surface-alt);
       color: var(--text-secondary) !important;
-      padding: 7px 14px;
-      font-size: 0.82rem;
+      padding: 6px 13px;
+      font-size: 0.81rem;
       border: 1px solid var(--border);
-      min-height: 36px;
+      min-height: 35px;
       white-space: nowrap;
       box-shadow: none;
       border-radius: 10px;
@@ -536,6 +621,13 @@
       margin-bottom: 12px;
     }
 
+    .kardex-filter-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.3fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .completed-toolbar {
       display: flex;
       justify-content: space-between;
@@ -553,8 +645,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 12px;
-      font-size: 0.88rem;
+      padding: 10px 12px;
+      font-size: 0.87rem;
       gap: 8px;
       background: var(--surface);
       border-radius: 12px;
@@ -582,7 +674,7 @@
       accent-color: var(--success);
     }
     .type-badge {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       padding: 2px 8px;
       border-radius: 7px;
       font-weight: 700;
@@ -592,7 +684,7 @@
     .type-med { background: #dbeafe; color: #1e40af; }
     .type-care { background: #dcfce7; color: #166534; }
     .prn-badge {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       padding: 2px 7px;
       border-radius: 7px;
       background: var(--warning-bg);
@@ -602,7 +694,7 @@
       margin-right: 4px;
     }
     .done-badge {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       padding: 2px 8px;
       border-radius: 7px;
       background: var(--success-bg);
@@ -618,11 +710,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 13px;
+      padding: 10px 13px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
     }
@@ -660,10 +752,10 @@
       gap: 8px;
       background: var(--primary-light);
       color: var(--primary-dark);
-      padding: 11px 13px;
+      padding: 10px 13px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
     }
@@ -679,7 +771,7 @@
       background: var(--danger-bg);
       border: 2px solid var(--danger);
       color: var(--danger);
-      padding: 11px 13px;
+      padding: 10px 13px;
       border-radius: 12px;
       margin-top: 10px;
       display: flex;
@@ -687,7 +779,7 @@
       align-items: center;
       gap: 8px;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     /* ماشین‌حساب دارویی */
@@ -700,7 +792,7 @@
     }
     .calc-box h4 {
       margin: 0 0 8px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 800;
       color: var(--primary-dark);
       display: flex;
@@ -723,7 +815,7 @@
       background: var(--primary-light);
       font-weight: 700;
       color: var(--primary-dark);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       line-height: 1.75;
       border: 1px solid var(--border);
     }
@@ -743,95 +835,18 @@
     /* بخش نوت سیستم بای سیستم */
     .system-note-output {
       font-family: 'Vazirmatn', monospace, sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       line-height: 1.75;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      min-height: 240px;
+      min-height: 230px;
       color: var(--text);
     }
 
-    .mobile-bottom-nav { display: none; }
-    .hidden { display: none !important; }
-
-    @media (max-width: 900px) {
-      body { padding-bottom: 86px; }
-      header { padding: 10px 14px; }
-      header h1 { font-size: 1rem; width: 100%; }
-      .header-meta { width: 100%; justify-content: space-between; }
-      .container { display: block; margin: 14px auto; padding: 0 12px 16px; }
-      .col-stack { display: contents; }
-      .card { border-radius: 18px; padding: 16px; }
-      .mobile-section { display: none; margin-bottom: 14px; }
-      .mobile-section.active-mobile { display: block; animation: fadeIn 0.2s ease-out; }
-      .vitals-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; }
-      .form-grid { grid-template-columns: 1fr; gap: 9px; }
-      .patient-item { flex-direction: column; padding: 14px; }
-      .patient-actions { width: 100%; justify-content: flex-end; }
-
-      .mobile-bottom-nav {
-        display: flex;
-        position: fixed;
-        bottom: 10px;
-        left: 10px;
-        right: 10px;
-        background: var(--nav-bg);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        z-index: 100;
-        padding: 5px 6px;
-        justify-content: space-around;
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
-      }
-      .nav-item {
-        flex: 1;
-        background: transparent !important;
-        color: var(--muted) !important;
-        border: none;
-        padding: 6px 2px;
-        min-height: 52px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 3px;
-        font-size: 0.7rem;
-        font-weight: 700;
-        border-radius: 14px;
-        position: relative;
-        box-shadow: none !important;
-      }
-      .nav-item .nav-icon { font-size: 1.25rem; line-height: 1; }
-      .nav-item.active {
-        color: var(--primary) !important;
-        background: var(--primary-light) !important;
-      }
-      [data-theme="dark"] .nav-item.active { color: #7dd3fc !important; }
-      .nav-badge {
-        position: absolute;
-        top: 3px;
-        right: 18%;
-        background: var(--danger);
-        color: #fff;
-        font-size: 0.64rem;
-        padding: 1px 5px;
-        border-radius: 999px;
-        font-weight: 700;
-      }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  
-    .nurse-note-modal-box {
-      max-width: 760px;
-    }
+    /* دستیار نوت پرستاری و چاپ */
+    .nurse-note-modal-box { max-width: 760px; }
     .nurse-step-bar {
       display: flex;
       gap: 6px;
@@ -898,7 +913,7 @@
       border-radius: 12px;
       padding: 20px 22px;
       line-height: 1.85;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
     }
     .print-sheet-header {
       text-align: center;
@@ -908,7 +923,7 @@
     }
     .print-sheet-header h4 {
       margin: 0 0 4px;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 800;
       color: #0f172a;
     }
@@ -916,7 +931,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 6px 16px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
@@ -927,7 +942,7 @@
       white-space: pre-line;
       min-height: 140px;
       padding: 10px 4px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       line-height: 1.9;
       color: #0f172a;
     }
@@ -938,7 +953,7 @@
       margin-top: 22px;
       padding-top: 14px;
       border-top: 1.5px dashed #64748b;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: #0f172a;
     }
     .sign-line {
@@ -946,6 +961,78 @@
       border-bottom: 1px solid #475569;
       height: 18px;
     }
+
+    .mobile-bottom-nav { display: none; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      body { padding-bottom: 86px; }
+      header { padding: 10px 14px; }
+      header h1 { font-size: 0.98rem; width: 100%; }
+      .header-meta { width: 100%; justify-content: space-between; }
+      .container { display: block; margin: 14px auto; padding: 0 12px 16px; }
+      .col-stack { display: contents; }
+      .card { border-radius: 18px; padding: 16px; }
+      .mobile-section { display: none; margin-bottom: 14px; }
+      .mobile-section.active-mobile { display: block; animation: fadeIn 0.2s ease-out; }
+      .vitals-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; }
+      .form-grid, .kardex-filter-bar { grid-template-columns: 1fr; gap: 9px; }
+      .patient-item { flex-direction: column; padding: 14px; }
+      .patient-actions { width: 100%; flex-direction: row; justify-content: flex-end; }
+
+      .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        background: var(--nav-bg);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        z-index: 100;
+        padding: 5px 6px;
+        justify-content: space-around;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+      }
+      .nav-item {
+        flex: 1;
+        background: transparent !important;
+        color: var(--muted) !important;
+        border: none;
+        padding: 6px 2px;
+        min-height: 52px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        border-radius: 14px;
+        position: relative;
+        box-shadow: none !important;
+      }
+      .nav-item .nav-icon { font-size: 1.25rem; line-height: 1; }
+      .nav-item.active {
+        color: var(--primary) !important;
+        background: var(--primary-light) !important;
+      }
+      [data-theme="dark"] .nav-item.active { color: #7dd3fc !important; }
+      .nav-badge {
+        position: absolute;
+        top: 3px;
+        right: 18%;
+        background: var(--danger);
+        color: #fff;
+        font-size: 0.64rem;
+        padding: 1px 5px;
+        border-radius: 999px;
+        font-weight: 700;
+      }
+    }
+
     @media print {
       body {
         background: #ffffff !important;
@@ -954,7 +1041,7 @@
         margin: 0 !important;
       }
       header, .container, .mobile-bottom-nav,
-      #completedTasksModal, #editVitalsModal,
+      #completedTasksModal, #editVitalsModal, #backupShiftModal,
       .no-print {
         display: none !important;
       }
@@ -983,12 +1070,17 @@
       }
     }
 
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>🩺 میز کار هوشمند بالینی (پزشک و پرستار)</h1>
+    <h1>🩺 میز کار هوشمند بالینی v10</h1>
     <div class="header-meta">
+      <button type="button" class="header-action-btn" onclick="openBackupShiftModal()" title="پشتیبان‌گیری، بازیابی فایل و مدیریت تغییر شیفت">💾 پشتیبان و شیفت</button>
       <div class="theme-switcher" title="تغییر تم ظاهری">
         <button type="button" class="theme-btn active" id="btnLight" onclick="setTheme('light')">☀️ روشن</button>
         <button type="button" class="theme-btn" id="btnNeutral" onclick="setTheme('neutral')">🌫️ خنثی</button>
@@ -1013,7 +1105,13 @@
         <div class="form-grid">
           <input type="text" id="pBed" placeholder="شماره تخت (مثلاً ۱۰۱)" />
           <input type="text" id="pName" placeholder="نام و نام خانوادگی بیمار" />
+          <input type="number" inputmode="numeric" id="pAge" placeholder="سن (سال)" />
+          <input type="number" inputmode="decimal" step="0.1" id="pWeight" placeholder="وزن (kg) — اتصال به محاسبه‌گر" />
+        </div>
+
+        <div class="form-grid">
           <input type="text" id="pDiag" placeholder="تشخیص اولیه / بالینی" />
+          <input type="text" id="pAccess" placeholder="دسترسی وریدی / درن / سوند (مثلاً آنژیوکت آبی دست راست)" />
           <select id="pStatus">
             <option value="stable">وضعیت: پایدار (Stable)</option>
             <option value="warning">وضعیت: نیازمند پایش (Observation)</option>
@@ -1069,7 +1167,7 @@
         <h2>
           <span>💊 کاردکس داروها و اقدامات بالینی</span>
           <button type="button" class="preset-btn" onclick="openCompletedModal()">
-            ✅ مشاهده کارهای انجام‌شده (<span id="completedCountBtn">0</span>)
+            ✅ کارهای انجام‌شده (<span id="completedCountBtn">0</span>)
           </button>
         </h2>
 
@@ -1082,7 +1180,7 @@
           </div>
 
           <div class="form-grid">
-            <select id="medBedSelect" onchange="evaluateDrugSafety()">
+            <select id="medBedSelect" onchange="onMedBedChange()">
               <option value="">انتخاب تخت بیمار...</option>
             </select>
             <select id="medSelect" onchange="onMedSelectChange()">
@@ -1108,6 +1206,9 @@
               <option value="PRN">PRN (در صورت نیاز)</option>
             </select>
           </div>
+
+          <!-- خلاصه هوشمند بیمار انتخاب‌شده -->
+          <div id="medPatientContext" class="hidden"></div>
 
           <!-- نمایش نکات بالینی دارو و هشدار تداخل دارویی -->
           <div id="medPearlContainer" class="hidden"></div>
@@ -1139,7 +1240,7 @@
                 <option value="تعویض آنژیوکت / بررسی محل رگ‌گیری از نظر فلبیت">تعویض آنژیوکت / بررسی محل رگ‌گیری</option>
                 <option value="تخلیه و ثبت حجم درن / هموواگ / چست‌تیوب">تخلیه و ثبت حجم درن / هموواگ / چست‌تیوب</option>
                 <option value="مراقبت از سوند فولی (Foley Catheter Care)">مراقبت از سوند فولی (Foley Care)</option>
-                <option value="آماده‌سازی بیمار برای اتاق عمل (Pre-Op Prep & NPO)">آماده‌سازی بیمار برای اتاق عمل (Pre-Op & NPO)</option>
+                <option value="آماده‌سازی بیمار برای اتاق عمل (Pre-Op Prep & NPO)">آماده‌سازی بیمار برای اتاق عمل (Pre-Op Prep & NPO)</option>
                 <option value="آموزش هنگام ترخیص و تحویل خلاصه پرونده">آموزش هنگام ترخیص و تحویل خلاصه پرونده</option>
               </optgroup>
               <option value="__custom__">✏️ سایر اقدامات (تایپ دستی)...</option>
@@ -1156,13 +1257,24 @@
           <button type="button" class="btn-full" onclick="addCareOrder()">+ ثبت اقدام بالینی</button>
         </div>
 
-        <div class="search-input-wrap">
-          <span class="search-icon">🔎</span>
-          <input type="text" id="kardexListSearch" placeholder="جستجو در کاردکس فعال (نام دارو، اقدام یا شماره تخت)..." oninput="renderTasks()" />
+        <!-- فیلتر ترکیبی تخت + نوع + جستجو در کاردکس -->
+        <div class="kardex-filter-bar">
+          <select id="kardexBedFilter" onchange="renderTasks()">
+            <option value="all">🛏️ همه تخت‌ها</option>
+          </select>
+          <select id="kardexTypeFilter" onchange="renderTasks()">
+            <option value="all">📋 همه انواع (دارو و اقدام)</option>
+            <option value="med">💊 فقط داروها</option>
+            <option value="care">🩺 فقط اقدامات</option>
+          </select>
+          <div class="search-input-wrap" style="margin-bottom:0;">
+            <span class="search-icon">🔎</span>
+            <input type="text" id="kardexListSearch" placeholder="جستجو در کاردکس..." oninput="renderTasks()" />
+          </div>
         </div>
 
         <div class="tabs">
-          <button type="button" class="tab-btn active" onclick="filterTasks('all', this)">همه موارد</button>
+          <button type="button" class="tab-btn active" onclick="filterTasks('all', this)">همه شیفت‌ها</button>
           <button type="button" class="tab-btn" onclick="filterTasks('صبح', this)">شیفت صبح</button>
           <button type="button" class="tab-btn" onclick="filterTasks('عصر', this)">شیفت عصر</button>
           <button type="button" class="tab-btn" onclick="filterTasks('شب', this)">شیفت شب</button>
@@ -1178,11 +1290,18 @@
       <section class="card mobile-section" id="sec-timers">
         <h2>
           <span>⏱️ یادآور صوتی و اورژانسی بیمار</span>
-          <button type="button" class="preset-btn" onclick="playTestAlarm()">🔊 تست صدا</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="preset-btn" onclick="requestDesktopNotification()">🔔 اعلان پس‌زمینه</button>
+            <button type="button" class="preset-btn" onclick="playTestAlarm()">🔊 تست صدا</button>
+          </div>
         </h2>
 
         <div class="quick-presets">
-          <button type="button" class="preset-btn urgent-preset" onclick="applyBloodTransfusionPreset()">🩸 پیش‌تنظیم اورژانسی انفوزیون خون (۱۵ دقیقه)</button>
+          <button type="button" class="preset-btn urgent-preset" onclick="applyBloodTransfusionPreset()">🩸 اورژانسی: پایش خون (۱۵د)</button>
+          <button type="button" class="preset-btn" onclick="quickSetTimerMinutes(5)">⚡ ۵ دقیقه</button>
+          <button type="button" class="preset-btn" onclick="quickSetTimerMinutes(15)">۱۵ دقیقه</button>
+          <button type="button" class="preset-btn" onclick="quickSetTimerMinutes(30)">۳۰ دقیقه</button>
+          <button type="button" class="preset-btn" onclick="quickSetTimerMinutes(60)">۱ ساعت</button>
         </div>
 
         <div class="form-grid">
@@ -1202,6 +1321,7 @@
           <input type="text" id="timerCustomAction" class="hidden" placeholder="عنوان یادآور را بنویسید..." />
           <select id="timerMinutes">
             <option value="1">۱ دقیقه دیگر (تست سریع)</option>
+            <option value="5">۵ دقیقه دیگر</option>
             <option value="15" selected>۱۵ دقیقه دیگر</option>
             <option value="30">۳۰ دقیقه دیگر</option>
             <option value="45">۴۵ دقیقه دیگر</option>
@@ -1215,8 +1335,8 @@
           <div style="display:flex; align-items:center; gap:8px;">
             <input type="checkbox" id="timerUrgent" onchange="syncUrgentToggleStyle()" />
             <div>
-              <div style="font-weight:800; font-size:0.88rem;">🚨 علامت‌گذاری به عنوان یادآور اورژانسی / حیاتی</div>
-              <div style="font-size:0.75rem; opacity:0.85;">نمایش ویژه، زنگ هشدار طولانی‌تر و تاکید بصری در پیگیری</div>
+              <div style="font-weight:800; font-size:0.87rem;">🚨 علامت‌گذاری به عنوان یادآور اورژانسی / حیاتی</div>
+              <div style="font-size:0.74rem; opacity:0.85;">نمایش ویژه، زنگ هشدار طولانی‌تر و اولویت در بالای فهرست</div>
             </div>
           </div>
           <span class="urgent-pill-tag">اورژانسی</span>
@@ -1246,10 +1366,9 @@
           <button type="button" class="tab-btn" onclick="switchNoteTab('note-sbar', this)">📑 گزارش SBAR</button>
         </div>
 
-        <!-- تب نوت سیستم به سیستم ساختاریافته و دقیق -->
         <div id="note-system" class="note-panel">
           <div class="calc-hint" style="margin-bottom:10px;">
-            وضعیت هر سیستم را با یک کلیک مشخص کنید تا نوت استاندارد، کامل و بدون ابهام (مناسب ثبت در پرونده و تحویل شیفت) بدون نیاز به تایپ طولانی ساخته شود:
+            وضعیت هر سیستم را انتخاب کنید تا نوت استاندارد و کامل بر اساس علائم حیاتی، دسترسی وریدی و کاردکس بیمار ساخته شود:
           </div>
 
           <div class="order-box" style="padding:12px; margin-bottom:10px;">
@@ -1312,7 +1431,6 @@
           </div>
         </div>
 
-        <!-- تب SBAR -->
         <div id="note-sbar" class="note-panel hidden">
           <div style="display:flex; flex-direction:column; gap:8px;">
             <textarea id="sbarS" rows="2" placeholder="S (Situation) - شماره تخت، نام بیمار، تشخیص و وضعیت فعلی..."></textarea>
@@ -1327,9 +1445,16 @@
         </div>
       </section>
 
-      <!-- ماشین‌حساب هوشمند دارویی -->
+      <!-- ماشین‌حساب هوشمند دارویی با اتصال مستقیم به وزن بیمار -->
       <section class="card mobile-section" id="sec-calc">
-        <h2>🧮 ماشین‌حساب هوشمند دارویی</h2>
+        <h2>
+          <span>🧮 ماشین‌حساب هوشمند دارویی</span>
+          <select id="calcPatientSelect" onchange="syncCalcPatientContext()" style="width:auto; min-width:190px; min-height:35px; padding:4px 10px; font-size:0.8rem;">
+            <option value="">🛏️ اتصال وزن از بیمار...</option>
+          </select>
+        </h2>
+
+        <div id="calcPatientBanner" class="hidden"></div>
 
         <div class="tabs" id="calcTabs">
           <button type="button" class="tab-btn active" onclick="switchCalcTab('calc-order-parser', this)">✍️ تفسیر اوردر پزشک</button>
@@ -1337,11 +1462,11 @@
           <button type="button" class="tab-btn" onclick="switchCalcTab('calc-infusion', this)">💉 پمپ انفوزیون</button>
         </div>
 
-        <!-- تب جدید: تایپ آزاد اوردر پزشک -->
+        <!-- تب تفسیر اوردر پزشک -->
         <div class="calc-box calc-panel" id="calc-order-parser">
           <h4><span>تایپ اوردر پزشک و استخراج نتیجه بالینی</span></h4>
           <div class="calc-hint">
-            متن اوردر پزشک را به فارسی یا انگلیسی بنویسید تا دوز کل، حجم سرنگ یا نرخ پمپ انفوزیون به صورت خودکار محاسبه شود.
+            اگر بیمار را از منوی بالا انتخاب کرده باشید، وزن او به صورت خودکار در محاسبه لحاظ می‌شود (حتی اگر در متن اوردر وزن ننوشته باشید).
           </div>
           <div class="quick-presets">
             <button type="button" class="preset-btn" onclick="fillSampleOrder(1)">مثال ۱: دوز وزنی + ویال</button>
@@ -1356,7 +1481,7 @@
         <!-- تب دوز وزنی و ویال -->
         <div class="calc-box calc-panel hidden" id="calc-dose">
           <h4><span>محاسبه دوز وزنی (mg) و حجم قابل کشیدن در سرنگ (ml)</span></h4>
-          <div class="calc-hint">وزن بیمار و دوز تجویزی (mg/kg) را وارد کنید؛ در صورت وارد کردن مقدار و حجم ویال/آمپول، حجم دقیق قابل کشیدن محاسبه می‌شود.</div>
+          <div class="calc-hint">وزن بیمار (خودکار از پرونده یا دستی) و دوز تجویزی (mg/kg) را وارد کنید؛ در صورت وارد کردن مقدار و حجم ویال/آمپول، حجم دقیق قابل کشیدن محاسبه می‌شود.</div>
           <div class="form-grid">
             <input type="number" inputmode="decimal" id="doseWeight" placeholder="وزن بیمار (kg)" />
             <input type="number" inputmode="decimal" id="doseMgKg" placeholder="دوز تجویزی (mg/kg)" />
@@ -1402,6 +1527,37 @@
     </div>
   </div>
 
+  <!-- مودال پشتیبان‌گیری، بازیابی و تغییر شیفت -->
+  <div class="modal-backdrop hidden" id="backupShiftModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>💾 مدیریت داده‌ها، پشتیبان‌گیری و تغییر شیفت</h3>
+        <button type="button" class="secondary" style="min-height:34px; padding:4px 10px;" onclick="closeBackupShiftModal()">✕</button>
+      </div>
+
+      <div class="order-box">
+        <span class="section-label" style="margin-top:0;">۱. ذخیره و انتقال پرونده بخش (Export / Import JSON):</span>
+        <div class="calc-hint">برای انتقال اطلاعات بیماران و کاردکس به موبایل/سیستم دیگر یا نگهداری نسخه پشتیبان، خروجی JSON دریافت کنید.</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="success" style="flex:1;" onclick="exportWardBackup()">⬇️ دانلود فایل پشتیبان (JSON)</button>
+          <label class="secondary" style="flex:1; display:inline-flex; align-items:center; justify-content:center; border-radius:11px; padding:10px 14px; font-size:0.86rem; font-weight:700; cursor:pointer; border:1px solid var(--border); background:var(--surface-elevated); min-height:42px;">
+            ⬆️ بازیابی از فایل پشتیبان
+            <input type="file" id="importBackupInput" accept=".json" class="hidden" onchange="importWardBackup(event)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="order-box" style="margin-bottom:0;">
+        <span class="section-label" style="margin-top:0;">۲. پایان شیفت و آماده‌سازی برای شیفت بعدی:</span>
+        <div class="calc-hint">ابتدا گزارش جامع تحویل شیفت را کپی کنید؛ سپس با زدن دکمه «شروع شیفت جدید»، موارد انجام‌شده قبلی پاکسازی می‌شوند تا بیماران و دستورات فعال باقی بمانند.</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="secondary" style="flex:1;" onclick="copyAllWardHandover()">📑 کپی گزارش تحویل کل بخش</button>
+          <button type="button" class="danger" style="flex:1; min-height:42px;" onclick="startNewShiftReset()">🔄 شروع شیفت جدید (پاکسازی انجام‌شده‌ها)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- مودال کارهای انجام‌شده -->
   <div class="modal-backdrop hidden" id="completedTasksModal">
     <div class="modal-box">
@@ -1417,22 +1573,29 @@
     </div>
   </div>
 
-  <!-- مودال ویرایش علائم حیاتی -->
+  <!-- مودال ویرایش علائم حیاتی و مشخصات بیمار -->
   <div class="modal-backdrop hidden" id="editVitalsModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="editModalTitle">ویرایش علائم حیاتی بیمار</h3>
+        <h3 id="editModalTitle">ویرایش پرونده و علائم حیاتی بیمار</h3>
         <button type="button" class="secondary" style="min-height:34px; padding:4px 10px;" onclick="closeEditModal()">✕</button>
       </div>
       <input type="hidden" id="editPatientId" />
 
       <div class="form-grid">
-        <input type="text" id="editDiag" placeholder="تشخیص بالینی" />
+        <input type="number" inputmode="numeric" id="editAge" placeholder="سن (سال)" />
+        <input type="number" inputmode="decimal" step="0.1" id="editWeight" placeholder="وزن (kg)" />
         <select id="editStatus">
           <option value="stable">وضعیت: پایدار (Stable)</option>
           <option value="warning">وضعیت: نیازمند پایش (Observation)</option>
           <option value="critical">وضعیت: بدحال / اورژانسی (Critical)</option>
         </select>
+      </div>
+
+      <div class="form-grid">
+        <input type="text" id="editDiag" placeholder="تشخیص بالینی" />
+        <input type="text" id="editAccess" placeholder="دسترسی وریدی / درن / سوند" />
+        <input type="text" id="editAllergy" placeholder="حساسیت دارویی" />
       </div>
 
       <div class="quick-presets">
@@ -1467,8 +1630,170 @@
       </div>
 
       <div style="display:flex; gap:8px; margin-top:12px;">
-        <button type="button" class="success" style="flex:1;" onclick="saveEditedPatient()">💾 ذخیره تغییرات علائم</button>
+        <button type="button" class="success" style="flex:1;" onclick="saveEditedPatient()">💾 ذخیره تغییرات پرونده</button>
         <button type="button" class="secondary" onclick="closeEditModal()">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال ثبت سریع نوت پرستاری و پیش‌نمایش چاپ -->
+  <div class="modal-backdrop hidden" id="nurseNoteModal">
+    <div class="modal-box nurse-note-modal-box">
+      <div class="modal-header no-print">
+        <h3>📝 دستیار سریع نوت پرستاری و برگه چاپ</h3>
+        <button type="button" class="secondary" style="min-height:34px; padding:4px 10px;" onclick="closeNurseNoteModal()">✕</button>
+      </div>
+
+      <div id="nurseFormArea" class="no-print">
+        <div class="nurse-step-bar">
+          <button type="button" class="nurse-step-pill active" id="stepPill1" onclick="goNurseStep(1)">۱. شروع و ورود</button>
+          <button type="button" class="nurse-step-pill" id="stepPill2" onclick="goNurseStep(2)">۲. وضعیت و اقدام</button>
+          <button type="button" class="nurse-step-pill" id="stepPill3" onclick="goNurseStep(3)">۳. واکنش و جمع‌بندی</button>
+        </div>
+
+        <div id="nurseStep1" class="nurse-step-panel">
+          <div class="form-grid">
+            <div>
+              <label class="section-label" style="margin-top:0;">بیمار و شماره تخت</label>
+              <select id="nnPatientSelect" onchange="syncNursePatientContext()"></select>
+            </div>
+            <div>
+              <label class="section-label" style="margin-top:0;">بخش / فضای مراقبتی</label>
+              <select id="nnWard">
+                <option value="داخلی">بخش داخلی</option>
+                <option value="اورژانس">اورژانس / اتفاقات</option>
+                <option value="جراحی">بخش جراحی</option>
+                <option value="ICU / CCU">بخش ICU / CCU</option>
+                <option value="سایر بخش‌ها">سایر بخش‌ها</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="section-label">نحوه ورود یا تحویل بیمار (انتخاب سریع یا تایپ کوتاه):</label>
+          <div class="chip-row" data-target="nnArrival">
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnArrival', 'با ویلچر همراه خانواده وارد شد')">ویلچر و همراه</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnArrival', 'با برانکارد تحویل داده شد')">برانکارد</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnArrival', 'تحویل از ریکاوری پس از عمل')">تحویل از ریکاوری</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnArrival', 'در حال استراحت روی تخت')">استراحت روی تخت</button>
+          </div>
+          <input type="text" id="nnArrival" placeholder="مثلاً: تحویل از ریکاوری یا ورود با برانکارد..." style="margin-bottom:10px;" />
+
+          <label class="section-label">وضعیت اولیه هوشیاری و تنفس:</label>
+          <div class="chip-row" data-target="nnNeuroResp">
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnNeuroResp', 'هوشیار و جهت‌یافته به زمان، مکان و شخص (A&O x3) با تنفس خودبه‌خودی')">هوشیار + تنفس خودبه‌خودی</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnNeuroResp', 'هوشیار و نیازمند اکسیژن کمکی با نازال کانولا')">هوشیار + اکسیژن نازال</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnNeuroResp', 'خواب‌آلود اما پاسخ‌گو به تحریک کلامی')">خواب‌آلود / پاسخ‌گو</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnNeuroResp', 'تحت سدیشن و حمایت تنفسی با ونتیلاتور')">سدیشن / ونتیلاتور</button>
+          </div>
+          <input type="text" id="nnNeuroResp" placeholder="وضعیت هوشیاری و راه هوایی/تنفس..." />
+
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+            <button type="button" onclick="goNurseStep(2)">مرحله بعد ←</button>
+          </div>
+        </div>
+
+        <div id="nurseStep2" class="nurse-step-panel hidden">
+          <label class="section-label" style="margin-top:0;">شکایت اصلی یا یافته بالینی مهم:</label>
+          <div class="chip-row" data-target="nnComplaint">
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'شروع درد موضعی با شدت متوسط (۵/۱۰)')">درد (۵/۱۰)</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'احساس تنگی نفس و نیاز به پایش اکسیژناسیون')">تنگی نفس</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'افزایش دمای بدن و ناآرامی عمومی')">تب</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'تهوع و بی‌اشتهایی پس از شروع درمان')">تهوع</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'تغییر در علائم حیاتی یا وضعیت پانسمان/درن')">تغییر علائم / درن</button>
+          </div>
+          <input type="text" id="nnComplaint" placeholder="شرح کوتاه شکایت بیمار یا یافته عینی..." style="margin-bottom:10px;" />
+
+          <label class="section-label">اقدامات پرستاری انجام‌شده (می‌توانید از کاردکس بیمار هم انتخاب کنید):</label>
+          <div class="chip-row" id="nnOrderChips"></div>
+          <input type="text" id="nnActions" placeholder="داروهای داده‌شده، سرم، پانسمان، ساکشن یا آموزش..." style="margin-bottom:10px;" />
+
+          <label class="section-label">هماهنگی و اطلاع‌رسانی به پزشک:</label>
+          <div class="form-grid" style="margin-bottom:0;">
+            <select id="nnDoctorNotified" onchange="toggleDoctorDetail()">
+              <option value="no">اطلاع‌رسانی به پزشک: خیر</option>
+              <option value="yes">اطلاع‌رسانی به پزشک: بله</option>
+            </select>
+            <input type="text" id="nnDoctorDetail" class="hidden" placeholder="زمان، علت کوتاه و دستور جدید پزشک..." />
+          </div>
+
+          <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
+            <button type="button" class="secondary" onclick="goNurseStep(1)">→ مرحله قبل</button>
+            <button type="button" onclick="goNurseStep(3)">مرحله بعد ←</button>
+          </div>
+        </div>
+
+        <div id="nurseStep3" class="nurse-step-panel hidden">
+          <label class="section-label" style="margin-top:0;">واکنش بیمار پس از اقدامات:</label>
+          <div class="chip-row" data-target="nnResponse">
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnResponse', 'به دنبال مداخلات انجام‌شده، شدت علامت کاهش یافت')">کاهش علامت / بهبود</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnResponse', 'پس از اقدامات، بیمار آرام‌تر و همودینامیک پایدارتر شد')">آرام‌تر و پایدارتر</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnResponse', 'واکنش حاد نامطلوبی مشاهده نشد و تحت پایش است')">بدون عارضه / تحت پایش</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnResponse', 'علامت همچنان نیازمند ارزیابی و پیگیری مجدد است')">نیاز به پیگیری بیشتر</button>
+          </div>
+          <input type="text" id="nnResponse" placeholder="پاسخ بیمار به دارو یا اقدام..." style="margin-bottom:10px;" />
+
+          <div class="form-grid">
+            <div>
+              <label class="section-label" style="margin-top:0;">وضعیت فعلی بیمار</label>
+              <select id="nnCurrentStatus">
+                <option value="پایدار">پایدار</option>
+                <option value="تحت پایش">تحت پایش</option>
+                <option value="نیازمند مراقبت ویژه">نیازمند مراقبت ویژه</option>
+              </select>
+            </div>
+            <div>
+              <label class="section-label" style="margin-top:0;">نکته کلیدی ادامه شیفت</label>
+              <input type="text" id="nnFollowUp" placeholder="مثلاً: کنترل مجدد علائم حیاتی یا پایش درن..." />
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
+            <button type="button" class="secondary" onclick="goNurseStep(2)">→ مرحله قبل</button>
+            <button type="button" class="success" onclick="buildPrintableNurseNote()">✨ تولید نوت سیستم‌به‌سیستم و چاپ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="nursePrintArea" class="hidden">
+        <div class="print-sheet">
+          <div class="print-sheet-header">
+            <h4>گزارش بالینی سیستم به سیستم (System-by-System Nursing Note)</h4>
+            <div style="font-size:0.78rem; color:#475569;" id="psWardSubtitle">بخش مراقبتی</div>
+          </div>
+
+          <div class="print-meta-grid">
+            <div><strong>نام بیمار:</strong> <span id="psName">—</span></div>
+            <div><strong>شماره تخت:</strong> <span id="psBed">—</span></div>
+            <div><strong>سن / وزن:</strong> <span id="psAgeWeight">—</span></div>
+            <div><strong>تاریخ و ساعت ثبت:</strong> <span id="psDateTime">—</span></div>
+            <div><strong>تشخیص بالینی:</strong> <span id="psDiag">—</span></div>
+            <div><strong>دسترسی وریدی / درن:</strong> <span id="psAccess">—</span></div>
+            <div style="grid-column: 1 / -1;"><strong>حساسیت دارویی / وضعیت ایمنی:</strong> <span id="psAllergy">—</span></div>
+          </div>
+
+          <div class="print-note-body" id="psFinalNote" contenteditable="true" title="برای اصلاح جزئی متن پیش از چاپ می‌توانید کلیک کنید"></div>
+
+          <div class="print-sign-grid">
+            <div>
+              <strong>نام پرستار:</strong>
+              <div class="sign-line"></div>
+            </div>
+            <div>
+              <strong>کد نظام پرستاری / پرسنلی:</strong>
+              <div class="sign-line"></div>
+            </div>
+            <div>
+              <strong>امضا و مهر پرستار:</strong>
+              <div class="sign-line"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+          <button type="button" class="secondary" onclick="backToNurseForm()">✏️ ویرایش پاسخ‌ها</button>
+          <button type="button" class="secondary" onclick="copyPrintableNoteText()">📋 کپی متن نوت</button>
+          <button type="button" class="success" style="flex:1;" onclick="window.print()">🖨️ پرینت برگه نوت</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1500,9 +1825,6 @@
   </nav>
 
   <script>
-
-
-    // پایگاه داده داروها + نکات بالینی + کلیدواژه تداخلات
     const DRUG_DATABASE = [
       {
         key: 'ceftriaxone',
@@ -1516,7 +1838,7 @@
       {
         key: 'vancomycin',
         category: 'آنتی‌بیوتیک‌ها',
-        label: 'ونکومایسین ۱ گرم (Vancomycin 1g)',
+        label: 'ونکومایسون ۱ گرم (Vancomycin 1g)',
         pearls: [
           'انفوزیون آهسته حداقل طی ۶۰ دقیقه (حداکثر 10mg/min) برای پیشگیری از سندرم مرد قرمز (Red Man Syndrome) و افت فشار ضروری است.',
           'پایش عملکرد کلیه (Cr/BUN) و سطح سرمی دارو (Trough) در مصرف هم‌زمان با داروهای نفروتوکسیک الزامی است.'
@@ -1704,7 +2026,6 @@
       }
     ];
 
-    // پایگاه قوانین تداخلات دارویی مهم در بخش
     const DDI_RULES = [
       {
         drugs: ['vancomycin', 'tazocin'],
@@ -1859,6 +2180,35 @@
       evaluateDrugSafety();
     }
 
+    function onMedBedChange() {
+      const bed = document.getElementById('medBedSelect').value;
+      const box = document.getElementById('medPatientContext');
+      const p = patients.find(x => x.bed === bed);
+      if (p) {
+        const v = p.vitals || {};
+        const vBrief = [
+          v.bp ? `BP:${v.bp}` : '',
+          v.pr ? `PR:${v.pr}` : '',
+          v.spo2 ? `SpO2:${v.spo2}%` : '',
+          v.bs ? `BS:${v.bs}` : ''
+        ].filter(Boolean).join(' | ');
+        box.className = `patient-context-strip ${p.allergy ? 'has-danger' : ''}`;
+        box.innerHTML = `
+          <div>
+            <strong>تخت ${p.bed} (${p.name})</strong>
+            ${p.weight ? `<span class="ctx-badge">⚖️ ${p.weight} kg</span>` : ''}
+            ${p.access ? `<span class="ctx-badge">💉 ${p.access}</span>` : ''}
+            ${vBrief ? `<span class="ctx-badge" style="direction:ltr;">${vBrief}</span>` : ''}
+          </div>
+          ${p.allergy ? `<span class="ctx-badge danger-badge">⚠️ حساسیت: ${p.allergy}</span>` : ''}
+        `;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+      evaluateDrugSafety();
+    }
+
     function evaluateDrugSafety() {
       const bed = document.getElementById('medBedSelect').value;
       const sel = document.getElementById('medSelect');
@@ -1886,7 +2236,6 @@
         pearlContainer.classList.add('hidden');
       }
 
-      // بررسی تداخلات دارویی با داروهای ثبت‌شده برای همین تخت + حساسیت دارویی بیمار
       const warnings = [];
       if (bed) {
         const patient = patients.find(p => p.bed === bed);
@@ -1966,6 +2315,27 @@
       playClinicalAlarm(2, false);
     }
 
+    function requestDesktopNotification() {
+      if (!('Notification' in window)) {
+        return alert('مرورگر شما از اعلان دسکتاپ/پس‌زمینه پشتیبانی نمی‌کند.');
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          alert('✅ اعلان‌های پس‌زمینه فعال شدند؛ حتی اگر تب مرورگر در پس‌زمینه باشد، هشدار پایان تایمر نمایش داده می‌شود.');
+        } else {
+          alert('دسترسی اعلان توسط مرورگر مسدود یا رد شد.');
+        }
+      });
+    }
+
+    function sendBackgroundNotification(title, body) {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body });
+        } catch (e) {}
+      }
+    }
+
     function switchMobileTab(sectionId, btnEl) {
       document.querySelectorAll('.mobile-section').forEach(sec => sec.classList.remove('active-mobile'));
       const target = document.getElementById(sectionId);
@@ -1987,12 +2357,15 @@
     }
     setTheme(localStorage.getItem('ns_theme') || 'light');
 
-    let patients = JSON.parse(localStorage.getItem('ns_patients_v8')) || [
+    let patients = JSON.parse(localStorage.getItem('ns_patients_v10')) || JSON.parse(localStorage.getItem('ns_patients_v8')) || [
       {
         id: 1,
         bed: '۱۰۱',
         name: 'علی رضایی',
+        age: '58',
+        weight: '76',
         diag: 'پنومونی اکتسابی از جامعه (CAP)',
+        access: 'آنژیوکت سبز ساعد چپ',
         vitals: { bp: '120/80', pr: '84', rr: '18', temp: '37.4', spo2: '95', bs: '105' },
         allergy: 'پنی‌سیلین',
         status: 'stable'
@@ -2001,14 +2374,17 @@
         id: 2,
         bed: '۱۰۴',
         name: 'زهرا محمدی',
+        age: '34',
+        weight: '64',
         diag: 'کتواسیدوز دیابتی (DKA)',
+        access: 'دو لاین وریدی محیطی + سوند فولی',
         vitals: { bp: '100/60', pr: '112', rr: '24', temp: '37.1', spo2: '96', bs: '310' },
         allergy: '',
         status: 'critical'
       }
     ];
 
-    let tasks = JSON.parse(localStorage.getItem('ns_tasks_v8')) || [
+    let tasks = JSON.parse(localStorage.getItem('ns_tasks_v10')) || JSON.parse(localStorage.getItem('ns_tasks_v8')) || [
       { id: 101, type: 'med', title: 'سفتریاکسون ۱ گرم (Ceftriaxone 1g) (IV - BD (هر ۱۲ ساعت))', bed: '۱۰۱', time: '10:00', shift: 'صبح', done: false, doneAt: '' },
       { id: 102, type: 'care', title: 'چک قند خون گلوکومتری (BS Q6h)', bed: '۱۰۴', time: '11:00', shift: 'صبح', done: false, doneAt: '' }
     ];
@@ -2016,6 +2392,7 @@
     let currentFilter = 'all';
     let timers = [];
     let triggeredAlarms = [];
+    const basePageTitle = document.title;
 
     function updateClock() {
       const now = new Date();
@@ -2030,8 +2407,8 @@
     updateClock();
 
     function saveData() {
-      localStorage.setItem('ns_patients_v8', JSON.stringify(patients));
-      localStorage.setItem('ns_tasks_v8', JSON.stringify(tasks));
+      localStorage.setItem('ns_patients_v10', JSON.stringify(patients));
+      localStorage.setItem('ns_tasks_v10', JSON.stringify(tasks));
     }
 
     function fillNormalVitals(mode) {
@@ -2051,15 +2428,68 @@
 
     function updatePatientDropdowns() {
       const bedOptions = '<option value="">انتخاب تخت بیمار...</option>' +
-        patients.map(p => `<option value="${p.bed}">تخت ${p.bed} (${p.name})</option>`).join('');
+        patients.map(p => `<option value="${p.bed}">تخت ${p.bed} (${p.name}${p.weight ? ` — ${p.weight}kg` : ''})</option>`).join('');
 
       document.getElementById('medBedSelect').innerHTML = bedOptions;
       document.getElementById('careBedSelect').innerHTML = bedOptions;
       document.getElementById('timerBedSelect').innerHTML = bedOptions;
 
+      const kardexBedFilter = document.getElementById('kardexBedFilter');
+      if (kardexBedFilter) {
+        const prevBed = kardexBedFilter.value;
+        kardexBedFilter.innerHTML = '<option value="all">🛏️ همه تخت‌ها</option>' +
+          patients.map(p => `<option value="${p.bed}">تخت ${p.bed} (${p.name})</option>`).join('');
+        if (prevBed && Array.from(kardexBedFilter.options).some(o => o.value === prevBed)) {
+          kardexBedFilter.value = prevBed;
+        }
+      }
+
       const sbarOptions = '<option value="">انتخاب بیمار جهت تولید نوت و گزارش...</option>' +
         patients.map(p => `<option value="${p.id}">تخت ${p.bed} — ${p.name}</option>`).join('');
-      document.getElementById('sbarPatientSelect').innerHTML = sbarOptions;
+      const sbarSel = document.getElementById('sbarPatientSelect');
+      const prevSbar = sbarSel.value;
+      sbarSel.innerHTML = sbarOptions;
+      if (prevSbar && Array.from(sbarSel.options).some(o => o.value === prevSbar)) {
+        sbarSel.value = prevSbar;
+      }
+
+      const calcSel = document.getElementById('calcPatientSelect');
+      if (calcSel) {
+        const prevCalc = calcSel.value;
+        calcSel.innerHTML = '<option value="">🛏️ اتصال وزن از بیمار...</option>' +
+          patients.map(p => `<option value="${p.id}">تخت ${p.bed} — ${p.name}${p.weight ? ` (${p.weight} kg)` : ''}</option>`).join('');
+        if (prevCalc && Array.from(calcSel.options).some(o => o.value === prevCalc)) {
+          calcSel.value = prevCalc;
+        }
+      }
+    }
+
+    function syncCalcPatientContext() {
+      const calcSel = document.getElementById('calcPatientSelect');
+      const banner = document.getElementById('calcPatientBanner');
+      if (!calcSel || !banner) return;
+      const pid = Number(calcSel.value);
+      const p = patients.find(x => x.id === pid);
+      if (!p) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      if (p.weight) {
+        document.getElementById('doseWeight').value = p.weight;
+        document.getElementById('infWeight').value = p.weight;
+      }
+
+      banner.className = `patient-context-strip ${p.allergy ? 'has-danger' : ''}`;
+      banner.innerHTML = `
+        <div>
+          <strong>بیمار متصل: تخت ${p.bed} (${p.name})</strong>
+          ${p.weight ? `<span class="ctx-badge">⚖️ وزن: ${p.weight} kg (درج شد)</span>` : '<span class="ctx-badge">⚠️ وزن ثبت نشده</span>'}
+          ${p.age ? `<span class="ctx-badge">سن: ${p.age} سال</span>` : ''}
+        </div>
+        ${p.allergy ? `<span class="ctx-badge danger-badge">⚠️ حساسیت: ${p.allergy}</span>` : ''}
+      `;
+      banner.classList.remove('hidden');
     }
 
     function renderPatients() {
@@ -2079,7 +2509,11 @@
         return `
           <div class="patient-item ${p.status}">
             <div class="patient-info">
-              <h3>تخت ${p.bed} — ${p.name}</h3>
+              <h3>
+                <span>تخت ${p.bed} — ${p.name}</span>
+                ${p.age ? `<span class="patient-meta-pill">${p.age} ساله</span>` : ''}
+                ${p.weight ? `<span class="patient-meta-pill">⚖️ ${p.weight} kg</span>` : ''}
+              </h3>
               <p><strong>تشخیص:</strong> ${p.diag || 'ثبت نشده'}</p>
               <div class="vitals-badges">
                 ${v.bp ? `<span class="v-pill">BP: ${v.bp}</span>` : ''}
@@ -2089,10 +2523,14 @@
                 ${v.spo2 ? `<span class="v-pill ${spo2Abn ? 'abnormal' : ''}">SpO2: ${v.spo2}%</span>` : ''}
                 ${v.bs ? `<span class="v-pill ${bsAbn ? 'abnormal' : ''}">BS: ${v.bs}</span>` : ''}
               </div>
-              ${p.allergy ? `<span class="allergy-tag">⚠️ حساسیت دارویی: ${p.allergy}</span>` : ''}
+              <div>
+                ${p.allergy ? `<span class="allergy-tag">⚠️ حساسیت دارویی: ${p.allergy}</span>` : ''}
+                ${p.access ? `<span class="access-tag">💉 ${p.access}</span>` : ''}
+              </div>
             </div>
             <div class="patient-actions">
-              <button type="button" class="secondary" style="min-height:34px; padding:6px 10px; font-size:0.8rem;" onclick="openEditModal(${p.id})">✏️ ویرایش علائم</button>
+              <button type="button" class="secondary" style="min-height:33px; padding:5px 10px; font-size:0.79rem;" onclick="openEditModal(${p.id})">✏️ ویرایش</button>
+              <button type="button" class="preset-btn" style="min-height:33px; padding:5px 10px; font-size:0.79rem;" onclick="quickSelectPatientForCalc(${p.id})">🧮 محاسبه</button>
               <button type="button" class="danger" onclick="removePatient(${p.id})">حذف</button>
             </div>
           </div>
@@ -2101,13 +2539,31 @@
       updatePatientDropdowns();
     }
 
+    function quickSelectPatientForCalc(patientId) {
+      const calcSel = document.getElementById('calcPatientSelect');
+      if (calcSel) {
+        calcSel.value = String(patientId);
+        syncCalcPatientContext();
+      }
+      if (window.innerWidth <= 900) {
+        const navBtns = document.querySelectorAll('.mobile-bottom-nav .nav-item');
+        switchMobileTab('sec-calc', navBtns[4]);
+      } else {
+        document.getElementById('sec-calc')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
     function openEditModal(id) {
       const p = patients.find(x => x.id === id);
       if (!p) return;
       const v = p.vitals || {};
       document.getElementById('editPatientId').value = p.id;
-      document.getElementById('editModalTitle').textContent = `ویرایش علائم حیاتی — تخت ${p.bed} (${p.name})`;
+      document.getElementById('editModalTitle').textContent = `ویرایش پرونده — تخت ${p.bed} (${p.name})`;
+      document.getElementById('editAge').value = p.age || '';
+      document.getElementById('editWeight').value = p.weight || '';
       document.getElementById('editDiag').value = p.diag || '';
+      document.getElementById('editAccess').value = p.access || '';
+      document.getElementById('editAllergy').value = p.allergy || '';
       document.getElementById('editStatus').value = p.status || 'stable';
       document.getElementById('evBP').value = v.bp || '';
       document.getElementById('evPR').value = v.pr || '';
@@ -2127,7 +2583,11 @@
       const p = patients.find(x => x.id === id);
       if (!p) return;
 
+      p.age = document.getElementById('editAge').value.trim();
+      p.weight = document.getElementById('editWeight').value.trim();
       p.diag = document.getElementById('editDiag').value.trim();
+      p.access = document.getElementById('editAccess').value.trim();
+      p.allergy = document.getElementById('editAllergy').value.trim();
       p.status = document.getElementById('editStatus').value;
       p.vitals = {
         bp: document.getElementById('evBP').value.trim(),
@@ -2140,6 +2600,8 @@
 
       saveData();
       renderPatients();
+      syncCalcPatientContext();
+      onMedBedChange();
       closeEditModal();
     }
 
@@ -2152,7 +2614,10 @@
         id: Date.now(),
         bed,
         name,
+        age: document.getElementById('pAge').value.trim(),
+        weight: document.getElementById('pWeight').value.trim(),
         diag: document.getElementById('pDiag').value.trim(),
+        access: document.getElementById('pAccess').value.trim(),
         vitals: {
           bp: document.getElementById('vBP').value.trim(),
           pr: document.getElementById('vPR').value.trim(),
@@ -2165,7 +2630,7 @@
         status: document.getElementById('pStatus').value
       });
 
-      ['pBed','pName','pDiag','pAllergy'].forEach(id => document.getElementById(id).value = '');
+      ['pBed','pName','pAge','pWeight','pDiag','pAccess','pAllergy'].forEach(id => document.getElementById(id).value = '');
       clearVitals('add');
       saveData();
       renderPatients();
@@ -2274,7 +2739,7 @@
               ${isDone && t.doneAt ? `<span class="done-badge">✓ انجام‌شده ${t.doneAt}</span>` : ''}
             </div>
           </div>
-          <button type="button" class="secondary" style="padding:4px 10px; min-height:34px;" onclick="removeTask(${t.id})" title="حذف">×</button>
+          <button type="button" class="secondary" style="padding:4px 10px; min-height:33px;" onclick="removeTask(${t.id})" title="حذف">×</button>
         </div>
       `;
     }
@@ -2300,12 +2765,22 @@
     function renderTasks() {
       const pendingContainer = document.getElementById('pendingTaskSection');
       const searchQ = (document.getElementById('kardexListSearch')?.value || '').trim().toLowerCase();
+      const bedFilter = document.getElementById('kardexBedFilter')?.value || 'all';
+      const typeFilter = document.getElementById('kardexTypeFilter')?.value || 'all';
 
       let filtered = currentFilter === 'all'
         ? tasks
         : currentFilter === 'PRN'
           ? tasks.filter(t => t.isPRN || t.shift.includes('PRN') || t.title.includes('PRN'))
           : tasks.filter(t => t.shift.includes(currentFilter));
+
+      if (bedFilter !== 'all') {
+        filtered = filtered.filter(t => t.bed === bedFilter);
+      }
+
+      if (typeFilter !== 'all') {
+        filtered = filtered.filter(t => t.type === typeFilter);
+      }
 
       if (searchQ) {
         filtered = filtered.filter(t =>
@@ -2330,7 +2805,7 @@
 
       pendingContainer.innerHTML = pendingList.length > 0
         ? pendingList.map(t => renderSingleTaskRow(t, false)).join('')
-        : '<p style="font-size:0.84rem; color:var(--muted); margin:10px 0 4px;">مورد در انتظار انجامی مطابق با این فیلتر یا جستجو یافت نشد.</p>';
+        : '<p style="font-size:0.84rem; color:var(--muted); margin:10px 0 4px;">مورد در انتظار انجامی مطابق با فیلترهای انتخاب‌شده یافت نشد.</p>';
 
       if (!document.getElementById('completedTasksModal').classList.contains('hidden')) {
         renderCompletedModalList();
@@ -2374,6 +2849,10 @@
       } else {
         box.classList.remove('is-urgent');
       }
+    }
+
+    function quickSetTimerMinutes(mins) {
+      document.getElementById('timerMinutes').value = String(mins);
     }
 
     function applyBloodTransfusionPreset() {
@@ -2422,6 +2901,9 @@
 
     function dismissAlarm(id) {
       triggeredAlarms = triggeredAlarms.filter(a => a.id !== id);
+      if (triggeredAlarms.length === 0) {
+        document.title = basePageTitle;
+      }
       renderAlarmBanners();
     }
 
@@ -2460,6 +2942,12 @@
     }
 
     setInterval(() => {
+      if (triggeredAlarms.length > 0) {
+        document.title = document.title.startsWith('🚨')
+          ? basePageTitle
+          : `🚨 هشدار بالینی (${triggeredAlarms.length}) — تخت ${triggeredAlarms[0].bed}`;
+      }
+
       if (timers.length === 0) return;
       let finishedUrgent = false;
       let finishedNormal = false;
@@ -2477,6 +2965,10 @@
             label: t.label,
             urgent: t.urgent
           });
+          sendBackgroundNotification(
+            `${t.urgent ? '🚨 هشدار اورژانسی' : '⏰ یادآور بالینی'} — تخت ${t.bed} (${t.patientName})`,
+            t.label
+          );
           t.remaining = -1;
         }
       });
@@ -2488,6 +2980,74 @@
       timers = timers.filter(t => t.remaining >= 0);
       renderTimers();
     }, 1000);
+
+    // پشتیبان‌گیری و مدیریت شیفت
+    function openBackupShiftModal() {
+      document.getElementById('backupShiftModal').classList.remove('hidden');
+    }
+
+    function closeBackupShiftModal() {
+      document.getElementById('backupShiftModal').classList.add('hidden');
+    }
+
+    function exportWardBackup() {
+      const payload = {
+        version: 'v10',
+        exportedAt: new Date().toISOString(),
+        patients,
+        tasks
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateTag = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `ward-backup-${dateTag}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importWardBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.patients) || !Array.isArray(data.tasks)) {
+            return alert('فرمت فایل پشتیبان معتبر نیست.');
+          }
+          patients = data.patients;
+          tasks = data.tasks;
+          saveData();
+          renderPatients();
+          renderTasks();
+          closeBackupShiftModal();
+          alert(`✅ بازیابی موفق: ${patients.length} بیمار و ${tasks.length} دستور کاردکس بارگذاری شد.`);
+        } catch (err) {
+          alert('خطا در خواندن فایل JSON.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function startNewShiftReset() {
+      const doneCount = tasks.filter(t => t.done).length;
+      if (doneCount === 0) {
+        return alert('هیچ کار انجام‌شده‌ای برای پاکسازی وجود ندارد؛ تمام دستورات فعلی در انتظار انجام هستند.');
+      }
+      if (!confirm(`آیا مطمئن هستید که ${doneCount} مورد انجام‌شده از شیفت قبل پاکسازی شوند و بیماران و دستورات باقی‌مانده حفظ گردند؟`)) {
+        return;
+      }
+      tasks = tasks.filter(t => !t.done);
+      saveData();
+      renderTasks();
+      closeBackupShiftModal();
+      alert('✅ کارهای انجام‌شده شیفت قبل پاکسازی شدند و کاردکس برای شیفت جدید آماده است.');
+    }
 
     // نوت سیستم بای سیستم و SBAR
     function switchNoteTab(panelId, btnEl) {
@@ -2538,10 +3098,14 @@
 
       const nowStr = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
       const dateStr = new Date().toLocaleDateString('fa-IR');
+      const demoParts = [
+        p.age ? `سن: ${p.age} سال` : '',
+        p.weight ? `وزن: ${p.weight} kg` : ''
+      ].filter(Boolean).join(' | ');
 
       return [
         `📋 نوت بالینی سیستم به سیستم (System-by-System Note) — ${dateStr} | ساعت ${nowStr}`,
-        `مشخصات بیمار: تخت ${p.bed} | نام: ${p.name} | تشخیص: ${p.diag || 'تحت بررسی بالینی'} | وضعیت کلی: ${statusMap[p.status]}`,
+        `مشخصات بیمار: تخت ${p.bed} | نام: ${p.name}${demoParts ? ` (${demoParts})` : ''} | تشخیص: ${p.diag || 'تحت بررسی بالینی'} | وضعیت کلی: ${statusMap[p.status]}`,
         `⚠️ حساسیت دارویی / ایمنی: ${p.allergy ? `حساسیت ثبت‌شده به «${p.allergy}» — رعایت کامل احتیاط دارویی` : 'مورد حساسیت دارویی ثبت نشده است (NKDA)'}`,
         `--------------------------------------------------`,
         `1. عصبی (Neuro / CNS):`,
@@ -2555,7 +3119,7 @@
         `5. اندوکرین، متابولیک و عفونی (Endo / Metabolic / ID):`,
         `   - ${sys.metab} | ${tempText}، ${bsText}.`,
         `6. پوست، دسترسی وریدی و ایمنی (Skin / Lines / Safety):`,
-        `   - ${sys.skin}`,
+        `   - ${sys.skin}${p.access ? ` | دسترسی فعال: ${p.access}.` : ''}`,
         `7. اقدامات و داروهای انجام‌شده در شیفت:`,
         `   - ${doneTasks.length > 0 ? doneTasks.join(' ؛ ') : 'تا این لحظه مورد انجام‌شده‌ای در کاردکس تیک نخورده است.'}`,
         `8. برنامه و دستورات باقی‌مانده (Plan / Continuation):`,
@@ -2596,8 +3160,8 @@
       const pendingTasks = tasks.filter(t => t.bed === p.bed && !t.done).map(t => t.title);
       const doneTasks = tasks.filter(t => t.bed === p.bed && t.done).map(t => t.title);
 
-      document.getElementById('sbarS').value = `تخت ${p.bed} — بیمار ${p.name} | تشخیص: ${p.diag || 'نامشخص'} | وضعیت فعلی: ${statusMap[p.status]}`;
-      document.getElementById('sbarB').value = p.allergy ? `حساسیت دارویی ثبت‌شده: ${p.allergy}` : 'بدون حساسیت دارویی ثبت‌شده (NKDA)';
+      document.getElementById('sbarS').value = `تخت ${p.bed} — بیمار ${p.name}${p.age ? ` (${p.age} ساله` : ''}${p.weight ? `، ${p.weight}kg)` : (p.age ? ')' : '')} | تشخیص: ${p.diag || 'نامشخص'} | وضعیت: ${statusMap[p.status]}`;
+      document.getElementById('sbarB').value = `${p.allergy ? `حساسیت دارویی: ${p.allergy}` : 'بدون حساسیت دارویی (NKDA)'}${p.access ? ` | دسترسی/درن: ${p.access}` : ''}`;
       document.getElementById('sbarA').value = `${vitalsText ? `علائم حیاتی: ${vitalsText}` : 'علائم حیاتی ثبت نشده'} | انجام‌شده: ${doneTasks.join('، ') || 'ندارد'}`;
       document.getElementById('sbarR').value = pendingTasks.length > 0
         ? `اقدامات و داروهای باقی‌مانده: ${pendingTasks.join(' ، ')}`
@@ -2663,7 +3227,7 @@
           v.bs ? `BS:${v.bs}` : ''
         ].filter(Boolean).join(' ');
         const pending = tasks.filter(t => t.bed === p.bed && !t.done).map(t => t.title).join('، ');
-        return `🏥 تخت ${p.bed} (${p.name}) — تشخیص: ${p.diag || '-'} | علائم: ${vitalsStr || '-'} ${p.allergy ? `| ⚠️ حساسیت: ${p.allergy}` : ''} | باقی‌مانده: ${pending || 'انجام شده'}`;
+        return `🏥 تخت ${p.bed} (${p.name}${p.weight ? ` - ${p.weight}kg` : ''}) — تشخیص: ${p.diag || '-'} | علائم: ${vitalsStr || '-'} ${p.allergy ? `| ⚠️ حساسیت: ${p.allergy}` : ''} | باقی‌مانده: ${pending || 'انجام شده'}`;
       }).join('\n-----------------------------------\n');
 
       copyToClipboardSafe('📑 گزارش جامع SBAR بخش:\n\n' + report, 'گزارش SBAR تمامی بیماران بخش در حافظه کپی شد.');
@@ -2701,30 +3265,29 @@
       const text = normalizeDigits(raw);
       const lower = text.toLowerCase();
 
-      // استخراج وزن (kg / کیلو)
-      const weightMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:kg|کیلو|کيلو)/);
-      const weight = weightMatch ? parseFloat(weightMatch[1]) : null;
+      const calcPid = Number(document.getElementById('calcPatientSelect')?.value);
+      const linkedPatient = patients.find(x => x.id === calcPid);
 
-      // استخراج دوز انفوزیون (mcg/kg/min)
+      const weightMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:kg|کیلو|کيلو)/);
+      const weight = weightMatch
+        ? parseFloat(weightMatch[1])
+        : (linkedPatient && linkedPatient.weight ? parseFloat(linkedPatient.weight) : null);
+
       const mcgKgMinMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:mcg\/kg\/min|میکروگرم بر کیلوگرم|mcg)/);
       const mcgKgMin = mcgKgMinMatch ? parseFloat(mcgKgMinMatch[1]) : null;
 
-      // استخراج دوز وزنی (mg/kg)
       const mgKgMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:mg\/kg|میلی\s*گرم\s*بر\s*کیلو|ميلي\s*گرم\s*بر\s*کيلو)/);
       const mgKg = mgKgMatch ? parseFloat(mgKgMatch[1]) : null;
 
-      // استخراج نرخ پمپ (ml/hr یا cc/hr)
       const rateMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:ml\/hr|cc\/hr|سی\s*سی\s*در\s*ساعت|ميلي\s*ليتر\s*در\s*ساعت)/);
       const rateMlHr = rateMatch ? parseFloat(rateMatch[1]) : null;
 
-      // استخراج مقادیر mg یا g و حجم ml یا cc
       const mgMatches = [...lower.matchAll(/(\d+(?:\.\d+)?)\s*(?:mg|میلی\s*گرم|ميلي\s*گرم)(?!\/kg)/g)].map(m => parseFloat(m[1]));
       const gMatches = [...lower.matchAll(/(\d+(?:\.\d+)?)\s*(?:gram|gr|گرم|g)(?!\/)/g)].map(m => parseFloat(m[1]) * 1000);
       const allMgValues = [...mgMatches, ...gMatches];
 
       const mlMatches = [...lower.matchAll(/(\d+(?:\.\d+)?)\s*(?:ml|cc|سی\s*سی|سي\s*سي|میلی\s*لیتر)(?!\/hr)/g)].map(m => parseFloat(m[1]));
 
-      // استخراج تواتر مصرف (هر X ساعت)
       const freqMatch = lower.match(/هر\s*(\d+)\s*ساعت/);
       const freqHours = freqMatch ? parseInt(freqMatch[1], 10) : null;
 
@@ -2735,8 +3298,10 @@
       if (drugObj) {
         out.push(`<div>💊 <strong>داروی شناسایی‌شده:</strong> ${drugObj.label}</div>`);
       }
+      if (!weightMatch && linkedPatient && linkedPatient.weight) {
+        out.push(`<div>🛏️ <strong>وزن لحاظ‌شده از پرونده تخت ${linkedPatient.bed} (${linkedPatient.name}):</strong> ${weight} kg</div>`);
+      }
 
-      // حالت ۱: پمپ انفوزیون (دارای mcg/kg/min یا نرخ پمپ ml/hr همراه با غلظت سرم)
       if ((mcgKgMin || rateMlHr) && allMgValues.length >= 1 && mlMatches.length >= 1) {
         const bagMg = allMgValues[0];
         const bagMl = mlMatches[0];
@@ -2753,11 +3318,9 @@
           const calcMcgKgMin = totalMcgMin / weight;
           out.push(`<div>📊 <strong>دوز واقعی دریافتی بیمار:</strong> <span style="font-size:1.02rem; text-decoration:underline;">${calcMcgKgMin.toFixed(3)} mcg/kg/min</span> (بر اساس نرخ پمپ ${rateMlHr} ml/hr و وزن ${weight} kg)</div>`);
         } else {
-          out.push(`<div>⚠️ برای تکمیل محاسبه پمپ انفوزیون، <strong>وزن بیمار (kg)</strong> را نیز در متن اوردر ذکر کنید.</div>`);
+          out.push(`<div>⚠️ برای تکمیل محاسبه پمپ انفوزیون، <strong>وزن بیمار (kg)</strong> را در متن بنویسید یا بیمار را از منوی بالا انتخاب کنید.</div>`);
         }
-      }
-      // حالت ۲: دوز وزنی (mg/kg) + محاسبه حجم سرنگ از ویال
-      else if (mgKg && weight) {
+      } else if (mgKg && weight) {
         const singleDoseMg = mgKg * weight;
         out.push(`<div>⚖️ <strong>دوز محاسبه‌شده هر نوبت:</strong> <span style="font-size:1.02rem; text-decoration:underline;">${singleDoseMg.toFixed(2)} mg</span> (${mgKg} mg/kg × ${weight} kg)</div>`);
 
@@ -2773,9 +3336,7 @@
           const drawMl = singleDoseMg / conc;
           out.push(`<div>💉 <strong>حجم قابل کشیدن در سرنگ:</strong> <span style="font-size:1.02rem; text-decoration:underline;">${drawMl.toFixed(2)} ml</span> از ویال ${vialMg}mg/${vialMl}ml (غلظت: ${conc.toFixed(2)} mg/ml)</div>`);
         }
-      }
-      // حالت ۳: دوز ثابت تجویزی + ویال (مثلاً 250 میلی گرم از ویال 1000 میلی گرم در 10 سی سی)
-      else if (allMgValues.length >= 2 && mlMatches.length >= 1) {
+      } else if (allMgValues.length >= 2 && mlMatches.length >= 1) {
         const orderedMg = allMgValues[0];
         const vialMg = allMgValues[1];
         const vialMl = mlMatches[0];
@@ -2867,7 +3428,7 @@
       `;
     }
 
-
+    // دستیار سریع نوت پرستاری و پیش‌نمایش چاپ
     function openNurseNoteModal() {
       const modal = document.getElementById('nurseNoteModal');
       const formArea = document.getElementById('nurseFormArea');
@@ -2998,11 +3559,18 @@
         `• پاسخ بیمار و برنامه ادامه شیفت (Outcome & Plan): ${response || 'پاسخ بیمار به مداخلات تحت پایش است'} | وضعیت فعلی: ${currentStatus || 'پایدار'}${followUp ? ` | پیگیری: ${followUp}` : ''}.`
       ];
 
+      const ageWeightText = [
+        p && p.age ? `${p.age} سال` : '',
+        p && p.weight ? `${p.weight} kg` : ''
+      ].filter(Boolean).join(' / ') || 'ثبت‌نشده';
+
       document.getElementById('psWardSubtitle').textContent = `بخش ${ward} — نوت سیستم به سیستم (System-by-System)`;
       document.getElementById('psName').textContent = p ? p.name : 'ثبت‌نشده';
       document.getElementById('psBed').textContent = p ? p.bed : '—';
+      document.getElementById('psAgeWeight').textContent = ageWeightText;
       document.getElementById('psDateTime').textContent = `${dateStr} — ساعت ${timeStr}`;
       document.getElementById('psDiag').textContent = (p && p.diag) ? p.diag : 'ثبت‌نشده';
+      document.getElementById('psAccess').textContent = (p && p.access) ? p.access : 'ثبت‌نشده';
       document.getElementById('psAllergy').textContent = (p && p.allergy) ? `⚠️ ${p.allergy}` : 'بدون حساسیت ثبت‌شده (NKDA)';
       document.getElementById('psFinalNote').textContent = lines.join('\n');
 
@@ -3023,176 +3591,10 @@
       }
     }
 
-
     populateMedDropdown('');
     renderPatients();
     renderTasks();
     renderTimers();
   </script>
-
-  <!-- مودال ثبت سریع نوت پرستاری و پیش‌نمایش چاپ -->
-  <div class="modal-backdrop hidden" id="nurseNoteModal">
-    <div class="modal-box nurse-note-modal-box">
-      <div class="modal-header no-print">
-        <h3>📝 دستیار سریع نوت پرستاری و برگه چاپ</h3>
-        <button type="button" class="secondary" style="min-height:34px; padding:4px 10px;" onclick="closeNurseNoteModal()">✕</button>
-      </div>
-
-      <div id="nurseFormArea" class="no-print">
-        <div class="nurse-step-bar">
-          <button type="button" class="nurse-step-pill active" id="stepPill1" onclick="goNurseStep(1)">۱. شروع و ورود</button>
-          <button type="button" class="nurse-step-pill" id="stepPill2" onclick="goNurseStep(2)">۲. وضعیت و اقدام</button>
-          <button type="button" class="nurse-step-pill" id="stepPill3" onclick="goNurseStep(3)">۳. واکنش و جمع‌بندی</button>
-        </div>
-
-        <!-- مرحله ۱ -->
-        <div id="nurseStep1" class="nurse-step-panel">
-          <div class="form-grid">
-            <div>
-              <label class="section-label" style="margin-top:0;">بیمار و شماره تخت</label>
-              <select id="nnPatientSelect" onchange="syncNursePatientContext()"></select>
-            </div>
-            <div>
-              <label class="section-label" style="margin-top:0;">بخش / فضای مراقبتی</label>
-              <select id="nnWard">
-                <option value="داخلی">بخش داخلی</option>
-                <option value="اورژانس">اورژانس / اتفاقات</option>
-                <option value="جراحی">بخش جراحی</option>
-                <option value="ICU / CCU">بخش ICU / CCU</option>
-                <option value="سایر بخش‌ها">سایر بخش‌ها</option>
-              </select>
-            </div>
-          </div>
-
-          <label class="section-label">نحوه ورود یا تحویل بیمار (انتخاب سریع یا تایپ کوتاه):</label>
-          <div class="chip-row" data-target="nnArrival">
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnArrival', 'با ویلچر همراه خانواده وارد شد')">ویلچر و همراه</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnArrival', 'با برانکارد تحویل داده شد')">برانکارد</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnArrival', 'تحویل از ریکاوری پس از عمل')">تحویل از ریکاوری</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnArrival', 'در حال استراحت روی تخت')">استراحت روی تخت</button>
-          </div>
-          <input type="text" id="nnArrival" placeholder="مثلاً: تحویل از ریکاوری یا ورود با برانکارد..." style="margin-bottom:10px;" />
-
-          <label class="section-label">وضعیت اولیه هوشیاری و تنفس:</label>
-          <div class="chip-row" data-target="nnNeuroResp">
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnNeuroResp', 'هوشیار و جهت‌یافته به زمان، مکان و شخص (A&O x3) با تنفس خودبه‌خودی')">هوشیار + تنفس خودبه‌خودی</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnNeuroResp', 'هوشیار و نیازمند اکسیژن کمکی با نازال کانولا')">هوشیار + اکسیژن نازال</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnNeuroResp', 'خواب‌آلود اما پاسخ‌گو به تحریک کلامی')">خواب‌آلود / پاسخ‌گو</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnNeuroResp', 'تحت سدیشن و حمایت تنفسی با ونتیلاتور')">سدیشن / ونتیلاتور</button>
-          </div>
-          <input type="text" id="nnNeuroResp" placeholder="وضعیت هوشیاری و راه هوایی/تنفس..." />
-
-          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
-            <button type="button" onclick="goNurseStep(2)">مرحله بعد ←</button>
-          </div>
-        </div>
-
-        <!-- مرحله ۲ -->
-        <div id="nurseStep2" class="nurse-step-panel hidden">
-          <label class="section-label" style="margin-top:0;">شکایت اصلی یا یافته بالینی مهم:</label>
-          <div class="chip-row" data-target="nnComplaint">
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'شروع درد موضعی با شدت متوسط (۵/۱۰)')">درد (۵/۱۰)</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'احساس تنگی نفس و نیاز به پایش اکسیژناسیون')">تنگی نفس</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'افزایش دمای بدن و ناآرامی عمومی')">تب</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'تهوع و بی‌اشتهایی پس از شروع درمان')">تهوع</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'تغییر در علائم حیاتی یا وضعیت پانسمان/درن')">تغییر علائم / درن</button>
-          </div>
-          <input type="text" id="nnComplaint" placeholder="شرح کوتاه شکایت بیمار یا یافته عینی..." style="margin-bottom:10px;" />
-
-          <label class="section-label">اقدامات پرستاری انجام‌شده (می‌توانید از کاردکس بیمار هم انتخاب کنید):</label>
-          <div class="chip-row" id="nnOrderChips"></div>
-          <input type="text" id="nnActions" placeholder="داروهای داده‌شده، سرم، پانسمان، ساکشن یا آموزش..." style="margin-bottom:10px;" />
-
-          <label class="section-label">هماهنگی و اطلاع‌رسانی به پزشک:</label>
-          <div class="form-grid" style="margin-bottom:0;">
-            <select id="nnDoctorNotified" onchange="toggleDoctorDetail()">
-              <option value="no">اطلاع‌رسانی به پزشک: خیر</option>
-              <option value="yes">اطلاع‌رسانی به پزشک: بله</option>
-            </select>
-            <input type="text" id="nnDoctorDetail" class="hidden" placeholder="زمان، علت کوتاه و دستور جدید پزشک..." />
-          </div>
-
-          <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
-            <button type="button" class="secondary" onclick="goNurseStep(1)">→ مرحله قبل</button>
-            <button type="button" onclick="goNurseStep(3)">مرحله بعد ←</button>
-          </div>
-        </div>
-
-        <!-- مرحله ۳ -->
-        <div id="nurseStep3" class="nurse-step-panel hidden">
-          <label class="section-label" style="margin-top:0;">واکنش بیمار پس از اقدامات:</label>
-          <div class="chip-row" data-target="nnResponse">
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnResponse', 'به دنبال مداخلات انجام‌شده، شدت علامت کاهش یافت')">کاهش علامت / بهبود</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnResponse', 'پس از اقدامات، بیمار آرام‌تر و همودینامیک پایدارتر شد')">آرام‌تر و پایدارتر</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnResponse', 'واکنش حاد نامطلوبی مشاهده نشد و تحت پایش است')">بدون عارضه / تحت پایش</button>
-            <button type="button" class="chip-option" onclick="selectChip(this, 'nnResponse', 'علامت همچنان نیازمند ارزیابی و پیگیری مجدد است')">نیاز به پیگیری بیشتر</button>
-          </div>
-          <input type="text" id="nnResponse" placeholder="پاسخ بیمار به دارو یا اقدام..." style="margin-bottom:10px;" />
-
-          <div class="form-grid">
-            <div>
-              <label class="section-label" style="margin-top:0;">وضعیت فعلی بیمار</label>
-              <select id="nnCurrentStatus">
-                <option value="پایدار">پایدار</option>
-                <option value="تحت پایش">تحت پایش</option>
-                <option value="نیازمند مراقبت ویژه">نیازمند مراقبت ویژه</option>
-              </select>
-            </div>
-            <div>
-              <label class="section-label" style="margin-top:0;">نکته کلیدی ادامه شیفت</label>
-              <input type="text" id="nnFollowUp" placeholder="مثلاً: کنترل مجدد علائم حیاتی یا پایش درن..." />
-            </div>
-          </div>
-
-          <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
-            <button type="button" class="secondary" onclick="goNurseStep(2)">→ مرحله قبل</button>
-            <button type="button" class="success" onclick="buildPrintableNurseNote()">✨ تولید نوت سیستم‌به‌سیستم و چاپ</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- نمای آماده خواندن، پرینت و مهر/امضا -->
-      <div id="nursePrintArea" class="hidden">
-        <div class="print-sheet">
-          <div class="print-sheet-header">
-            <h4>گزارش بالینی سیستم به سیستم (System-by-System Nursing Note)</h4>
-            <div style="font-size:0.78rem; color:#475569;" id="psWardSubtitle">بخش مراقبتی</div>
-          </div>
-
-          <div class="print-meta-grid">
-            <div><strong>نام بیمار:</strong> <span id="psName">—</span></div>
-            <div><strong>شماره تخت:</strong> <span id="psBed">—</span></div>
-            <div><strong>تاریخ و ساعت ثبت:</strong> <span id="psDateTime">—</span></div>
-            <div><strong>تشخیص بالینی:</strong> <span id="psDiag">—</span></div>
-            <div style="grid-column: 1 / -1;"><strong>حساسیت دارویی / وضعیت ایمنی:</strong> <span id="psAllergy">—</span></div>
-          </div>
-
-          <div class="print-note-body" id="psFinalNote" contenteditable="true" title="برای اصلاح جزئی متن پیش از چاپ می‌توانید کلیک کنید"></div>
-
-          <div class="print-sign-grid">
-            <div>
-              <strong>نام پرستار:</strong>
-              <div class="sign-line"></div>
-            </div>
-            <div>
-              <strong>کد نظام پرستاری / پرسنلی:</strong>
-              <div class="sign-line"></div>
-            </div>
-            <div>
-              <strong>امضا و مهر پرستار:</strong>
-              <div class="sign-line"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
-          <button type="button" class="secondary" onclick="backToNurseForm()">✏️ ویرایش پاسخ‌ها</button>
-          <button type="button" class="secondary" onclick="copyPrintableNoteText()">📋 کپی متن نوت</button>
-          <button type="button" class="success" style="flex:1;" onclick="window.print()">🖨️ پرینت برگه نوت</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
 </body>
 </html>
