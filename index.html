@@ -161,7 +161,7 @@
     }
     .theme-btn {
       background: transparent;
-      color: #ffffff;
+      color: #ffffff !important;
       border: none;
       padding: 5px 10px;
       border-radius: 999px;
@@ -169,10 +169,11 @@
       cursor: pointer;
       font-weight: 700;
       min-height: 30px;
+      box-shadow: none;
     }
     .theme-btn.active {
       background: #ffffff;
-      color: #0f172a;
+      color: #0f172a !important;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }
 
@@ -311,25 +312,40 @@
       gap: 6px;
       box-shadow: var(--shadow-sm);
     }
-    button:hover { filter: brightness(1.04); }
-    [data-theme="dark"] button { color: #06101d; }
+    button:hover { filter: brightness(1.06); }
+    [data-theme="dark"] button:not(.secondary):not(.danger):not(.success):not(.tab-btn):not(.theme-btn):not(.preset-btn):not(.nav-item) {
+      color: #04101f;
+    }
     button:active { transform: scale(0.985); }
     button.secondary {
       background: var(--surface-elevated);
-      color: var(--text);
+      color: var(--text) !important;
       border: 1px solid var(--border);
+    }
+    [data-theme="dark"] button.secondary {
+      background: #1e2d47;
+      color: #f1f5f9 !important;
+      border-color: #354969;
     }
     button.danger {
       background: var(--danger);
-      color: #ffffff;
+      color: #ffffff !important;
       padding: 6px 12px;
       font-size: 0.8rem;
       min-height: 34px;
       border-radius: 9px;
     }
+    [data-theme="dark"] button.danger {
+      background: #dc2626;
+      color: #ffffff !important;
+    }
     button.success {
       background: var(--success);
-      color: #ffffff;
+      color: #ffffff !important;
+    }
+    [data-theme="dark"] button.success {
+      background: #059669;
+      color: #ffffff !important;
     }
     .btn-full { width: 100%; }
 
@@ -416,6 +432,11 @@
       border-color: #fca5a5;
       color: #b91c1c;
     }
+    [data-theme="dark"] .v-pill.abnormal {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #f87171;
+      color: #fecaca;
+    }
     .allergy-tag {
       display: inline-block;
       background: #fee2e2;
@@ -425,6 +446,16 @@
       border-radius: 8px;
       font-weight: 700;
       margin-top: 8px;
+    }
+    [data-theme="dark"] .allergy-tag {
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid #f87171;
+      color: #fecaca;
+    }
+    [data-theme="dark"] .preset-btn.urgent-preset {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5 !important;
+      border-color: #f87171;
     }
 
     /* مودال‌ها */
@@ -471,7 +502,7 @@
     }
     .tab-btn {
       background: var(--surface-alt);
-      color: var(--muted);
+      color: var(--text-secondary) !important;
       padding: 7px 14px;
       font-size: 0.82rem;
       border: 1px solid var(--border);
@@ -480,13 +511,22 @@
       box-shadow: none;
       border-radius: 10px;
     }
+    [data-theme="dark"] .tab-btn {
+      background: #162238;
+      color: #cbd5e1 !important;
+      border-color: #2b3e5c;
+    }
     .tab-btn.active {
       background: var(--primary);
-      color: #ffffff;
+      color: #ffffff !important;
       border-color: var(--primary);
       box-shadow: var(--shadow-sm);
     }
-    [data-theme="dark"] .tab-btn.active { color: #06101d; }
+    [data-theme="dark"] .tab-btn.active {
+      background: #38bdf8;
+      color: #04101f !important;
+      border-color: #38bdf8;
+    }
 
     .order-box {
       background: var(--surface-alt);
@@ -788,6 +828,161 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+  
+    .nurse-note-modal-box {
+      max-width: 760px;
+    }
+    .nurse-step-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+    .nurse-step-pill {
+      flex: 1;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      min-height: 36px;
+      box-shadow: none;
+    }
+    .nurse-step-pill.active {
+      background: var(--primary);
+      color: #ffffff !important;
+      box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] .nurse-step-pill.active {
+      background: #38bdf8;
+      color: #04101f !important;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 12px;
+    }
+    .chip-option {
+      background: var(--surface-alt);
+      color: var(--text-secondary) !important;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-height: 32px;
+      box-shadow: none;
+      cursor: pointer;
+    }
+    .chip-option.selected {
+      background: var(--primary-light);
+      color: var(--primary-dark) !important;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .chip-option.selected {
+      background: #0c3b59;
+      color: #e0f2fe !important;
+      border-color: #38bdf8;
+    }
+    .print-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      padding: 20px 22px;
+      line-height: 1.85;
+      font-size: 0.92rem;
+    }
+    .print-sheet-header {
+      text-align: center;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .print-sheet-header h4 {
+      margin: 0 0 4px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .print-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 16px;
+      font-size: 0.84rem;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .print-note-body {
+      white-space: pre-line;
+      min-height: 140px;
+      padding: 10px 4px;
+      font-size: 0.94rem;
+      line-height: 1.9;
+      color: #0f172a;
+    }
+    .print-sign-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1.5px dashed #64748b;
+      font-size: 0.84rem;
+      color: #0f172a;
+    }
+    .sign-line {
+      margin-top: 22px;
+      border-bottom: 1px solid #475569;
+      height: 18px;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      header, .container, .mobile-bottom-nav,
+      #completedTasksModal, #editVitalsModal,
+      .no-print {
+        display: none !important;
+      }
+      #nurseNoteModal {
+        position: static !important;
+        inset: auto !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .nurse-note-modal-box {
+        max-width: 100% !important;
+        width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+      }
+      .print-sheet {
+        border: 1.5px solid #000000 !important;
+        border-radius: 6px !important;
+        padding: 16px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -883,7 +1078,7 @@
 
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
-            <input type="text" id="medSearchInput" placeholder="جستجوی سریع دارو (مثلاً ونکومایسین، هپارین، مورفین، Vancomycin...)" oninput="filterMedDropdown()" />
+            <input type="text" id="medSearchInput" placeholder="جستجوی دارو در فهرست یا تایپ نام داروی جدید..." oninput="filterMedDropdown()" />
           </div>
 
           <div class="form-grid">
@@ -893,7 +1088,7 @@
             <select id="medSelect" onchange="onMedSelectChange()">
               <option value="">انتخاب دارو از فهرست...</option>
             </select>
-            <input type="text" id="medCustom" class="hidden" placeholder="نام و دوز دارو را بنویسید..." oninput="evaluateDrugSafety()" />
+            <input type="text" id="medCustom" class="hidden" placeholder="نام و دوز داروی دلخواه را بنویسید..." oninput="evaluateDrugSafety()" />
             <select id="medRouteFreq">
               <option value="IV - BD (هر ۱۲ ساعت)">IV - BD (هر ۱۲ ساعت)</option>
               <option value="IV - TDS (هر ۸ ساعت)">IV - TDS (هر ۸ ساعت)</option>
@@ -1034,13 +1229,16 @@
 
       <!-- گزارش تحویل شیفت و نوت سیستم بای سیستم -->
       <section class="card mobile-section" id="sec-sbar">
-        <h2>📋 نوت بالینی (System-by-System) و تحویل شیفت</h2>
+        <h2>
+          <span>📋 نوت بالینی (System-by-System) و تحویل شیفت</span>
+          <button type="button" class="preset-btn" onclick="openNurseNoteModal()">📝 ثبت سریع نوت و چاپ</button>
+        </h2>
 
         <div class="form-grid">
           <select id="sbarPatientSelect" onchange="onHandoverPatientChange()">
             <option value="">انتخاب بیمار جهت تولید نوت و گزارش...</option>
           </select>
-          <button type="button" class="secondary btn-full" onclick="onHandoverPatientChange()">🔄 تولید مجدد از پرونده و کاردکس</button>
+          <button type="button" class="secondary btn-full" onclick="onHandoverPatientChange()">🔄 همگام‌سازی خودکار با علائم و کاردکس</button>
         </div>
 
         <div class="tabs" id="noteModeTabs">
@@ -1048,12 +1246,66 @@
           <button type="button" class="tab-btn" onclick="switchNoteTab('note-sbar', this)">📑 گزارش SBAR</button>
         </div>
 
-        <!-- تب نوت سیستم به سیستم -->
+        <!-- تب نوت سیستم به سیستم ساختاریافته و دقیق -->
         <div id="note-system" class="note-panel">
-          <div class="calc-hint" style="margin-bottom:8px;">
-            این نوت به صورت خودکار بر اساس علائم حیاتی، تشخیص، حساسیت‌ها، داروهای فعال و اقدامات انجام‌شده بیمار به تفکیک سیستم‌های بدن تدوین می‌شود و قابل ویرایش است:
+          <div class="calc-hint" style="margin-bottom:10px;">
+            وضعیت هر سیستم را با یک کلیک مشخص کنید تا نوت استاندارد، کامل و بدون ابهام (مناسب ثبت در پرونده و تحویل شیفت) بدون نیاز به تایپ طولانی ساخته شود:
           </div>
-          <textarea id="systemNoteBox" class="system-note-output" rows="11" placeholder="ابتدا یک بیمار را از فهرست بالا انتخاب کنید تا نوت سیستم به سیستم تولید شود..."></textarea>
+
+          <div class="order-box" style="padding:12px; margin-bottom:10px;">
+            <div class="form-grid" style="margin-bottom:8px;">
+              <div>
+                <span class="section-label" style="margin-top:0;">۱. عصبی (Neuro / CNS)</span>
+                <select id="sysNeuro" onchange="refreshSystemNoteFromControls()">
+                  <option value="هوشیار و جهت‌یافته به زمان، مکان و شخص (A&O x3)، مردمک‌ها ایزوکور و واکنش‌دهنده به نور؛ بدون نقص عصبی حاد جدید.">A&O x3، مردمک‌ها نرمال، بدون نقص جدید</option>
+                  <option value="خواب‌آلود اما پاسخ‌گو به تحریک کلامی؛ پایش سطح هوشیاری (GCS) ادامه دارد.">خواب‌آلود ولی پاسخ‌گو به کلام</option>
+                  <option value="کاهش سطح هوشیاری / بی‌قراری؛ راه هوایی و ایمنی تخت تحت پایش مداوم است.">کاهش هوشیاری / بی‌قراری (پایش مداوم)</option>
+                </select>
+              </div>
+              <div>
+                <span class="section-label" style="margin-top:0;">۲. قلب و عروق (Cardiovascular)</span>
+                <select id="sysCV" onchange="refreshSystemNoteFromControls()">
+                  <option value="همودینامیک پایدار، نبض‌های محیطی قابل لمس و پر شدن مویرگی (Capillary Refill) زیر ۲ ثانیه.">همودینامیک پایدار و پرفیوژن مناسب</option>
+                  <option value="نیازمند پایش همودینامیک؛ کنترل مکرر BP و PR و مانیتورینگ ریتم قلبی در حال انجام است.">نیاز به پایش BP/PR و ریتم قلبی</option>
+                  <option value="ناپایداری همودینامیک / تغییر فشار خون یا ضربان قلب؛ پزشک مطلع و پایش دقیق برقرار است.">تغییر همودینامیک (مطلع‌سازی پزشک)</option>
+                </select>
+              </div>
+              <div>
+                <span class="section-label" style="margin-top:0;">۳. تنفس (Respiratory)</span>
+                <select id="sysResp" onchange="refreshSystemNoteFromControls()">
+                  <option value="تنفس خودبه‌خودی، منظم و بدون دیسترس تنفسی؛ اشباع اکسیژن در محدوده مطلوب.">تنفس خودبه‌خودی بدون دیسترس</option>
+                  <option value="دریافت اکسیژن کمکی با نازال کانولا / ماسک؛ الگوی تنفسی و SpO2 تحت پایش است.">اکسیژن کمکی با نازال/ماسک</option>
+                  <option value="تاکی‌پنه یا نیاز به حمایت تنفسی بیشتر؛ راه هوایی، صداهای ریوی و SpO2 مکرر چک می‌شود.">تاکی‌پنه / نیاز به حمایت تنفسی</option>
+                </select>
+              </div>
+              <div>
+                <span class="section-label" style="margin-top:0;">۴. گوارش، کلیه و مایعات (GI / GU)</span>
+                <select id="sysGIGU" onchange="refreshSystemNoteFromControls()">
+                  <option value="شکم نرم، بدون دیستانسیون یا درد حاد؛ برون‌ده ادراری و جذب و دفع مایعات (I&O) در حال ثبت است.">شکم نرم + ثبت I&O و ادرار</option>
+                  <option value="محدودیت یا پایش دقیق جذب و دفع مایعات (Strict I&O)؛ بررسی برون‌ده ادراری و وضعیت گوارشی انجام می‌شود.">پایش دقیق I&O و برون‌ده ادراری</option>
+                  <option value="دارای سوند فولی / درن؛ مسیر تخلیه باز، بدون انسداد و حجم ترشحات ثبت شده است.">دارای سوند فولی / درن باز و فعال</option>
+                </select>
+              </div>
+              <div>
+                <span class="section-label" style="margin-top:0;">۵. متابولیک، اندوکرین و عفونی</span>
+                <select id="sysMetab" onchange="refreshSystemNoteFromControls()">
+                  <option value="دمای بدن و قند خون تحت پایش روتین؛ پاسخ به درمان دارویی و عفونی ارزیابی می‌شود.">پایش دمای بدن، قند خون و پاسخ به درمان</option>
+                  <option value="نیاز به کنترل مکرر قند خون (BS) و پایش علائم هیپو/هیپرگلیسمی طبق دستور.">کنترل مکرر قند خون (BS)</option>
+                  <option value="تب یا علائم عفونی تحت پایش؛ کنترل دمای بدن و اقدامات تب‌بر/آنتی‌بیوتیکی انجام می‌شود.">پایش تب / علائم عفونی</option>
+                </select>
+              </div>
+              <div>
+                <span class="section-label" style="margin-top:0;">۶. پوست، خط وریدی و ایمنی</span>
+                <select id="sysSkin" onchange="refreshSystemNoteFromControls()">
+                  <option value="پوست سالم و یکپارچه؛ کاتتر/آنژیوکت باز و بدون قرمزی، تورم یا ترشح؛ نرده تخت بالا و ایمنی برقرار است.">کاتتر باز بدون فلبیت + ایمنی برقرار</option>
+                  <option value="پانسمان زخم یا محل دسترسی بررسی شد؛ بدون خونریزی فعال یا نشانه عفونت موضعی؛ تغییر پوزیشن انجام شد.">بررسی پانسمان/دسترسی + تغییر پوزیشن</option>
+                  <option value="نیاز به تعویض آنژیوکت یا پانسمان / پایش نزدیک پوست و نقاط تحت فشار.">نیاز به تعویض پانسمان/آنژیوکت یا پایش پوست</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <textarea id="systemNoteBox" class="system-note-output" rows="12" placeholder="ابتدا یک بیمار را از فهرست بالا انتخاب کنید تا نوت سیستم به سیستم تولید شود..."></textarea>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
             <button type="button" class="success" style="flex:1;" onclick="copySystemNote()">📋 کپی نوت سیستم به سیستم</button>
             <button type="button" class="secondary" style="flex:1;" onclick="copyAllWardSystemNotes()">📚 کپی نوت کل بخش</button>
@@ -1248,6 +1500,8 @@
   </nav>
 
   <script>
+
+
     // پایگاه داده داروها + نکات بالینی + کلیدواژه تداخلات
     const DRUG_DATABASE = [
       {
@@ -1565,15 +1819,22 @@
         });
         html += `</optgroup>`;
       });
-      html += `<option value="__custom__">✏️ سایر داروها (تایپ دستی)...</option>`;
+      html += `<option value="__custom__">✏️ سایر داروها (ثبت داروی دلخواه)...</option>`;
 
       sel.innerHTML = html;
-      if (currentVal && Array.from(sel.options).some(o => o.value === currentVal)) {
+      const customInp = document.getElementById('medCustom');
+      const rawSearch = document.getElementById('medSearchInput')?.value.trim() || '';
+
+      if (q && filtered.length === 0) {
+        sel.value = '__custom__';
+        customInp.classList.remove('hidden');
+        customInp.value = rawSearch;
+      } else if (currentVal && Array.from(sel.options).some(o => o.value === currentVal)) {
         sel.value = currentVal;
       } else if (q && filtered.length === 1) {
         sel.value = filtered[0].label;
       }
-      onMedSelectChange();
+      onMedSelectChange(false);
     }
 
     function filterMedDropdown() {
@@ -1581,12 +1842,16 @@
       populateMedDropdown(q);
     }
 
-    function onMedSelectChange() {
+    function onMedSelectChange(shouldFocus = true) {
       const sel = document.getElementById('medSelect');
       const customInp = document.getElementById('medCustom');
       if (sel.value === '__custom__') {
         customInp.classList.remove('hidden');
-        customInp.focus();
+        if (!customInp.value.trim()) {
+          const searchVal = document.getElementById('medSearchInput')?.value.trim() || '';
+          if (searchVal) customInp.value = searchVal;
+        }
+        if (shouldFocus) customInp.focus();
       } else {
         customInp.classList.add('hidden');
         customInp.value = '';
@@ -1926,9 +2191,13 @@
 
     function addMedicationOrder() {
       const bed = document.getElementById('medBedSelect').value;
-      const sel = document.getElementById('medSelect').value;
-      const custom = document.getElementById('medCustom').value.trim();
-      const medName = sel === '__custom__' ? custom : sel;
+      const selEl = document.getElementById('medSelect');
+      const sel = selEl ? selEl.value : '';
+      const customEl = document.getElementById('medCustom');
+      const custom = customEl ? customEl.value.trim() : '';
+      const searchEl = document.getElementById('medSearchInput');
+      const searchFallback = searchEl ? searchEl.value.trim() : '';
+      const medName = sel === '__custom__' ? (custom || searchFallback) : (sel || custom || searchFallback);
       const routeFreq = document.getElementById('medRouteFreq').value;
       const shift = document.getElementById('medShift').value;
       const isPRN = routeFreq.includes('PRN') || shift === 'PRN';
@@ -2228,8 +2497,20 @@
       if (btnEl) btnEl.classList.add('active');
     }
 
+    function getSystemSelections() {
+      return {
+        neuro: document.getElementById('sysNeuro')?.value || 'هوشیار و جهت‌یافته به زمان، مکان و شخص (A&O x3)، مردمک‌ها ایزوکور و واکنش‌دهنده به نور؛ بدون نقص عصبی حاد جدید.',
+        cv: document.getElementById('sysCV')?.value || 'همودینامیک پایدار، نبض‌های محیطی قابل لمس و پر شدن مویرگی زیر ۲ ثانیه.',
+        resp: document.getElementById('sysResp')?.value || 'تنفس خودبه‌خودی، منظم و بدون دیسترس تنفسی؛ اشباع اکسیژن در محدوده مطلوب.',
+        gigu: document.getElementById('sysGIGU')?.value || 'شکم نرم، بدون دیستانسیون یا درد حاد؛ برون‌ده ادراری و جذب و دفع مایعات (I&O) در حال ثبت است.',
+        metab: document.getElementById('sysMetab')?.value || 'دمای بدن و قند خون تحت پایش روتین؛ پاسخ به درمان دارویی و عفونی ارزیابی می‌شود.',
+        skin: document.getElementById('sysSkin')?.value || 'پوست سالم و یکپارچه؛ کاتتر/آنژیوکت باز و بدون قرمزی، تورم یا ترشح؛ ایمنی بیمار برقرار است.'
+      };
+    }
+
     function generateSystemBySystemText(p) {
       const v = p.vitals || {};
+      const sys = getSystemSelections();
       const statusMap = {
         stable: 'پایدار (Stable)',
         warning: 'نیازمند پایش نزدیک (Observation)',
@@ -2237,48 +2518,56 @@
       };
 
       const patientTasks = tasks.filter(t => t.bed === p.bed);
-      const doneTasks = patientTasks.filter(t => t.done).map(t => `${t.title}${t.doneAt ? ` (${t.doneAt})` : ''}`);
+      const doneTasks = patientTasks.filter(t => t.done).map(t => `${t.title}${t.doneAt ? ` [انجام‌شده: ${t.doneAt}]` : ''}`);
       const pendingTasks = patientTasks.filter(t => !t.done).map(t => t.title);
 
-      const bpText = v.bp ? `BP: ${v.bp} mmHg` : 'BP ثبت نشده';
+      const bpText = v.bp ? `BP: ${v.bp} mmHg` : 'BP: در حال پایش / ثبت‌نشده';
       const prNum = Number(v.pr);
-      const prText = v.pr ? `PR: ${v.pr}/min (${prNum > 100 ? 'تاکی‌کاردی' : prNum < 60 ? 'برادیکاردی' : 'نرمال'})` : 'PR ثبت نشده';
+      const prText = v.pr ? `PR: ${v.pr}/min (${prNum > 100 ? 'تاکی‌کاردی' : prNum < 60 ? 'برادیکاردی' : 'نرمال'})` : 'PR: ثبت‌نشده';
 
       const rrNum = Number(v.rr);
       const spo2Num = Number(v.spo2);
-      const rrText = v.rr ? `RR: ${v.rr}/min (${rrNum > 22 ? 'تاکی‌پنه' : 'نرمال'})` : 'RR ثبت نشده';
-      const spo2Text = v.spo2 ? `SpO2: ${v.spo2}% (${spo2Num < 92 ? 'هیپوکسمی - نیازمند اکسیژن‌تراپی' : 'مطلوب'})` : 'SpO2 ثبت نشده';
+      const rrText = v.rr ? `RR: ${v.rr}/min (${rrNum > 22 ? 'تاکی‌پنه' : rrNum < 12 ? 'برادیک‌پنه' : 'نرمال'})` : 'RR: ثبت‌نشده';
+      const spo2Text = v.spo2 ? `SpO2: ${v.spo2}% (${spo2Num < 92 ? 'هیپوکسمی - نیاز به پایش/اکسیژن' : 'مطلوب'})` : 'SpO2: ثبت‌نشده';
 
       const tempNum = Number(v.temp);
-      const tempText = v.temp ? `Temp: ${v.temp}°C (${tempNum >= 38.0 ? 'تب‌دار' : tempNum < 35.5 ? 'هیپوترمی' : 'آفبریل'})` : 'Temp ثبت نشده';
+      const tempText = v.temp ? `Temp: ${v.temp}°C (${tempNum >= 38.0 ? 'تب‌دار' : tempNum < 35.5 ? 'هیپوترمی' : 'نرمال'})` : 'Temp: ثبت‌نشده';
 
       const bsNum = Number(v.bs);
-      const bsText = v.bs ? `BS: ${v.bs} mg/dL (${bsNum > 180 ? 'هیپرگلیسمی' : bsNum < 70 ? 'هیپوگلیسمی' : 'در محدوده هدف'})` : 'BS ثبت نشده';
+      const bsText = v.bs ? `BS: ${v.bs} mg/dL (${bsNum > 180 ? 'هیپرگلیسمی' : bsNum < 70 ? 'هیپوگلیسمی' : 'نرمال'})` : 'BS: ثبت‌نشده';
 
       const nowStr = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+      const dateStr = new Date().toLocaleDateString('fa-IR');
 
       return [
-        `📋 نوت بالینی سیستم به سیستم (System-by-System Progress Note) — ساعت ${nowStr}`,
-        `مشخصات بیمار: تخت ${p.bed} | نام: ${p.name} | تشخیص: ${p.diag || 'نامشخص'} | وضعیت: ${statusMap[p.status]}`,
-        `⚠️ حساسیت دارویی: ${p.allergy ? p.allergy : 'ندارد (NKDA)'}`,
+        `📋 نوت بالینی سیستم به سیستم (System-by-System Note) — ${dateStr} | ساعت ${nowStr}`,
+        `مشخصات بیمار: تخت ${p.bed} | نام: ${p.name} | تشخیص: ${p.diag || 'تحت بررسی بالینی'} | وضعیت کلی: ${statusMap[p.status]}`,
+        `⚠️ حساسیت دارویی / ایمنی: ${p.allergy ? `حساسیت ثبت‌شده به «${p.allergy}» — رعایت کامل احتیاط دارویی` : 'مورد حساسیت دارویی ثبت نشده است (NKDA)'}`,
         `--------------------------------------------------`,
-        `1. سیستم عصبی (Neuro / CNS):`,
-        `   - بیمار هوشیار و آگاه به زمان، مکان و شخص (A&O x3)، مردمک‌ها ایزوکور و واکنش‌دهنده به نور؛ بدون نقص عصبی حاد جدید.`,
-        `2. سیستم قلب و عروق (Cardiovascular / CVS):`,
-        `   - همودینامیک: ${bpText} | ${prText}. پرفیوژن محیطی و نبض‌های محیطی کنترل شد.`,
-        `3. سیستم تنفسی (Respiratory):`,
-        `   - وضعیت تنفس: ${rrText} | ${spo2Text}. الگوی تنفسی و دیسترس تنفسی تحت پایش است.`,
-        `4. سیستم گوارش و ادراری (GI / GU & Fluids):`,
-        `   - جذب و دفع مایعات (I&O) و برون‌ده ادراری تحت کنترل است؛ شکم نرم و بدون دیستانسیون حاد.`,
-        `5. سیستم اندوکرین، متابولیک و عفونی (Endo / Metabolic / ID):`,
-        `   - دمای بدن: ${tempText} | قند خون: ${bsText}. پاسخ به درمان ضدعفونی و متابولیک پایش می‌شود.`,
+        `1. عصبی (Neuro / CNS):`,
+        `   - ${sys.neuro}`,
+        `2. قلب و عروق (Cardiovascular):`,
+        `   - ${sys.cv} | علائم: ${bpText}، ${prText}.`,
+        `3. تنفس (Respiratory):`,
+        `   - ${sys.resp} | علائم: ${rrText}، ${spo2Text}.`,
+        `4. گوارش، کلیه و مایعات (GI / GU & Fluids):`,
+        `   - ${sys.gigu}`,
+        `5. اندوکرین، متابولیک و عفونی (Endo / Metabolic / ID):`,
+        `   - ${sys.metab} | ${tempText}، ${bsText}.`,
         `6. پوست، دسترسی وریدی و ایمنی (Skin / Lines / Safety):`,
-        `   - مسیر وریدی (IV Line) باز و بدون علائم فلبیت/اکستراوازاسیون؛ تغییر پوزیشن و پیشگیری از سقوط رعایت شد.`,
-        `7. اقدامات و داروهای انجام‌شده در این شیفت:`,
-        `   - ${doneTasks.length > 0 ? doneTasks.join(' ؛ ') : 'تا این لحظه مورد تیک‌خورده‌ای ثبت نشده است.'}`,
-        `8. برنامه و دستورات باقی‌مانده (Plan / Pending Orders):`,
-        `   - ${pendingTasks.length > 0 ? pendingTasks.join(' ؛ ') : 'تمامی دستورات ثبت‌شده انجام شده است؛ ادامه پایش روتین.'}`
+        `   - ${sys.skin}`,
+        `7. اقدامات و داروهای انجام‌شده در شیفت:`,
+        `   - ${doneTasks.length > 0 ? doneTasks.join(' ؛ ') : 'تا این لحظه مورد انجام‌شده‌ای در کاردکس تیک نخورده است.'}`,
+        `8. برنامه و دستورات باقی‌مانده (Plan / Continuation):`,
+        `   - ${pendingTasks.length > 0 ? pendingTasks.join(' ؛ ') : 'تمامی دستورات ثبت‌شده انجام شده است؛ تداوم پایش و مراقبت پرستاری.'}`
       ].join('\n');
+    }
+
+    function refreshSystemNoteFromControls() {
+      const pid = Number(document.getElementById('sbarPatientSelect').value);
+      const p = patients.find(x => x.id === pid);
+      if (!p) return;
+      document.getElementById('systemNoteBox').value = generateSystemBySystemText(p);
     }
 
     function onHandoverPatientChange() {
@@ -2578,10 +2867,332 @@
       `;
     }
 
+
+    function openNurseNoteModal() {
+      const modal = document.getElementById('nurseNoteModal');
+      const formArea = document.getElementById('nurseFormArea');
+      const printArea = document.getElementById('nursePrintArea');
+      const sel = document.getElementById('nnPatientSelect');
+
+      if (sel && typeof patients !== 'undefined') {
+        const sbarSel = document.getElementById('sbarPatientSelect');
+        const currentSelectedFromSbar = sbarSel ? sbarSel.value : '';
+        sel.innerHTML = patients.length > 0
+          ? patients.map(p => `<option value="${p.id}">تخت ${p.bed} — ${p.name}</option>`).join('')
+          : '<option value="">بیمار عمومی (ثبت‌نشده در لیست)</option>';
+
+        if (currentSelectedFromSbar && Array.from(sel.options).some(o => o.value === currentSelectedFromSbar)) {
+          sel.value = currentSelectedFromSbar;
+        }
+      }
+
+      if (formArea) formArea.classList.remove('hidden');
+      if (printArea) printArea.classList.add('hidden');
+      goNurseStep(1);
+      syncNursePatientContext();
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeNurseNoteModal() {
+      const modal = document.getElementById('nurseNoteModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function goNurseStep(stepNum) {
+      [1, 2, 3].forEach(n => {
+        const panel = document.getElementById('nurseStep' + n);
+        const pill = document.getElementById('stepPill' + n);
+        if (panel) panel.classList.toggle('hidden', n !== stepNum);
+        if (pill) pill.classList.toggle('active', n === stepNum);
+      });
+    }
+
+    function selectChip(btnEl, inputId, textVal) {
+      const wrap = btnEl.parentElement;
+      if (wrap) {
+        wrap.querySelectorAll('.chip-option').forEach(b => b.classList.remove('selected'));
+      }
+      btnEl.classList.add('selected');
+      const inp = document.getElementById(inputId);
+      if (inp) inp.value = textVal;
+    }
+
+    function toggleDoctorDetail() {
+      const notifEl = document.getElementById('nnDoctorNotified');
+      const detailInp = document.getElementById('nnDoctorDetail');
+      if (!notifEl || !detailInp) return;
+      const isYes = notifEl.value === 'yes';
+      detailInp.classList.toggle('hidden', !isYes);
+      if (isYes) detailInp.focus();
+      else detailInp.value = '';
+    }
+
+    function syncNursePatientContext() {
+      const chipsWrap = document.getElementById('nnOrderChips');
+      if (!chipsWrap || typeof patients === 'undefined' || typeof tasks === 'undefined') return;
+
+      const selEl = document.getElementById('nnPatientSelect');
+      const pid = selEl ? Number(selEl.value) : NaN;
+      const p = patients.find(x => x.id === pid);
+      const bedOrders = p ? tasks.filter(t => t.bed === p.bed) : tasks;
+
+      chipsWrap.innerHTML = '';
+      bedOrders.slice(0, 5).forEach(t => {
+        const shortTitle = t.title.split('(')[0].trim();
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip-option';
+        btn.textContent = '+ ' + shortTitle;
+        btn.addEventListener('click', () => appendOrderChip(btn, shortTitle));
+        chipsWrap.appendChild(btn);
+      });
+    }
+
+    function appendOrderChip(btnEl, orderText) {
+      if (btnEl) btnEl.classList.add('selected');
+      const inp = document.getElementById('nnActions');
+      if (!inp) return;
+      const current = inp.value.trim();
+      if (!current) {
+        inp.value = orderText + ' انجام شد';
+      } else if (!current.includes(orderText)) {
+        inp.value = current + '، ' + orderText;
+      }
+    }
+
+    function buildPrintableNurseNote() {
+      const selEl = document.getElementById('nnPatientSelect');
+      const pid = selEl ? Number(selEl.value) : NaN;
+      const p = typeof patients !== 'undefined' ? patients.find(x => x.id === pid) : null;
+
+      const ward = (document.getElementById('nnWard')?.value || 'بخش').trim();
+      const arrival = (document.getElementById('nnArrival')?.value || '').trim();
+      const neuroResp = (document.getElementById('nnNeuroResp')?.value || '').trim();
+      const complaint = (document.getElementById('nnComplaint')?.value || '').trim();
+      const actions = (document.getElementById('nnActions')?.value || '').trim();
+      const docNotified = document.getElementById('nnDoctorNotified')?.value === 'yes';
+      const docDetail = (document.getElementById('nnDoctorDetail')?.value || '').trim();
+      const response = (document.getElementById('nnResponse')?.value || '').trim();
+      const currentStatus = (document.getElementById('nnCurrentStatus')?.value || '').trim();
+      const followUp = (document.getElementById('nnFollowUp')?.value || '').trim();
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+      const dateStr = now.toLocaleDateString('fa-IR');
+
+      const v = (p && p.vitals) ? p.vitals : {};
+      const vitalsSummary = [
+        v.bp ? `BP: ${v.bp}` : '',
+        v.pr ? `PR: ${v.pr}` : '',
+        v.rr ? `RR: ${v.rr}` : '',
+        v.temp ? `Temp: ${v.temp}°C` : '',
+        v.spo2 ? `SpO2: ${v.spo2}%` : '',
+        v.bs ? `BS: ${v.bs}` : ''
+      ].filter(Boolean).join(' | ');
+
+      const lines = [
+        `• ورود و ارزیابی اولیه (${timeStr}): ${[arrival, 'بیمار در ' + ward + ' ارزیابی شد'].filter(Boolean).join(' — ')}.`,
+        `• سیستم عصبی و تنفسی (Neuro / Resp): ${neuroResp || 'هوشیار و جهت‌یافته با تنفس خودبه‌خودی تحت پایش'}${complaint ? ` | یافته/شکایت: ${complaint}` : ''}.`,
+        `• قلب، عروق و علائم حیاتی (CV / Vitals): ${vitalsSummary ? vitalsSummary : 'علائم حیاتی تحت پایش'} — پرفیوژن و وضعیت همودینامیک ارزیابی شد.`,
+        `• اقدامات و داروهای انجام‌شده (Interventions): ${actions || 'مراقبت‌های روتین پرستاری و پایش طبق دستور انجام شد'}${docNotified ? ` | اطلاع‌رسانی به پزشک انجام شد${docDetail ? ` (${docDetail})` : ''}` : ''}.`,
+        `• پاسخ بیمار و برنامه ادامه شیفت (Outcome & Plan): ${response || 'پاسخ بیمار به مداخلات تحت پایش است'} | وضعیت فعلی: ${currentStatus || 'پایدار'}${followUp ? ` | پیگیری: ${followUp}` : ''}.`
+      ];
+
+      document.getElementById('psWardSubtitle').textContent = `بخش ${ward} — نوت سیستم به سیستم (System-by-System)`;
+      document.getElementById('psName').textContent = p ? p.name : 'ثبت‌نشده';
+      document.getElementById('psBed').textContent = p ? p.bed : '—';
+      document.getElementById('psDateTime').textContent = `${dateStr} — ساعت ${timeStr}`;
+      document.getElementById('psDiag').textContent = (p && p.diag) ? p.diag : 'ثبت‌نشده';
+      document.getElementById('psAllergy').textContent = (p && p.allergy) ? `⚠️ ${p.allergy}` : 'بدون حساسیت ثبت‌شده (NKDA)';
+      document.getElementById('psFinalNote').textContent = lines.join('\n');
+
+      document.getElementById('nurseFormArea').classList.add('hidden');
+      document.getElementById('nursePrintArea').classList.remove('hidden');
+    }
+
+    function backToNurseForm() {
+      document.getElementById('nursePrintArea').classList.add('hidden');
+      document.getElementById('nurseFormArea').classList.remove('hidden');
+    }
+
+    function copyPrintableNoteText() {
+      const txt = document.getElementById('psFinalNote')?.innerText.trim();
+      if (!txt) return;
+      if (typeof copyToClipboardSafe === 'function') {
+        copyToClipboardSafe(txt, 'متن نوت پرستاری در حافظه کپی شد.');
+      }
+    }
+
+
     populateMedDropdown('');
     renderPatients();
     renderTasks();
     renderTimers();
   </script>
+
+  <!-- مودال ثبت سریع نوت پرستاری و پیش‌نمایش چاپ -->
+  <div class="modal-backdrop hidden" id="nurseNoteModal">
+    <div class="modal-box nurse-note-modal-box">
+      <div class="modal-header no-print">
+        <h3>📝 دستیار سریع نوت پرستاری و برگه چاپ</h3>
+        <button type="button" class="secondary" style="min-height:34px; padding:4px 10px;" onclick="closeNurseNoteModal()">✕</button>
+      </div>
+
+      <div id="nurseFormArea" class="no-print">
+        <div class="nurse-step-bar">
+          <button type="button" class="nurse-step-pill active" id="stepPill1" onclick="goNurseStep(1)">۱. شروع و ورود</button>
+          <button type="button" class="nurse-step-pill" id="stepPill2" onclick="goNurseStep(2)">۲. وضعیت و اقدام</button>
+          <button type="button" class="nurse-step-pill" id="stepPill3" onclick="goNurseStep(3)">۳. واکنش و جمع‌بندی</button>
+        </div>
+
+        <!-- مرحله ۱ -->
+        <div id="nurseStep1" class="nurse-step-panel">
+          <div class="form-grid">
+            <div>
+              <label class="section-label" style="margin-top:0;">بیمار و شماره تخت</label>
+              <select id="nnPatientSelect" onchange="syncNursePatientContext()"></select>
+            </div>
+            <div>
+              <label class="section-label" style="margin-top:0;">بخش / فضای مراقبتی</label>
+              <select id="nnWard">
+                <option value="داخلی">بخش داخلی</option>
+                <option value="اورژانس">اورژانس / اتفاقات</option>
+                <option value="جراحی">بخش جراحی</option>
+                <option value="ICU / CCU">بخش ICU / CCU</option>
+                <option value="سایر بخش‌ها">سایر بخش‌ها</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="section-label">نحوه ورود یا تحویل بیمار (انتخاب سریع یا تایپ کوتاه):</label>
+          <div class="chip-row" data-target="nnArrival">
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnArrival', 'با ویلچر همراه خانواده وارد شد')">ویلچر و همراه</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnArrival', 'با برانکارد تحویل داده شد')">برانکارد</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnArrival', 'تحویل از ریکاوری پس از عمل')">تحویل از ریکاوری</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnArrival', 'در حال استراحت روی تخت')">استراحت روی تخت</button>
+          </div>
+          <input type="text" id="nnArrival" placeholder="مثلاً: تحویل از ریکاوری یا ورود با برانکارد..." style="margin-bottom:10px;" />
+
+          <label class="section-label">وضعیت اولیه هوشیاری و تنفس:</label>
+          <div class="chip-row" data-target="nnNeuroResp">
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnNeuroResp', 'هوشیار و جهت‌یافته به زمان، مکان و شخص (A&O x3) با تنفس خودبه‌خودی')">هوشیار + تنفس خودبه‌خودی</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnNeuroResp', 'هوشیار و نیازمند اکسیژن کمکی با نازال کانولا')">هوشیار + اکسیژن نازال</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnNeuroResp', 'خواب‌آلود اما پاسخ‌گو به تحریک کلامی')">خواب‌آلود / پاسخ‌گو</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnNeuroResp', 'تحت سدیشن و حمایت تنفسی با ونتیلاتور')">سدیشن / ونتیلاتور</button>
+          </div>
+          <input type="text" id="nnNeuroResp" placeholder="وضعیت هوشیاری و راه هوایی/تنفس..." />
+
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+            <button type="button" onclick="goNurseStep(2)">مرحله بعد ←</button>
+          </div>
+        </div>
+
+        <!-- مرحله ۲ -->
+        <div id="nurseStep2" class="nurse-step-panel hidden">
+          <label class="section-label" style="margin-top:0;">شکایت اصلی یا یافته بالینی مهم:</label>
+          <div class="chip-row" data-target="nnComplaint">
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'شروع درد موضعی با شدت متوسط (۵/۱۰)')">درد (۵/۱۰)</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'احساس تنگی نفس و نیاز به پایش اکسیژناسیون')">تنگی نفس</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'افزایش دمای بدن و ناآرامی عمومی')">تب</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'تهوع و بی‌اشتهایی پس از شروع درمان')">تهوع</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnComplaint', 'تغییر در علائم حیاتی یا وضعیت پانسمان/درن')">تغییر علائم / درن</button>
+          </div>
+          <input type="text" id="nnComplaint" placeholder="شرح کوتاه شکایت بیمار یا یافته عینی..." style="margin-bottom:10px;" />
+
+          <label class="section-label">اقدامات پرستاری انجام‌شده (می‌توانید از کاردکس بیمار هم انتخاب کنید):</label>
+          <div class="chip-row" id="nnOrderChips"></div>
+          <input type="text" id="nnActions" placeholder="داروهای داده‌شده، سرم، پانسمان، ساکشن یا آموزش..." style="margin-bottom:10px;" />
+
+          <label class="section-label">هماهنگی و اطلاع‌رسانی به پزشک:</label>
+          <div class="form-grid" style="margin-bottom:0;">
+            <select id="nnDoctorNotified" onchange="toggleDoctorDetail()">
+              <option value="no">اطلاع‌رسانی به پزشک: خیر</option>
+              <option value="yes">اطلاع‌رسانی به پزشک: بله</option>
+            </select>
+            <input type="text" id="nnDoctorDetail" class="hidden" placeholder="زمان، علت کوتاه و دستور جدید پزشک..." />
+          </div>
+
+          <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
+            <button type="button" class="secondary" onclick="goNurseStep(1)">→ مرحله قبل</button>
+            <button type="button" onclick="goNurseStep(3)">مرحله بعد ←</button>
+          </div>
+        </div>
+
+        <!-- مرحله ۳ -->
+        <div id="nurseStep3" class="nurse-step-panel hidden">
+          <label class="section-label" style="margin-top:0;">واکنش بیمار پس از اقدامات:</label>
+          <div class="chip-row" data-target="nnResponse">
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnResponse', 'به دنبال مداخلات انجام‌شده، شدت علامت کاهش یافت')">کاهش علامت / بهبود</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnResponse', 'پس از اقدامات، بیمار آرام‌تر و همودینامیک پایدارتر شد')">آرام‌تر و پایدارتر</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnResponse', 'واکنش حاد نامطلوبی مشاهده نشد و تحت پایش است')">بدون عارضه / تحت پایش</button>
+            <button type="button" class="chip-option" onclick="selectChip(this, 'nnResponse', 'علامت همچنان نیازمند ارزیابی و پیگیری مجدد است')">نیاز به پیگیری بیشتر</button>
+          </div>
+          <input type="text" id="nnResponse" placeholder="پاسخ بیمار به دارو یا اقدام..." style="margin-bottom:10px;" />
+
+          <div class="form-grid">
+            <div>
+              <label class="section-label" style="margin-top:0;">وضعیت فعلی بیمار</label>
+              <select id="nnCurrentStatus">
+                <option value="پایدار">پایدار</option>
+                <option value="تحت پایش">تحت پایش</option>
+                <option value="نیازمند مراقبت ویژه">نیازمند مراقبت ویژه</option>
+              </select>
+            </div>
+            <div>
+              <label class="section-label" style="margin-top:0;">نکته کلیدی ادامه شیفت</label>
+              <input type="text" id="nnFollowUp" placeholder="مثلاً: کنترل مجدد علائم حیاتی یا پایش درن..." />
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
+            <button type="button" class="secondary" onclick="goNurseStep(2)">→ مرحله قبل</button>
+            <button type="button" class="success" onclick="buildPrintableNurseNote()">✨ تولید نوت سیستم‌به‌سیستم و چاپ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- نمای آماده خواندن، پرینت و مهر/امضا -->
+      <div id="nursePrintArea" class="hidden">
+        <div class="print-sheet">
+          <div class="print-sheet-header">
+            <h4>گزارش بالینی سیستم به سیستم (System-by-System Nursing Note)</h4>
+            <div style="font-size:0.78rem; color:#475569;" id="psWardSubtitle">بخش مراقبتی</div>
+          </div>
+
+          <div class="print-meta-grid">
+            <div><strong>نام بیمار:</strong> <span id="psName">—</span></div>
+            <div><strong>شماره تخت:</strong> <span id="psBed">—</span></div>
+            <div><strong>تاریخ و ساعت ثبت:</strong> <span id="psDateTime">—</span></div>
+            <div><strong>تشخیص بالینی:</strong> <span id="psDiag">—</span></div>
+            <div style="grid-column: 1 / -1;"><strong>حساسیت دارویی / وضعیت ایمنی:</strong> <span id="psAllergy">—</span></div>
+          </div>
+
+          <div class="print-note-body" id="psFinalNote" contenteditable="true" title="برای اصلاح جزئی متن پیش از چاپ می‌توانید کلیک کنید"></div>
+
+          <div class="print-sign-grid">
+            <div>
+              <strong>نام پرستار:</strong>
+              <div class="sign-line"></div>
+            </div>
+            <div>
+              <strong>کد نظام پرستاری / پرسنلی:</strong>
+              <div class="sign-line"></div>
+            </div>
+            <div>
+              <strong>امضا و مهر پرستار:</strong>
+              <div class="sign-line"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+          <button type="button" class="secondary" onclick="backToNurseForm()">✏️ ویرایش پاسخ‌ها</button>
+          <button type="button" class="secondary" onclick="copyPrintableNoteText()">📋 کپی متن نوت</button>
+          <button type="button" class="success" style="flex:1;" onclick="window.print()">🖨️ پرینت برگه نوت</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
